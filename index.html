@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Azubi SHK">
+<meta name="application-name" content="Azubi SHK">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
+<meta name="format-detection" content="telephone=no">
+<meta name="app-version" content="1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Azubi SHK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Farben aus dem Icon: dunkles Graublau, Wasser-Blau, Hebel-Rot */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#1b2027);--card:light-dark(#fff,#242a33);--card2:light-dark(#eaeef3,#2c333d);--ink:light-dark(#151a20,#eceff3);--mute:light-dark(#5d6672,#9ba4b0);--line:light-dark(#dce1e8,#353d48);
+--bl:light-dark(#1f78d1,#5cb0f0);--blS:light-dark(#e2eefb,#1d3550);--rd:light-dark(#e2412f,#ff6a5a);--rdS:light-dark(#fde6e2,#45231f);
+--ok:light-dark(#1d7a46,#5fd08e);--okS:light-dark(#e1f3e8,#183324);--no:light-dark(#b3261e,#ff8a80);--noS:light-dark(#fbe4e2,#3d1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) calc(96px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
+header{padding:14px max(5vw,18px) 4px;display:flex;align-items:center;gap:12px}
+header img{width:42px;height:42px;border-radius:10px;flex:none}
+header h1{font:700 clamp(28px,7vw,36px)/1.05 "Barlow Condensed",sans-serif;margin:0;flex:1}
+header h1 small{display:block;font:500 14.5px Barlow,sans-serif;color:var(--mute);margin-top:2px}
+.gear{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+main{max-width:760px;margin:0 auto;padding:8px max(4vw,14px) 30px}
+section{display:none}section.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font:700 25px/1.1 "Barlow Condensed",sans-serif;margin:22px 2px 10px}
+h3{font:700 19px/1.25 Barlow,sans-serif;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px}
+.small{font-size:14px;color:var(--mute)}
+.btn{font:700 17px Barlow,sans-serif;padding:12px 20px;min-height:50px;border-radius:14px;border:0;background:var(--bl);color:light-dark(#fff,#0e1a28);cursor:pointer}
+.btn.alt{background:transparent;color:var(--bl);border:2px solid var(--bl)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* Themenkarten */
+.topics{display:grid;gap:10px;margin-bottom:6px}
+.topic{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+.topic .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--blS);color:var(--bl)}
+.topic .ic.r{background:var(--rdS);color:var(--rd)}
+.topic .ic svg{width:24px;height:24px}
+.topic b{display:block;font-size:17px}.topic span{font-size:14px;color:var(--mute)}
+.topic .pc{font:700 18px "Barlow Condensed",sans-serif;color:var(--mute)}
+.bar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+/* Quiz */
+.qtop{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.back{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.qtop b{flex:1;font-size:18px}
+.pill{font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.q{font:600 20px/1.35 Barlow,sans-serif;margin:2px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:500 17px/1.35 Barlow,sans-serif;text-align:left;padding:13px 15px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt em{font-style:normal;font-weight:700;color:var(--mute);flex:none;width:18px}
+.opt.r{border-color:var(--ok);background:var(--okS)}.opt.w{border-color:var(--no);background:var(--noS)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:14px;display:none}
+.fb.r{display:block;background:var(--okS)}.fb.w{display:block;background:var(--noS)}
+.big{font:700 54px/1 "Barlow Condensed",sans-serif;margin:6px 0}
+/* Tabellen */
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.merk{background:var(--blS);border-color:transparent}
+/* Platzhalter */
+.soon{text-align:center;padding:36px 20px}
+.soon svg{width:46px;height:46px;color:var(--mute);margin-bottom:8px}
+/* Menüleiste: schwebende Glas-Pille */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
+@media(min-width:700px){nav.tabbar{--px:max(calc(50% - 240px),22px)}}
+nav.tabbar::before{content:"";position:absolute;z-index:-1;left:var(--px);right:var(--px);top:-5px;bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 11px));border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(40,46,56,.55));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),inset 0 -1px 0 light-dark(rgba(0,0,0,.05),rgba(0,0,0,.25)),0 8px 24px rgba(0,0,0,.18)}
+nav.tabbar button{all:unset;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:2px 0;border-radius:999px;font:600 11px Barlow,sans-serif;color:light-dark(#3a3f47,#d5d8dd);transition:background .15s,color .15s}
+nav.tabbar button svg{width:22px;height:22px}
+nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.2)),0 2px 8px rgba(0,0,0,.1)}
+@media(min-width:700px){nav.tabbar button{min-height:50px;font-size:12.5px}nav.tabbar button svg{width:24px;height:24px}}
+/* Einstellungen */
+.sheet{position:fixed;inset:0;z-index:60;display:none}.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:9px;font-weight:600;font-size:15px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.act{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--bl)}
+.act.dz{color:var(--no)}
+</style></head><body>
+<header><img src="apple-touch-icon.png" alt=""><h1>Azubi SHK<small id="sub">Werkstatt-Training</small></h1>
+<button type="button" class="gear" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</header>
+<main>
+<!-- ===== WERKSTATT ===== -->
+<section id="t-werkstatt" class="on">
+<div id="wHome">
+<h2>Üben</h2>
+<div class="topics">
+<button class="topic" data-q="wz"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></div><div><b>Werkzeuge</b><span>Welches Werkzeug wofür?</span><div class="bar"><i id="pb-wz"></i></div></div><div class="pc" id="pc-wz"></div></button>
+<button class="topic" data-q="rd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M3 12h3.5M17.5 12H21"/></svg></div><div><b>Rohrdimensionen</b><span>Zoll, DN, Außendurchmesser, Kupfer</span><div class="bar"><i id="pb-rd"></i></div></div><div class="pc" id="pc-rd"></div></button>
+<button class="topic" data-q="mix"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><div><b>Werkstatt-Test</b><span>15 gemischte Fragen wie im Betrieb</span></div><div></div></button>
+<button class="topic" data-q="err"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><div><b>Fehler wiederholen</b><span id="errTxt">Was du falsch hattest</span></div><div></div></button>
+</div>
+<h2>Spickzettel</h2>
+<div class="card merk"><h3>Gewinderohr (Stahl, mittelschwer)</h3><p class="small" style="margin:0 0 6px">Die Zollgröße ist eine alte Nennweite, nicht der Außendurchmesser.</p>
+<table><thead><tr><th>Zoll</th><th>DN</th><th class="n">Außen-Ø</th></tr></thead><tbody id="tGew"></tbody></table></div>
+<div class="card"><h3>Kupferrohr</h3><p class="small" style="margin:0 0 6px">Angabe: Außendurchmesser × Wanddicke in mm. Innen-Ø = Außen − 2 × Wand.</p>
+<table><thead><tr><th>Rohr</th><th class="n">Innen-Ø</th><th class="n">Inhalt</th></tr></thead><tbody id="tCu"></tbody></table></div>
+<div class="card"><h3>Merksätze</h3><table>
+<tr><td>1 Zoll</td><td class="n">25,4 mm</td></tr>
+<tr><td>Rohrgewinde (Whitworth)</td><td class="n">Flankenwinkel 55°</td></tr>
+<tr><td>R = Außengewinde</td><td class="n">kegelig</td></tr>
+<tr><td>Rp = Innengewinde</td><td class="n">zylindrisch</td></tr>
+<tr><td>Kupfer weich (R220)</td><td class="n">im Ring, biegbar</td></tr>
+<tr><td>Kupfer halbhart (R250)</td><td class="n">Stange</td></tr>
+<tr><td>Kupfer hart (R290)</td><td class="n">Stange</td></tr></table></div>
+</div>
+<div id="wQuiz" hidden></div>
+</section>
+
+<!-- ===== PLATZHALTER ===== -->
+<section id="t-fahrplan"><div class="card soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><h3>Prüfungs-Fahrplan</h3><p class="small">Kommt in einem der nächsten Schritte: alle Themen bis zur Prüfung als Checkliste.</p></div></section>
+<section id="t-haus"><div class="card soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M12 20v-6"/></svg><h3>Haustechnik</h3><p class="small">Kommt in einem der nächsten Schritte: Wasser, Abwasser und Heizung im Haus erklärt.</p></div></section>
+<section id="t-elektro"><div class="card soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Elektro</h3><p class="small">Kommt in einem der nächsten Schritte: Leitungen, Aderfarben, Stromkreise.</p></div></section>
+</main>
+
+<nav class="tabbar" role="tablist">
+<button role="tab" data-t="werkstatt" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg><span>Werkstatt</span></button>
+<button role="tab" data-t="fahrplan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Fahrplan</span></button>
+<button role="tab" data-t="haus" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M12 20v-6"/></svg><span>Haustechnik</span></button>
+<button role="tab" data-t="elektro" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Elektro</span></button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="pn">
+<div class="grab"></div><h3>Einstellungen</h3>
+<div class="sr"><span>Aussehen</span><div class="seg" id="sThem"><button data-v="auto">Auto</button><button data-v="light">Hell</button><button data-v="dark">Dunkel</button></div></div>
+<a class="act" href="AzubiSHK.mobileconfig">iPhone-Profil laden (Vollbild-App)<span>›</span></a>
+<button class="act" id="sShare">App teilen<span>›</span></button>
+<button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
+<p class="small" id="sMsg" style="margin:12px 2px 0"></p>
+<p class="small" style="margin:6px 2px 0">Version 1</p>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var LS={get:function(k,d){try{var v=localStorage.getItem('azshk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('azshk_'+k,JSON.stringify(v))}catch(e){}}};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function de(x){return String(x).replace('.',',')}
+
+/* ---------- Daten ---------- */
+// Gewinderohr mittelschwer (DIN EN 10255): Zoll, DN, Außendurchmesser
+var GEW=[['1/8',6,10.2],['1/4',8,13.5],['3/8',10,17.2],['1/2',15,21.3],['3/4',20,26.9],['1',25,33.7],['1 1/4',32,42.4],['1 1/2',40,48.3],['2',50,60.3],['2 1/2',65,76.1],['3',80,88.9],['4',100,114.3]];
+var CU=[[12,1],[15,1],[18,1],[22,1],[28,1.5],[35,1.5],[42,1.5],[54,2]];
+
+// Werkzeugfragen: erste Antwort ist richtig
+var WZ=[
+['Mit welchem Werkzeug längst du ein Kupferrohr rechtwinklig und sauber ab?','Rohrabschneider','Seitenschneider','Blechschere','Kneifzange','Der Rohrabschneider schneidet rechtwinklig und fast ohne Späne. Danach immer entgraten.'],
+['Womit entfernst du nach dem Ablängen den Grat innen und außen am Rohr?','Entgrater','Körner','Reißnadel','Gliedermaßstab','Ein Grat verengt den Querschnitt, beschädigt Dichtringe und kann Verwirbelungen und Korrosion verursachen.'],
+['Womit sägst du ein Stahlrohr von Hand ab?','Bügelsäge (Metallsäge)','Fuchsschwanz','Stichsäge mit Holzblatt','Rohrschere','Die Metallsäge hat feine Zähne. Gesägt wird auf Stoß, also beim Vorschieben.'],
+['Womit schneidest du von Hand ein Außengewinde auf ein Stahlrohr?','Gewindeschneidkluppe (Ratschenkluppe)','Gewindebohrer mit Windeisen','Rohrzange','Aufweitzange','Die Kluppe schneidet das kegelige Rohraußengewinde. Dabei Schneidöl verwenden.'],
+['Womit schneidest du ein Innengewinde in eine Bohrung?','Gewindebohrer mit Windeisen','Gewindeschneidkluppe','Körner','Entgrater','Gewindebohrer gibt es als Satz (Vor-, Mittel- und Fertigschneider) oder als Einschnittbohrer.'],
+['Welche Zange packt Rohre und Fittings und zieht sich beim Drehen selbst fester?','Rohrzange (Eckrohrzange)','Spitzzange','Seitenschneider','Crimpzange','Die gezahnten Backen der Rohrzange beißen sich fest. Nicht an verchromten Teilen benutzen, sie hinterlässt Spuren.'],
+['Welche Zange hat ein Gleitgelenk, mit dem man die Maulweite schnell verstellen kann?','Wasserpumpenzange','Kombizange','Flachzange','Monierzange','Die Wasserpumpenzange lässt sich durch das Gleitgelenk auf viele Größen einstellen. Sie ist eines der wichtigsten Werkzeuge im SHK-Handwerk.'],
+['Mit welchem Schlüssel kannst du Muttern unterschiedlicher Größe lösen?','Rollgabelschlüssel (Engländer)','Ringschlüssel','Steckschlüssel','Inbusschlüssel','Der Rollgabelschlüssel ist verstellbar. Er sollte immer gut angelegt werden, damit die Mutter nicht rund wird.'],
+['Womit biegst du ein Kupferrohr kalt, ohne dass es knickt?','Rohrbieger mit passender Biegeform','Rohrzange','Hammer und Schraubstock','Wasserpumpenzange','Der Rohrbieger führt das Rohr über eine Biegeform mit dem richtigen Radius. So bleibt der Querschnitt rund.'],
+['Womit misst du den Außendurchmesser eines Rohres auf eine Zehntelmillimeter genau?','Messschieber','Gliedermaßstab','Maßband','Wasserwaage','Mit dem Nonius des Messschiebers liest du 1/10 mm (oft auch 1/20 mm) ab.'],
+['Womit prüfst du, ob eine Leitung waagerecht oder senkrecht montiert ist?','Wasserwaage','Messschieber','Winkelmesser','Lot und Schnur nur bei Gefälle','Die Libelle zeigt waagerecht und senkrecht an. Bei Abwasserleitungen prüfst du damit auch das Gefälle.'],
+['Wie heißt der zusammenklappbare Meterstab, den du auf der Baustelle benutzt?','Gliedermaßstab (Zollstock)','Messschieber','Bandmaß','Anschlagwinkel','Der Gliedermaßstab ist meist 2 m lang. Umgangssprachlich heißt er Zollstock, obwohl er in Zentimetern misst.'],
+['Womit markierst du die Mitte einer Bohrung, damit der Bohrer nicht verläuft?','Körner','Reißnadel','Durchschlag','Meißel','Der Körner schlägt eine kleine Mulde, in der die Bohrerspitze Halt findet.'],
+['Womit erwärmst du beim Weichlöten die Lötstelle an einem Kupferrohr?','Propan-Lötbrenner','Heißluftföhn','Lötkolben','Schweißgerät','Beim Weichlöten von Kupfer erwärmt man mit dem Propanbrenner gleichmäßig, bis das Lot von selbst in den Spalt fließt.'],
+['Womit machst du Rohrende und Fitting vor dem Löten metallisch blank?','Reinigungsvlies und Fittingbürste','Feile','Schleifscheibe','Drahtbürste auf der Bohrmaschine','Nur auf metallisch blanker Oberfläche fließt das Lot gut. Danach Flussmittel dünn auftragen.'],
+['Womit stellst du eine Pressverbindung her?','Pressmaschine mit passender Pressbacke','Rohrzange','Hammer','Wasserpumpenzange','Die Pressbacke muss zum System und zur Größe passen (Kontur beachten). Vorher die Einstecktiefe markieren.'],
+['Womit längst du ein dünnes Mehrschichtverbundrohr ab?','Rohrschere','Bügelsäge','Rohrabschneider für Stahl','Seitenschneider','Die Rohrschere schneidet Kunststoff- und Verbundrohre rechtwinklig und ohne Späne.'],
+['Was machst du mit einem Mehrschichtverbundrohr nach dem Ablängen und vor dem Pressen?','Kalibrieren und entgraten','Mit Hanf umwickeln','Mit dem Brenner erwärmen','Mit Flussmittel einstreichen','Das Kalibrierwerkzeug macht das Rohr wieder rund und entgratet innen, damit die O-Ringe nicht beschädigt werden.'],
+['Womit weitest du ein Kupferrohr auf, damit ein anderes Rohr hineinpasst (Lötmuffe)?','Aufweitwerkzeug (Aufweitzange)','Entgrater','Rohrbieger','Körner','So sparst du eine Muffe. Die Aufweitung muss zum Rohr-Außendurchmesser passen.'],
+['Womit trägst du Metall flächig ab oder brichst Kanten?','Feile','Körner','Meißel','Säge','Gefeilt wird auf Stoß. Für weiche Metalle wie Kupfer nimmt man einen groben Hieb.'],
+['Womit bohrst du Löcher in Beton für Rohrschellen?','Bohrhammer mit Steinbohrer','Akkuschrauber mit HSS-Bohrer','Standbohrmaschine','Handbohrer','Der Bohrhammer schlägt pneumatisch und kommt gut durch Beton. HSS-Bohrer sind für Metall.'],
+['Womit fräst du Schlitze für Unterputzleitungen in die Wand?','Mauernutfräse','Winkelschleifer ohne Absaugung','Stichsäge','Bohrhammer mit Holzbohrer','Die Mauernutfräse schneidet zwei parallele Schnitte, der Steg wird ausgebrochen. Immer mit Absaugung arbeiten.'],
+['Womit prüfst du eine neue Wasserleitung mit Druck auf Dichtheit?','Prüfpumpe mit Manometer','Wasserwaage','Messschieber','Rohrzange','Die Prüfpumpe baut den Prüfdruck auf, am Manometer liest du ab, ob er stehen bleibt.'],
+['Welche Schutzausrüstung brauchst du beim Arbeiten mit dem Winkelschleifer mindestens?','Schutzbrille und Gehörschutz','Nur Handschuhe','Nur eine Mütze','Keine, wenn man aufpasst','Funken und Splitter gefährden die Augen, der Lärm das Gehör. Außerdem nie die Schutzhaube abbauen.'],
+['Womit kneifst du Draht oder Kabelbinder ab?','Seitenschneider','Rohrzange','Wasserpumpenzange','Rollgabelschlüssel','Der Seitenschneider hat seitliche Schneiden und eignet sich für Draht, nicht für gehärteten Stahl.']
+];
+// feste Rohrfragen
+var RD_FIX=[
+['Wie viel Millimeter sind 1 Zoll?','25,4 mm','10 mm','33,7 mm','2,54 mm','1 Zoll (1") = 25,4 mm. Das solltest du auswendig können.'],
+['Warum hat ein 1-Zoll-Gewinderohr außen nicht 25,4 mm, sondern 33,7 mm?','Die Zollangabe ist eine alte Nennweite und kein Außendurchmesser','Weil das Gewinde 8 mm dick ist','Weil Stahl sich ausdehnt','Das ist ein Messfehler','Früher bezog sich die Zollangabe ungefähr auf den Innendurchmesser. Heute ist sie nur noch ein Name für die Größe.'],
+['Was bedeutet die Angabe „Kupferrohr 22 × 1“?','22 mm Außendurchmesser, 1 mm Wanddicke','22 mm Innendurchmesser, 1 m Länge','22 Zoll, 1 mm Wand','22 mm Außendurchmesser, 1 bar Druck','Bei Kupfer wird immer Außendurchmesser × Wanddicke in Millimetern angegeben.'],
+['Was bedeutet DN?','Nennweite (ungefährer Innendurchmesser, ohne Einheit)','Druckstufe in bar','Durchmesser außen in mm','Dichtungsnorm','DN steht für Diameter Nominal. DN 15 heißt nicht genau 15 mm, sondern ist eine Größenstufe.'],
+['Welchen Flankenwinkel hat das Whitworth-Rohrgewinde?','55°','60°','45°','30°','Rohrgewinde nach Whitworth haben 55°, metrische Gewinde dagegen 60°.'],
+['Was bedeutet das Kurzzeichen „R“ bei Rohrgewinden?','Kegeliges Außengewinde','Zylindrisches Innengewinde','Rechtsgewinde für Gas','Reduzierstück','R = kegeliges Außengewinde, Rp = zylindrisches Innengewinde. Kegel in Zylinder dichtet mit Hanf oder Dichtfaden.'],
+['Was bedeutet das Kurzzeichen „Rp“ bei Rohrgewinden?','Zylindrisches Innengewinde','Kegeliges Außengewinde','Linksgewinde','Rohr mit Pressanschluss','Rp ist das zylindrische Innengewinde, zum Beispiel in einem Temperguss-Fitting.'],
+['Welcher Kupferrohr-Zustand kommt im Ring und lässt sich gut von Hand biegen?','Weich (R220)','Hart (R290)','Halbhart (R250)','Alle gleich','Weiches Kupfer gibt es im Ring. Halbhart und hart werden als Stangen geliefert.'],
+['Wie berechnest du den Innendurchmesser eines Rohres?','Außendurchmesser minus 2 × Wanddicke','Außendurchmesser minus Wanddicke','Außendurchmesser geteilt durch 2','Außendurchmesser plus Wanddicke','Die Wand ist auf beiden Seiten. Beispiel 18 × 1: 18 − 2 = 16 mm innen.']
+];
+function rdGen(){var q=[],G=GEW.slice(2,9);
+ G.forEach(function(g){var o=shuffle(G.filter(function(x){return x!==g})).slice(0,3);
+  q.push({id:'rz'+g[1],q:'Welchen Außendurchmesser hat ein '+g[0]+'-Zoll-Gewinderohr?',a:[de(g[2])+' mm'].concat(o.map(function(x){return de(x[2])+' mm'})),e:g[0]+'" = DN '+g[1]+' = '+de(g[2])+' mm außen.'});
+  q.push({id:'ra'+g[1],q:'Du misst an einem Gewinderohr außen '+de(g[2])+' mm. Welche Größe ist das?',a:[g[0]+' Zoll (DN '+g[1]+')'].concat(o.map(function(x){return x[0]+' Zoll (DN '+x[1]+')'})),e:de(g[2])+' mm außen gehört zu '+g[0]+'" bzw. DN '+g[1]+'.'});
+  q.push({id:'rn'+g[1],q:'Welche Nennweite gehört zu '+g[0]+' Zoll?',a:['DN '+g[1]].concat(o.map(function(x){return 'DN '+x[1]})),e:g[0]+'" entspricht DN '+g[1]+'.'})});
+ CU.forEach(function(c){var i=c[0]-2*c[1],w=[c[0]-c[1],c[0],i-1];
+  q.push({id:'rc'+c[0],q:'Kupferrohr '+de(c[0])+' × '+de(c[1])+': Wie groß ist der Innendurchmesser?',a:[de(i)+' mm'].concat(w.map(function(x){return de(x)+' mm'})),e:de(c[0])+' − 2 × '+de(c[1])+' = '+de(i)+' mm.'})});
+ RD_FIX.forEach(function(f,k){q.push({id:'rf'+k,q:f[0],a:f.slice(1,5),e:f[5]})});
+ return q}
+var POOL={wz:WZ.map(function(f,k){return{id:'w'+k,q:f[0],a:f.slice(1,5),e:f[5]}}),rd:rdGen()};
+var ALL=POOL.wz.concat(POOL.rd);
+
+/* ---------- Spickzettel ---------- */
+$('#tGew').innerHTML=GEW.map(function(g){return '<tr><td><b>'+g[0]+'"</b></td><td>DN '+g[1]+'</td><td class="n">'+de(g[2])+' mm</td></tr>'}).join('');
+$('#tCu').innerHTML=CU.map(function(c){var i=c[0]-2*c[1],v=Math.PI*i*i/4/1000;return '<tr><td><b>'+de(c[0])+' × '+de(c[1])+'</b></td><td class="n">'+de(i)+' mm</td><td class="n">'+v.toFixed(2).replace('.',',')+' l/m</td></tr>'}).join('');
+
+/* ---------- Lernstand ---------- */
+var st=LS.get('stats',{});
+function save(){LS.set('stats',st)}
+function wrong(){return ALL.filter(function(f){return st[f.id]&&st[f.id].last===0})}
+function home(){['wz','rd'].forEach(function(k){var p=POOL[k],ok=p.filter(function(f){return st[f.id]&&st[f.id].last===1}).length;$('#pb-'+k).style.width=Math.round(ok/p.length*100)+'%';$('#pc-'+k).textContent=ok+'/'+p.length});
+ var w=wrong().length;$('#errTxt').textContent=w?w+' Frage'+(w===1?'':'n')+' offen':'Gerade keine Fehler offen'}
+
+/* ---------- Quiz ---------- */
+var NAMES={wz:'Werkzeuge',rd:'Rohrdimensionen',mix:'Werkstatt-Test',err:'Fehler wiederholen'};
+var mode,queue,cur,sess,total;
+function open(m){mode=m;sess={r:0,w:0,n:0};var p;
+ if(m==='mix'){p=shuffle(ALL).slice(0,15)}else if(m==='err'){p=shuffle(wrong())}else{p=shuffle(POOL[m]).sort(function(a,b){function s(f){var x=st[f.id];return !x?0:(x.last===0?0:1+x.r)}return s(a)-s(b)})}
+ queue=p;total=p.length;$('#wHome').hidden=true;$('#wQuiz').hidden=false;window.scrollTo(0,0);next()}
+function close(){$('#wQuiz').hidden=true;$('#wHome').hidden=false;home();window.scrollTo(0,0)}
+$$('.topic').forEach(function(b){b.onclick=function(){open(b.dataset.q)}});
+function top(){var c=mode==='mix'?'Frage '+Math.min(sess.n+1,total)+'/'+total:'✓ '+sess.r+'  ✗ '+sess.w;
+ return '<div class="qtop"><button class="back" id="qb" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b>'+NAMES[mode]+'</b><span class="pill">'+c+'</span></div>'}
+function next(){cur=queue.shift();var Q=$('#wQuiz'),h=top();
+ if(!cur){
+  if(mode==='mix'){var p=total?Math.round(sess.r/total*100):0;h+='<div class="card"><h3>Test fertig</h3><div class="big">'+p+' %</div><p>'+sess.r+' von '+total+' richtig.</p><div class="row"><button class="btn" id="again">Neuer Test</button>'+(sess.w?'<button class="btn alt" id="toErr">Fehler wiederholen</button>':'')+'</div></div>'}
+  else if(mode==='err'&&!total){h+='<div class="card"><h3>Keine offenen Fehler</h3><p>Alles, was du falsch hattest, hast du inzwischen richtig beantwortet.</p></div>'}
+  else{h+='<div class="card"><h3>Runde geschafft</h3><p>'+sess.r+' richtig, '+sess.w+' falsch.</p><div class="row"><button class="btn" id="again">Nochmal</button></div></div>'}
+  Q.innerHTML=h;$('#qb').onclick=close;var a=$('#again');if(a)a.onclick=function(){open(mode)};var e=$('#toErr');if(e)e.onclick=function(){open('err')};return}
+ var opts=shuffle(cur.a.map(function(t,i){return{t:t,ok:i===0}}));
+ h+='<div class="card"><p class="q">'+cur.q+'</p><div class="opts">';
+ opts.forEach(function(o,i){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'"><em>'+'ABCD'[i]+'</em><span>'+o.t+'</span></button>'});
+ h+='</div><div class="fb" id="fb"></div><div class="row" style="margin-top:12px;display:none" id="nx"><button class="btn" id="nxb">Weiter</button></div></div>';
+ Q.innerHTML=h;$('#qb').onclick=close;
+ $$('#wQuiz .opt').forEach(function(b){b.onclick=function(){answer(b)}})}
+function answer(b){var ok=b.dataset.ok==='1';$$('#wQuiz .opt').forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('r')});if(!ok)b.classList.add('w');
+ var s=st[cur.id]||{r:0,w:0};if(ok)s.r++;else s.w++;s.last=ok?1:0;st[cur.id]=s;save();
+ sess.n++;if(ok)sess.r++;else{sess.w++;if(mode==='wz'||mode==='rd')queue.splice(Math.min(4,queue.length),0,cur)}
+ var fb=$('#fb');fb.className='fb '+(ok?'r':'w');fb.innerHTML='<b>'+(ok?'Richtig!':'Leider falsch.')+'</b> '+cur.e;
+ $('#nx').style.display='flex';$('#nxb').onclick=next;$('.pill').textContent=mode==='mix'?'Frage '+sess.n+'/'+total:'✓ '+sess.r+'  ✗ '+sess.w;
+ try{if(navigator.vibrate)navigator.vibrate(ok?15:[30,40,30])}catch(e){}}
+
+/* ---------- Tabs ---------- */
+var SUBS={werkstatt:'Werkstatt-Training',fahrplan:'Prüfungs-Fahrplan',haus:'Haustechnik',elektro:'Elektro-Grundlagen'};
+function tab(t){$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});$$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});$('#sub').textContent=SUBS[t];window.scrollTo(0,0)}
+$$('nav.tabbar button').forEach(function(b){b.onclick=function(){if(b.dataset.t==='werkstatt'&&b.getAttribute('aria-selected')==='true')close();tab(b.dataset.t)}});
+
+/* ---------- Einstellungen ---------- */
+function theme(v){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);$$('#sThem button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});LS.set('theme',v)}
+$$('#sThem button').forEach(function(b){b.onclick=function(){theme(b.dataset.v)}});
+function sheet(on){$('#sheet').classList.toggle('on',on);$('#sMsg').textContent=''}
+$('#gear').onclick=function(){sheet(true)};$('#sheetBg').onclick=function(){sheet(false)};
+var URL_APP='https://mario-slnm.github.io/Knopf-/azubi-shk/';
+$('#sShare').onclick=function(){if(navigator.share)navigator.share({title:'Azubi SHK',url:URL_APP}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(URL_APP).then(function(){$('#sMsg').textContent='Link kopiert.'})};
+var armed=false;$('#sReset').onclick=function(){if(!armed){armed=true;$('#sMsg').textContent='Nochmal tippen, um den Lernstand wirklich zu löschen.';setTimeout(function(){armed=false},4000);return}st={};save();armed=false;$('#sMsg').textContent='Lernstand gelöscht.';home()};
+
+theme(LS.get('theme','auto'));home();
+document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.closest&&t.closest('input,select')))e.preventDefault()});
+})();
+</script>
+<script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
+(function(){var V='1',busy=false;
+function check(){if(busy||!window.fetch)return;busy=true;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
+ if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
+addEventListener('load',function(){setTimeout(check,800)});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+})();</script>
+</body></html>
