@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="3">
+<meta name="app-version" content="4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -153,6 +153,28 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .act{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--bl)}
 .act.dz{color:var(--no)}
+.pipe{stroke-width:2.6!important}.pipe.ab{stroke-width:3.4!important}.flow{stroke-width:1!important;stroke-dasharray:1.5 5}
+.port{stroke-width:1.2}.port.sel,.port.err{stroke-width:2}
+.pulse{fill:none;stroke:var(--rd);stroke-width:1.6;animation:pls 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pls{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.stage{position:relative;touch-action:none}
+.zbt{display:flex;justify-content:flex-end;gap:6px;margin:0 2px 6px}
+.zbt button{all:unset;width:32px;height:30px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:700 20px Barlow,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pal{position:relative}.pal .cnt{position:absolute;top:4px;right:6px;font-size:10px;font-weight:700;color:var(--bl)}
+.pal.off{opacity:.35;cursor:not-allowed}
+.pal.pulse{border-color:var(--rd);animation:palp 1.2s ease-in-out infinite}
+@keyframes palp{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--rd) 30%,transparent)}}
+.ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}.ttl b{font-size:17px}.lvl{font-size:12.5px;font-weight:600;color:var(--rd)}
+.guide{border-left:4px solid var(--rd)}.guide p{margin:6px 0 0;font-size:15.5px;line-height:1.4}
+.guide .gh{display:flex;justify-content:space-between;font-size:14px}.guide .gh span{color:var(--mute)}
+.guide .bar{height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.guide .bar i{display:block;height:100%;background:var(--rd)}
+.guide .why{font-size:13.5px;color:var(--mute)}
+.mdl{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}
+.mbox{background:var(--card);border-radius:20px;padding:18px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mbox h3{margin:0}.mbox p{margin:0;line-height:1.45}.perr{color:var(--no)}
+.mbox .row{display:flex;gap:8px}.mbox .row .btn{flex:1;font-size:15px;padding:10px}
+.lvb{all:unset;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.lvb b{font-size:17px}.lvb span{font-size:13.5px;color:var(--mute)}.lvb:active{border-color:var(--bl);background:var(--blS)}
 </style></head><body>
 <header><img src="apple-touch-icon.png" alt=""><h1>Azubi SHK<small id="sub">Werkstatt-Training</small></h1>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -198,10 +220,11 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 <div class="topic" style="opacity:.5;cursor:default"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg></div><div><b>Heizung</b><span>Kessel, Pumpe, Mischer, Ausdehnungsgefäß</span></div><div class="pc">bald</div></div>
 </div></div>
 <div id="hStudio" hidden>
-<div class="qtop"><button class="back" id="hBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b id="hTitle"></b><label class="simsw"><span>Simulation</span><input type="checkbox" id="hSim"><i></i></label></div>
+<div class="qtop"><button class="back" id="hBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="ttl"><b id="hTitle"></b><span class="lvl" id="hLvl"></span></div><label class="simsw"><span>Simulation</span><input type="checkbox" id="hSim"><i></i></label></div>
 <div class="card task" id="hTask"></div>
+<div class="card guide" id="hGuide" hidden></div>
 <div class="pals" id="hPal"></div>
-<div class="stage"><svg id="hSvg" viewBox="0 0 360 330"></svg></div>
+<div class="zbt"><button id="hZin" aria-label="Vergrößern">+</button><button id="hZout" aria-label="Verkleinern">−</button><button id="hZfit" aria-label="Ganz anzeigen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="stage"><svg id="hSvg" viewBox="0 0 360 330"></svg></div>
 <div class="tools" id="hTools">
 <button class="tool on" data-m="kw"><i style="background:var(--kw)"></i>Kalt</button>
 <button class="tool" data-m="ww"><i style="background:var(--ww)"></i>Warm</button>
@@ -217,6 +240,11 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 <section id="t-elektro"><div class="card soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Elektro</h3><p class="small">Kommt in einem der nächsten Schritte: Leitungen, Aderfarben, Stromkreise.</p></div></section>
 </main>
 
+<div class="mdl" id="hLv" hidden><div class="mbox"><h3 id="hLvT"></h3><p class="small">Wähle dein Level:</p>
+<button class="lvb" data-lv="anf"><b>Anfänger</b><span>Schritt für Schritt erklärt. Danach frei austoben.</span></button>
+<button class="lvb" data-lv="mittel"><b>Mittel</b><span>Nur die Aufgabe. Du baust selbst, die Prüfung zeigt Fehler.</span></button>
+<button class="btn alt" id="hLvX">Abbrechen</button></div></div>
+<div class="mdl" id="hPop" hidden><div class="mbox"><h3 class="perr">Achtung, so nicht</h3><p id="hPopT"></p><div class="row"><button class="btn alt" id="hPopUndo">Leitung entfernen</button><button class="btn" id="hPopOk">Verstanden</button></div></div></div>
 <nav class="tabbar" role="tablist">
 <button role="tab" data-t="werkstatt" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg><span>Werkstatt</span></button>
 <button role="tab" data-t="fahrplan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Fahrplan</span></button>
@@ -231,7 +259,7 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 3</p>
+<p class="small" style="margin:6px 2px 0">Version 4</p>
 </div></div>
 
 <script>
@@ -374,7 +402,7 @@ var PARTS={
   ports:{ww:{x:-8,y:-76,dir:'v',want:'ww',lbl:'warm (links)'},kw:{x:8,y:-76,dir:'v',want:'kw',lbl:'kalt (rechts)'},ab:{x:0,y:18,dir:'v',want:'ab',lbl:'Ablauf'}}},
  wc:{name:'WC mit Spülkasten',ab:'WC',box:[-28,-84,28,36],draw:function(g){el('rect',{x:-18,y:-72,width:36,height:20,rx:3,class:'st-f'},g);el('path',{d:'M-8 -62h16M0 -52V-6',class:'st-l'},g);el('path',{d:'M-22 -6H22Q20 20 8 24V30H-8V24Q-20 20 -22 -6Z',class:'st-f'},g)},
   ports:{kw:{x:-10,y:-76,dir:'v',want:'kw',lbl:'Spülkasten'},ab:{x:0,y:34,dir:'v',want:'ab',lbl:'Ablauf'}}},
- fall:{name:'Fallleitung',ab:'FL',box:[-10,-130,10,130],draw:function(g){el('path',{d:'M0 -126V126',class:'pipe ab',style:'stroke-width:7'},g)},
+ fall:{name:'Fallleitung',ab:'FL',box:[-10,-130,10,130],draw:function(g){el('path',{d:'M0 -126V126',class:'pipe ab',style:'stroke-width:4.5'},g)},
   ports:{top:{x:0,y:-128,dir:'v',want:'ab',lbl:'oben'},s1:{x:0,y:-40,dir:'h',want:'ab',lbl:'Abzweig'},s2:{x:0,y:16,dir:'h',want:'ab',lbl:'Abzweig'},s3:{x:0,y:46,dir:'h',want:'ab',lbl:'Abzweig'},s4:{x:0,y:76,dir:'h',want:'ab',lbl:'Abzweig'},s5:{x:0,y:96,dir:'h',want:'ab',lbl:'Abzweig'},s6:{x:0,y:116,dir:'h',want:'ab',lbl:'Abzweig'},bot:{x:0,y:128,dir:'v',want:'ab',lbl:'unten'}},
   internal:[['top','s1'],['s1','s2'],['s2','s3'],['s3','s4'],['s4','s5'],['s5','s6'],['s6','bot']]},
  haube:{name:'Lüftungshaube',ab:'LH',box:[-16,-12,16,16],draw:function(g){el('path',{d:'M-14 0L0 -10L14 0M-10 0V3M10 0V3M0 3V10',class:'st-l'},g)},ports:{p:{x:0,y:12,dir:'v',want:'ab',lbl:'Anschluss'}}},
@@ -394,7 +422,7 @@ function ico(t){var s=el('svg',{viewBox:PARTS[t].box[0]+' '+PARTS[t].box[1]+' '+
 function roofY(x){return 72-(x-230)*0.14}
 var SC={
  bad:{title:'Das komplette Bad',view:[360,330],task:'Baue das Bad auf: Fallleitung mit Lüftung über Dach, darunter zum Kanal. Kalt zu allen, warm zu Waschtisch und Dusche. Abwasser mit richtiger Nennweite: WC DN 100, Waschtisch DN 40, Dusche DN 50.',
-  palette:['fall','haube','wc','wt','du'],media:['kw','ww','ab'],
+  palette:['fall','haube','wc','wt','du'],max:{fall:1,haube:1,wc:1,wt:1,du:1},media:['kw','ww','ab'],
   fixed:{skw:{x:12,y:84,dir:'h',want:'src-kw',src:'kw',lbl:'Kaltwasser'},sww:{x:12,y:102,dir:'h',want:'src-ww',src:'ww',lbl:'Warmwasser'},kanal:{x:350,y:312,dir:'h',want:'kanal',sink:'ab',lbl:'Kanal'}},
   bg:function(g){el('path',{d:'M220 '+roofY(220)+'L360 '+roofY(360),class:'st-l'},g);tx(g,262,roofY(262)+14,'Dach');
    el('rect',{x:0,y:246,width:360,height:84,fill:'currentColor',opacity:.05},g);el('path',{d:'M4 246H356',class:'st-l'},g);var h='';for(var i=8;i<356;i+=9)h+='M'+i+' 252l6 -6';el('path',{d:h,class:'st-l','stroke-width':1,opacity:.45},g);tx(g,6,262,'Fußboden Bad');
@@ -402,7 +430,7 @@ var SC={
   sol:{parts:[['fall',318,180],['haube',318,28],['wc',258,212],['wt',176,170],['du',72,240]],pipes:[['f:kanal','0:bot','ab',100],['1:p','0:top','ab',100],['2:ab','0:s4','ab',100],['3:ab','0:s5','ab',40],['4:ab','0:s6','ab',50],['f:skw','4:kw','kw'],['f:skw','3:kw','kw'],['f:skw','2:kw','kw'],['f:sww','4:ww','ww'],['f:sww','3:ww','ww']]},
   check:checkBad},
  spe:{title:'Warmwasserspeicher anschließen',view:[360,300],task:'Schließe den Speicher an: Kaltwasser unten rein mit Absperrventil, Rückflussverhinderer und Sicherheitsventil. Warmwasser oben raus zur Zapfstelle.',
-  palette:['spe','abs','rv','sv','zap'],media:['kw','ww'],
+  palette:['spe','abs','rv','sv','zap'],max:{spe:1,abs:1,rv:1,sv:1,zap:1},media:['kw','ww'],
   fixed:{skw:{x:12,y:236,dir:'h',want:'src-kw',src:'kw',lbl:'Kaltwasser'}},
   bg:function(g){tx(g,6,220,'Kaltwasser vom Hausanschluss')},
   sol:{parts:[['spe',246,150],['abs',66,236],['rv',114,236],['sv',168,262],['zap',318,72]],pipes:[['f:skw','1:a','kw'],['1:b','2:in','kw'],['2:out','0:kw','kw'],['2:out','3:in','kw'],['0:ww','4:in','ww']]},
@@ -410,7 +438,13 @@ var SC={
 };
 
 /* ================= Zustand ================= */
-var cur=null,S=null,tool='kw',dn=100,sel=null,placing=null,sim=false,checked=false,errN={},hist=[];
+var cur=null,S=null,tool='kw',dn=100,sel=null,placing=null,sim=false,checked=false,errN={},hist=[],level='mittel',cam=null,suppress=false;
+function world(){var v=SC[cur].view;return{x0:-v[0]*0.6,y0:-v[1]*0.6,x1:v[0]*1.6,y1:v[1]*1.6}}
+function fit(){var v=SC[cur].view;cam={x:0,y:0,w:v[0],h:v[1]};applyCam()}
+function applyCam(){var v=SC[cur].view,W=world();cam.w=Math.min(Math.max(cam.w,v[0]*0.45),v[0]*1.8);cam.h=cam.w*v[1]/v[0];cam.x=Math.min(Math.max(cam.x,W.x0),W.x1-cam.w);cam.y=Math.min(Math.max(cam.y,W.y0),W.y1-cam.h);svg.setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.h)}
+function zoom(f,cx,cy){if(cx==null){cx=cam.x+cam.w/2;cy=cam.y+cam.h/2}var nw=cam.w*f;var v=SC[cur].view;nw=Math.min(Math.max(nw,v[0]*0.45),v[0]*1.8);var k=nw/cam.w;cam.x=cx-(cx-cam.x)*k;cam.y=cy-(cy-cam.y)*k;cam.w=nw;applyCam()}
+function used(t){return S.parts.filter(function(p){return p.t===t}).length}
+function maxOf(t){var m=SC[cur].max||{};return m[t]||99}
 function key(){return 'azshk_studio_'+cur}
 function load(){try{S=JSON.parse(localStorage.getItem(key()))}catch(e){S=null}if(!S||!S.parts)S={parts:[],pipes:[]}}
 function save(){try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}}
@@ -442,8 +476,8 @@ function fed(){var R={};['kw','ww','ab'].forEach(function(m){R[m]=reach(graph(m)
 function partsOf(t){var r=[];S.parts.forEach(function(p,i){if(p.t===t)r.push(i)});return r}
 
 /* ================= Zeichnen ================= */
-function draw(){var sc=SC[cur];svg.setAttribute('viewBox','0 0 '+sc.view[0]+' '+sc.view[1]);svg.innerHTML='';
- var g=el('g',{},svg);var dots='';for(var x=6;x<sc.view[0];x+=12)for(var y=6;y<sc.view[1];y+=12)dots+='M'+x+' '+y+'h.01';
+function draw(){var sc=SC[cur];if(!cam)fit();applyCam();svg.innerHTML='';var W=world();
+ var g=el('g',{},svg);el('rect',{x:W.x0,y:W.y0,width:W.x1-W.x0,height:W.y1-W.y0,fill:'transparent',class:'bgr'},g);var dots='';for(var x=Math.ceil(W.x0/12)*12+6;x<W.x1;x+=12)for(var y=Math.ceil(W.y0/12)*12+6;y<W.y1;y+=12)dots+='M'+x+' '+y+'h.01';
  el('path',{d:dots,stroke:'currentColor','stroke-width':1.3,'stroke-linecap':'round',opacity:.13},g);sc.bg(g);
  var F=fed(),simInfo=sim?simState(F):{};
  var pg=el('g',{},svg);
@@ -451,7 +485,7 @@ function draw(){var sc=SC[cur];svg.setAttribute('viewBox','0 0 '+sc.view[0]+' '+
   el('path',{d:d,class:'pipe '+p[2]+(bad?' bad':'')},pg);
   if(sim&&F[p[2]][p[0]]&&F[p[2]][p[1]]&&!(checked&&bad))el('path',{d:d,class:'flow '+p[2]},pg);
   if(p[2]==='ab'&&p[3]){var c=mid(d);if(c&&c[2]>=34){var b=el('g',{transform:'translate('+c[0]+' '+c[1]+')'},pg);el('rect',{x:-15,y:-7,width:30,height:14,rx:7,class:'dnb'},b);tx(b,0,3.5,'DN '+p[3],'dnt','middle')}}
-  var hit=el('path',{d:d,stroke:'transparent','stroke-width':14,fill:'none'},pg);
+  var hit=el('path',{d:d,class:'phit',stroke:'transparent','stroke-width':14,fill:'none'},pg);
   hit.addEventListener('click',function(ev){if(tool==='del'){ev.stopPropagation();push();S.pipes.splice(i,1);changed('Leitung gelöscht.')}})});
  var partG=el('g',{},svg);
  S.parts.forEach(function(p,i){var D=PARTS[p.t],gi=el('g',{transform:'translate('+p.x+' '+p.y+')',class:'part'},partG);
@@ -461,8 +495,8 @@ function draw(){var sc=SC[cur];svg.setAttribute('viewBox','0 0 '+sc.view[0]+' '+
  var portG=el('g',{},svg);
  function portDot(n){var d=node(n);if(!d)return;var used=S.pipes.filter(function(p){return p[0]===n||p[1]===n});
   var cls='port';if(used.length)cls+=' '+used[used.length-1][2];if(sel===n)cls+=' sel';if(checked&&errN[n])cls+=' err';
-  el('circle',{cx:d.x,cy:d.y,r:n.indexOf('f:')===0?6.5:5,class:cls},portG);
-  var h=el('circle',{cx:d.x,cy:d.y,r:11,class:'hit'},portG);h.addEventListener('click',function(ev){ev.stopPropagation();tapPort(n)})}
+  if(guideP[n])el('circle',{cx:d.x,cy:d.y,r:8,class:'pulse'},portG);el('circle',{cx:d.x,cy:d.y,r:n.indexOf('f:')===0?4.6:3.6,class:cls},portG);
+  var h=el('circle',{cx:d.x,cy:d.y,r:10,class:'hit','data-n':n},portG);h.addEventListener('click',function(ev){ev.stopPropagation();tapPort(n)})}
  Object.keys(sc.fixed).forEach(function(k){portDot('f:'+k)});
  S.parts.forEach(function(p,i){Object.keys(PARTS[p.t].ports).forEach(function(k){portDot(i+':'+k)})});
 }
@@ -471,7 +505,7 @@ function simState(F){var r={};S.parts.forEach(function(p,i){if(p.t==='spe'&&F.kw
 /* ================= Bedienung ================= */
 function hint(t){$('#hHint').textContent=t}
 function push(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()}
-function changed(t){checked=false;errN={};save();draw();if(t)hint(t);$('#hRes').innerHTML=''}
+function changed(t){checked=false;errN={};save();guide();draw();updPal();if(t)hint(t);$('#hRes').innerHTML=''}
 function tapPort(n){
  if(tool==='del'){hint('Zum Löschen tippe auf eine Leitung oder ein Bauteil.');return}
  if(placing){placing=null;markPal()}
@@ -479,32 +513,60 @@ function tapPort(n){
  if(sel===n){sel=null;draw();hint('Auswahl aufgehoben.');return}
  var a=sel;sel=null;
  if(S.pipes.some(function(p){return (p[0]===a&&p[1]===n||p[0]===n&&p[1]===a)})){draw();hint('Diese Verbindung gibt es schon.');return}
- push();S.pipes.push(tool==='ab'?[a,n,tool,dn]:[a,n,tool]);changed(MED[tool]+' verlegt: '+name(a)+' → '+name(n)+'.')}
+ push();var np=tool==='ab'?[a,n,tool,dn]:[a,n,tool];S.pipes.push(np);changed(MED[tool]+' verlegt: '+name(a)+' → '+name(n)+'.');var w=wrongNow(np);if(w)pop(w)}
+function explain(n,m){var d=node(n);if(okEnd(n,m))return null;
+ if(d.t==='wc'&&m==='ww')return 'Der WC-Spülkasten bekommt nur Kaltwasser. Warmwasser wäre Energieverschwendung und hygienisch unnötig.';
+ if((d.want==='kw'||d.want==='ww')&&(m==='kw'||m==='ww')&&(d.t==='wt'||d.t==='du'))return d.obj+': Warmwasser kommt links an, Kaltwasser rechts (von vorne gesehen). So ist es bei allen Armaturen genormt, damit niemand sich verbrüht.';
+ if(d.want==='ab'&&m!=='ab')return name(n)+' ist ein Ablauf. Hier kommt nur die Abwasserleitung dran, niemals Trinkwasser.';
+ if(m==='ab')return name(n)+' ist ein Trinkwasseranschluss. Abwasser darf nie mit Trinkwasser verbunden werden, sonst verkeimt das Trinkwasser.';
+ if(d.want==='src-kw'&&m==='ww')return 'Das ist der Kaltwasseranschluss. Warmwasser kommt vom Warmwasser-Anschluss bzw. vom Speicher.';
+ if(d.want==='src-ww'&&m==='kw')return 'Das ist der Warmwasseranschluss. Für Kaltwasser nimm den Kaltwasser-Anschluss.';
+ if(d.t==='spe'&&d.want==='kw')return 'Unten am Speicher kommt das Kaltwasser rein. Warmes Wasser steigt nach oben und wird dort entnommen.';
+ if(d.t==='spe'&&d.want==='ww')return 'Oben am Speicher wird das Warmwasser entnommen, weil warmes Wasser oben steht. Kaltwasser gehört nach unten.';
+ if(d.t==='zap')return 'Die Zapfstelle wird hier mit Warmwasser vom Speicher (oben) versorgt.';
+ if(d.t==='abs'||d.t==='rv'||d.t==='sv')return d.obj+' sitzt in der Kaltwasserleitung vor dem Speicher, nicht in der Warmwasserleitung.';
+ return name(n)+': '+MED[m]+' passt hier nicht.'}
+var REQDN={wc:100,wt:40,du:50};
+function wrongNow(p){var m=p[2];for(var k=0;k<2;k++){var e=explain(p[k],m);if(e)return e}
+ if(m==='ab'){for(var j=0;j<2;j++){var d=node(p[j]);if(d.t&&REQDN[d.t]&&d.want==='ab'&&(p[3]||0)<REQDN[d.t])return d.obj+': Der Ablauf braucht mindestens DN '+REQDN[d.t]+'. Mit DN '+p[3]+' wäre die Leitung zu eng und würde verstopfen. Lösche die Leitung und wähle unten die richtige Nennweite.';
+  if(d.t==='fall'||d.t==='haube'||d.want==='kanal'){var o=node(p[1-j]);if((o.t==='fall'||o.t==='haube'||o.want==='kanal')&&(p[3]||0)<100)return 'Fallleitung, Lüftung über Dach und der Anschluss zum Kanal brauchen DN 100, weil hier das Abwasser aller Objekte zusammenkommt.'}}}
+ if(m==='kw'){var F=fed();S.parts.forEach(function(){});var rv=partsOf('rv')[0];if(rv!=null){var g0=reach(graph('kw',function(i,q){return q.t==='rv'}),['f:skw']);if(g0[rv+':out']&&!g0[rv+':in']&&(p[0].indexOf(rv+':')===0||p[1].indexOf(rv+':')===0))return 'Der Rückflussverhinderer ist falsch herum eingebaut. Die Pfeilspitze muss in Fließrichtung zeigen, also zum Speicher. Sonst kommt gar kein Wasser durch.'}}
+ return null}
+function pop(t){$('#hPopT').textContent=t;$('#hPop').hidden=false}
 function svgPt(ev){var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
 function inSvg(ev){var r=svg.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom}
-function clampPos(t,x,y){var b=PARTS[t].box,v=SC[cur].view;return[Math.min(Math.max(snap(x),-b[0]),v[0]-b[2]),Math.min(Math.max(snap(y),-b[1]),v[1]-b[3])]}
-function place(t,x,y){var p=clampPos(t,x,y);push();S.parts.push({t:t,x:p[0],y:p[1]});changed(PARTS[t].name+' platziert. Verschieben: Bauteil ziehen.')}
+function clampPos(t,x,y){var b=PARTS[t].box,W=world();return[Math.min(Math.max(snap(x),W.x0-b[0]),W.x1-b[2]),Math.min(Math.max(snap(y),W.y0-b[1]),W.y1-b[3])]}
+function place(t,x,y){if(used(t)>=maxOf(t)){pop('„'+PARTS[t].name+'“ darfst du in dieser Aufgabe nur '+maxOf(t)+'× verwenden und es ist schon in der Zeichnung. Du kannst das Bauteil verschieben oder mit „Löschen“ entfernen.');return}var p=clampPos(t,x,y);push();S.parts.push({t:t,x:p[0],y:p[1]});changed(PARTS[t].name+' platziert. Verschieben: Bauteil ziehen.')}
 /* Bauteil verschieben / löschen */
 var drag=null;
-function partDown(ev,i){ev.preventDefault();var p=S.parts[i],pt=svgPt(ev);drag={i:i,dx:pt.x-p.x,dy:pt.y-p.y,sx:ev.clientX,sy:ev.clientY,moved:false,before:JSON.stringify(S)};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
-svg.addEventListener('pointermove',function(ev){if(!drag)return;if(!drag.moved&&Math.hypot(ev.clientX-drag.sx,ev.clientY-drag.sy)<5)return;drag.moved=true;var pt=svgPt(ev),p=S.parts[drag.i],c=clampPos(p.t,pt.x-drag.dx,pt.y-drag.dy);if(c[0]!==p.x||c[1]!==p.y){p.x=c[0];p.y=c[1];draw()}});
-svg.addEventListener('pointerup',function(ev){if(!drag)return;var d=drag;drag=null;
+function partDown(ev,i){ev.preventDefault();if(Object.keys(ptrs).length>1)return;var p=S.parts[i],pt=svgPt(ev);drag={i:i,dx:pt.x-p.x,dy:pt.y-p.y,sx:ev.clientX,sy:ev.clientY,moved:false,before:JSON.stringify(S)};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
+var ptrs={},pan=null,pinch=null;
+svg.addEventListener('pointerdown',function(ev){ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};var ids=Object.keys(ptrs);
+ if(ids.length===2){drag=null;pan=null;var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),w:cam.w};return}
+ var tc=ev.target.classList;if(!drag&&!(tc&&(tc.contains('hit')||tc.contains('phit')))){pan={sx:ev.clientX,sy:ev.clientY,cx:cam.x,cy:cam.y,moved:false};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}});
+svg.addEventListener('pointermove',function(ev){if(ptrs[ev.pointerId])ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+ if(pinch){var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>10){var r=svg.getBoundingClientRect(),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,cx=cam.x+(mx-r.left)/r.width*cam.w,cy=cam.y+(my-r.top)/r.height*cam.h;zoom(pinch.w*pinch.d/d/cam.w,cx,cy)}}return}
+ if(pan){var dx=ev.clientX-pan.sx,dy=ev.clientY-pan.sy;if(!pan.moved&&Math.hypot(dx,dy)<5)return;pan.moved=true;var r2=svg.getBoundingClientRect();cam.x=pan.cx-dx*cam.w/r2.width;cam.y=pan.cy-dy*cam.h/r2.height;applyCam();return}
+ if(!drag)return;if(!drag.moved&&Math.hypot(ev.clientX-drag.sx,ev.clientY-drag.sy)<5)return;drag.moved=true;var pt=svgPt(ev),p=S.parts[drag.i],c=clampPos(p.t,pt.x-drag.dx,pt.y-drag.dy);if(c[0]!==p.x||c[1]!==p.y){p.x=c[0];p.y=c[1];draw()}});
+function ptrEnd(ev){delete ptrs[ev.pointerId];if(pinch&&Object.keys(ptrs).length<2){pinch=null;suppress=true;setTimeout(function(){suppress=false},300)}if(pan){if(pan.moved){suppress=true;setTimeout(function(){suppress=false},300)}pan=null}}
+svg.addEventListener('pointerup',function(ev){ptrEnd(ev);if(!drag)return;var d=drag;drag=null;
  if(d.moved){hist.push(d.before);changed(PARTS[S.parts[d.i].t].name+' verschoben.');return}
  if(tool==='del'){push();var nm=PARTS[S.parts[d.i].t].name;S.parts.splice(d.i,1);
   S.pipes=S.pipes.filter(function(p){return !(p[0].split(':')[0]==d.i&&p[0].indexOf('f:')<0)&&!(p[1].split(':')[0]==d.i&&p[1].indexOf('f:')<0)}).map(function(p){return p.map(function(n,k){if(k>1||n.indexOf('f:')===0)return n;var j=n.indexOf(':'),pi=+n.slice(0,j);return pi>d.i?(pi-1)+n.slice(j):n})});
   changed(nm+' gelöscht.')}});
-svg.addEventListener('pointercancel',function(){drag=null});
-svg.addEventListener('click',function(ev){if(placing&&!drag){var pt=svgPt(ev);place(placing,pt.x,pt.y);placing=null;markPal()}});
+svg.addEventListener('pointercancel',function(ev){ptrEnd(ev);drag=null});
+svg.addEventListener('click',function(ev){if(suppress)return;if(placing&&!drag){var pt=svgPt(ev);place(placing,pt.x,pt.y);placing=null;markPal()}});
 /* Bauteile-Leiste: ziehen oder antippen */
 var ghost=null;
-function buildPalette(){var pal=$('#hPal');pal.innerHTML='';SC[cur].palette.forEach(function(t){var b=document.createElement('button');b.className='pal';b.dataset.t=t;b.appendChild(ico(t));var s=document.createElement('span');s.textContent=PARTS[t].name;b.appendChild(s);var a=document.createElement('em');a.textContent=PARTS[t].ab;b.appendChild(a);pal.appendChild(b);
+function buildPalette(){var pal=$('#hPal');pal.innerHTML='';SC[cur].palette.forEach(function(t){var b=document.createElement('button');b.className='pal';b.dataset.t=t;b.appendChild(ico(t));var s=document.createElement('span');s.textContent=PARTS[t].name;b.appendChild(s);var a=document.createElement('em');a.textContent=PARTS[t].ab;b.appendChild(a);var c=document.createElement('b');c.className='cnt';b.appendChild(c);pal.appendChild(b);
  var st=null;
  b.addEventListener('pointerdown',function(ev){st={x:ev.clientX,y:ev.clientY,id:ev.pointerId,drag:false}});
  b.addEventListener('pointermove',function(ev){if(!st)return;if(!st.drag&&Math.hypot(ev.clientX-st.x,ev.clientY-st.y)>8&&Math.abs(ev.clientY-st.y)>Math.abs(ev.clientX-st.x)*0.6){st.drag=true;try{b.setPointerCapture(st.id)}catch(e){}ghost=document.createElement('div');ghost.className='ghost';ghost.appendChild(ico(t));document.body.appendChild(ghost)}
-  if(st.drag){ev.preventDefault();ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';svg.classList.toggle('drop',inSvg(ev))}});
+  if(st.drag&&used(t)>=maxOf(t)){st=null;if(ghost){ghost.remove();ghost=null}place(t,0,0);return}if(st.drag){ev.preventDefault();ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';svg.classList.toggle('drop',inSvg(ev))}});
  b.addEventListener('pointerup',function(ev){if(!st)return;var s=st;st=null;if(s.drag){if(ghost){ghost.remove();ghost=null}svg.classList.remove('drop');if(inSvg(ev)){var pt=svgPt(ev);place(t,pt.x,pt.y)}else hint('Zum Ablegen auf die Zeichnung ziehen.');return}
-  if(Math.hypot(ev.clientX-s.x,ev.clientY-s.y)<8){placing=placing===t?null:t;markPal();hint(placing?PARTS[t].name+': Tippe auf die Zeichnung, wo es hin soll. Oder direkt hineinziehen.':'')}});
+  if(Math.hypot(ev.clientX-s.x,ev.clientY-s.y)<8){if(used(t)>=maxOf(t)){place(t,0,0);return}placing=placing===t?null:t;markPal();hint(placing?PARTS[t].name+': Tippe auf die Zeichnung, wo es hin soll. Oder direkt hineinziehen.':'')}});
  b.addEventListener('pointercancel',function(){st=null;if(ghost){ghost.remove();ghost=null}})})}
+function updPal(){$$('#hPal .pal').forEach(function(b){var t=b.dataset.t,u=used(t),m=maxOf(t);b.querySelector('.cnt').textContent=m<99?(m-u)+'×':'';b.classList.toggle('off',u>=m);b.classList.toggle('pulse',guideT===t)})}
 function markPal(){$$('#hPal .pal').forEach(function(b){b.classList.toggle('on',b.dataset.t===placing)})}
 function setTool(t){tool=t;sel=null;$$('#hTools .tool').forEach(function(x){x.classList.toggle('on',x.dataset.m===t)});$('#hDn').hidden=t!=='ab';draw();
  hint(t==='del'?'Tippe auf eine Leitung oder ein Bauteil, um es zu löschen.':MED[t]+(t==='ab'?' DN '+dn:'')+': Tippe einen Anschlusspunkt an und dann das Ziel.')}
@@ -518,14 +580,56 @@ $('#hUndo').onclick=function(){if(!hist.length){hint('Nichts zum Rückgängigmac
 $('#hSol').onclick=function(){push();var so=SC[cur].sol;S={parts:so.parts.map(function(p){return{t:p[0],x:p[1],y:p[2]}}),pipes:so.pipes.map(function(p){return p.slice()})};changed('So sieht eine richtige Lösung aus. Mit „Neu“ probierst du es selbst.')};
 $('#hClear').onclick=function(){if(!S.parts.length&&!S.pipes.length)return;push();S={parts:[],pipes:[]};changed('Alles gelöscht. Zieh die Bauteile aus der Leiste in die Zeichnung.')};
 $('#hSim').onchange=function(){sim=$('#hSim').checked;draw();if(sim)hint(cur==='spe'?'Der Speicher heizt auf, das Wasser dehnt sich aus: Das Sicherheitsventil tropft in den Trichter, das ist normal.':'Wasser fließt durch alle verbundenen Leitungen, Abwasser mit Gefälle in den Kanal.')};
-function open(id){cur=id;load();hist=[];sel=null;placing=null;checked=false;errN={};sim=false;$('#hSim').checked=false;
+function open(id,lv){cur=id;level=lv||'mittel';load();hist=[];sel=null;placing=null;checked=false;errN={};sim=false;$('#hSim').checked=false;cam=null;$('#hPop').hidden=true;
+ $('#hLvl').textContent=level==='anf'?'Anfänger':'Mittel';$('#hGuide').hidden=level!=='anf';$('#hTask').hidden=level==='anf';
  var sc=SC[id];$('#hTitle').textContent=sc.title;$('#hTask').innerHTML='<b>Auftrag:</b> '+sc.task;
  $$('#hTools .tool').forEach(function(b){b.hidden=b.dataset.m!=='del'&&sc.media.indexOf(b.dataset.m)<0});
- buildPalette();setTool('kw');$('#hRes').innerHTML='';$('#hHome').hidden=true;$('#hStudio').hidden=false;window.scrollTo(0,0);
+ buildPalette();guide();setTool('kw');updPal();$('#hRes').innerHTML='';$('#hHome').hidden=true;$('#hStudio').hidden=false;window.scrollTo(0,0);
  hint(S.parts.length?'Weiter geht’s. Bauteile ziehen, Leitungen setzen, dann prüfen.':'Zieh die Bauteile aus der Leiste in die Zeichnung (oder antippen und dann in die Zeichnung tippen).')}
 function close(){$('#hStudio').hidden=true;$('#hHome').hidden=false;states()}
 function states(){$$('[data-sc]').forEach(function(b){var s=b.querySelector('.pc');if(s)s.textContent=localStorage.getItem('azshk_studio_'+b.dataset.sc+'_ok')?'✓':''})}
-$$('[data-sc]').forEach(function(b){b.onclick=function(){open(b.dataset.sc)}});$('#hBack').onclick=close;
+var pend=null;$$('[data-sc]').forEach(function(b){b.onclick=function(){pend=b.dataset.sc;$('#hLvT').textContent=SC[pend].title;$('#hLv').hidden=false}});
+$$('#hLv [data-lv]').forEach(function(b){b.onclick=function(){$('#hLv').hidden=true;if(pend)open(pend,b.dataset.lv)}});$('#hLvX').onclick=function(){$('#hLv').hidden=true};
+$('#hPopOk').onclick=function(){$('#hPop').hidden=true};$('#hPopUndo').onclick=function(){$('#hPop').hidden=true;if(hist.length){S=JSON.parse(hist.pop());changed('Rückgängig gemacht.')}};
+$('#hZin').onclick=function(){zoom(0.8)};$('#hZout').onclick=function(){zoom(1.25)};$('#hZfit').onclick=function(){fit();draw()};
+/* ================= Anfänger: Schritt für Schritt ================= */
+var guideT=null,guideP={};
+function pi(t){return partsOf(t)[0]}
+function pipeAt(n,m){return S.pipes.filter(function(p){return p[2]===m&&(p[0]===n||p[1]===n)})}
+function dnAt(n){var ps=pipeAt(n,'ab');return ps.length?Math.min.apply(null,ps.map(function(p){return p[3]||0})):0}
+function linked(a,b,m,mind){return S.pipes.some(function(p){return p[2]===m&&(p[0]===a&&p[1]===b||p[0]===b&&p[1]===a)&&(!mind||(p[3]||0)>=mind)})}
+var STEPS={
+ bad:[
+  {t:'Zieh die Fallleitung aus der Leiste nach rechts in die Zeichnung.',why:'Die Fallleitung ist das Rückgrat der Entwässerung. Alle Objekte leiten ihr Abwasser hinein.',part:'fall',ok:function(){return pi('fall')!=null}},
+  {t:'Zieh die Lüftungshaube über das Dach, genau über die Fallleitung.',why:'Die Fallleitung wird über Dach entlüftet. So entsteht kein Unterdruck, der die Geruchverschlüsse leersaugt.',part:'haube',ok:function(){var h=pi('haube');return h!=null&&S.parts[h].y<roofY(S.parts[h].x)}},
+  {t:'Wähle unten „Abwasser“ und DN 100. Tippe dann den Punkt an der Lüftungshaube und danach das obere Ende der Fallleitung an.',why:'Die Lüftungsleitung hat dieselbe Nennweite wie die Fallleitung: DN 100.',ports:function(){return[pi('haube')+':p',pi('fall')+':top']},ok:function(){return linked(pi('haube')+':p',pi('fall')+':top','ab',100)}},
+  {t:'Verbinde das untere Ende der Fallleitung mit dem Kanal rechts unten (Abwasser, DN 100).',why:'Unten geht das Abwasser über die Grundleitung in den Kanal.',ports:function(){return[pi('fall')+':bot','f:kanal']},ok:function(){return linked(pi('fall')+':bot','f:kanal','ab',100)}},
+  {t:'Zieh das WC in die Zeichnung, links neben die Fallleitung, unten auf den Fußboden.',why:'Das WC kommt meist nah an die Fallleitung, weil sein Ablauf am dicksten ist.',part:'wc',ok:function(){return pi('wc')!=null}},
+  {t:'Schließe den WC-Ablauf mit Abwasser DN 100 an einen Abzweig der Fallleitung an.',why:'WC-Anschlüsse brauchen mindestens DN 100 (bzw. DN 90), damit nichts verstopft.',ports:function(){return[pi('wc')+':ab']},ok:function(){var f=fed();return f.ab[pi('wc')+':ab']&&dnAt(pi('wc')+':ab')>=100}},
+  {t:'Wähle „Kalt“ und verbinde den Kaltwasser-Anschluss links oben mit dem Spülkasten.',why:'Der Spülkasten bekommt nur Kaltwasser.',ports:function(){return['f:skw',pi('wc')+':kw']},ok:function(){return fed().kw[pi('wc')+':kw']}},
+  {t:'Zieh den Waschtisch in die Zeichnung.',why:'Jetzt kommt das nächste Objekt.',part:'wt',ok:function(){return pi('wt')!=null}},
+  {t:'Schließe den Ablauf vom Waschtisch mit Abwasser DN 40 an die Fallleitung an.',why:'Ein Waschtisch braucht mindestens DN 40. Die Leitung läuft mit Gefälle zur Fallleitung.',ports:function(){return[pi('wt')+':ab']},ok:function(){return fed().ab[pi('wt')+':ab']&&dnAt(pi('wt')+':ab')>=40}},
+  {t:'Verbinde am Waschtisch Kalt rechts und Warm links mit den Anschlüssen links oben.',why:'Warm links, kalt rechts, so ist es bei allen Armaturen. Wähle für die Warmwasserleitung oben „Warm“.',ports:function(){return[pi('wt')+':kw',pi('wt')+':ww','f:skw','f:sww']},ok:function(){var f=fed();return f.kw[pi('wt')+':kw']&&f.ww[pi('wt')+':ww']}},
+  {t:'Zieh die Dusche in die Zeichnung, unten auf den Fußboden.',why:'Das letzte Objekt.',part:'du',ok:function(){return pi('du')!=null}},
+  {t:'Schließe den Ablauf der Dusche mit Abwasser DN 50 an die Fallleitung an.',why:'Duschen brauchen mindestens DN 50.',ports:function(){return[pi('du')+':ab']},ok:function(){return fed().ab[pi('du')+':ab']&&dnAt(pi('du')+':ab')>=50}},
+  {t:'Verbinde an der Duscharmatur Kalt rechts und Warm links.',why:'Auch hier: warm links, kalt rechts.',ports:function(){return[pi('du')+':kw',pi('du')+':ww','f:skw','f:sww']},ok:function(){var f=fed();return f.kw[pi('du')+':kw']&&f.ww[pi('du')+':ww']}}
+ ],
+ spe:[
+  {t:'Zieh den Speicher in die Zeichnung, rechts in die Mitte.',why:'Im Speicher wird das Trinkwasser erwärmt und bereitgehalten.',part:'spe',ok:function(){return pi('spe')!=null}},
+  {t:'Zieh das Absperrventil auf die Kaltwasserleitung, kurz hinter den Anschluss links.',why:'Mit dem Absperrventil kann man den Speicher für Wartung absperren.',part:'abs',ok:function(){return pi('abs')!=null}},
+  {t:'Wähle „Kalt“ und verbinde den Kaltwasser-Anschluss links mit dem Absperrventil.',why:'Das Kaltwasser kommt vom Hausanschluss.',ports:function(){return['f:skw',pi('abs')+':a']},ok:function(){var g=fed().kw,a=pi('abs');return g[a+':a']||g[a+':b']}},
+  {t:'Zieh den Rückflussverhinderer hinter das Absperrventil. Die Pfeilspitze zeigt zum Speicher.',why:'Er verhindert, dass erwärmtes Wasser zurück ins Trinkwassernetz gedrückt wird.',part:'rv',ok:function(){return pi('rv')!=null}},
+  {t:'Verbinde das Absperrventil mit dem Eingang des Rückflussverhinderers (Seite ohne Pfeilspitze).',why:'Reihenfolge in Fließrichtung: erst Absperrventil, dann Rückflussverhinderer.',ports:function(){return[pi('abs')+':b',pi('rv')+':in']},ok:function(){var r=pi('rv'),g=reach(graph('kw',function(i,q){return q.t==='rv'}),['f:skw']);return g[r+':in']&&!g[r+':out']}},
+  {t:'Verbinde den Ausgang des Rückflussverhinderers mit dem Kaltwasser-Anschluss unten am Speicher.',why:'Kaltwasser kommt unten in den Speicher, weil kaltes Wasser schwerer ist.',ports:function(){return[pi('rv')+':out',pi('spe')+':kw']},ok:function(){return fed().kw[pi('spe')+':kw']}},
+  {t:'Zieh das Sicherheitsventil in die Zeichnung, unter die Leitung zwischen Rückflussverhinderer und Speicher.',why:'Beim Aufheizen dehnt sich das Wasser aus. Das Sicherheitsventil verhindert zu hohen Druck.',part:'sv',ok:function(){return pi('sv')!=null}},
+  {t:'Verbinde den Ausgang des Rückflussverhinderers mit dem Sicherheitsventil.',why:'Zwischen Sicherheitsventil und Speicher darf nichts absperrbar sein, sonst wirkt es nicht.',ports:function(){return[pi('rv')+':out',pi('sv')+':in']},ok:function(){var s=pi('sv');return reach(graph('kw',function(i,q){return q.t==='abs'||q.t==='rv'}),[pi('spe')+':kw'])[s+':in']}},
+  {t:'Zieh die Zapfstelle in die Zeichnung, oben rechts.',why:'Hier wird das Warmwasser gezapft.',part:'zap',ok:function(){return pi('zap')!=null}},
+  {t:'Wähle „Warm“ und verbinde den Speicher oben mit der Zapfstelle.',why:'Warmwasser wird oben entnommen, weil warmes Wasser nach oben steigt.',ports:function(){return[pi('spe')+':ww',pi('zap')+':in']},ok:function(){return reach(graph('ww'),[pi('spe')+':ww'])[pi('zap')+':in']}}
+ ]};
+function guide(){guideT=null;guideP={};if(level!=='anf'||!cur)return;var st=STEPS[cur],k=0;while(k<st.length&&st[k].ok())k++;
+ var box=$('#hGuide');if(k>=st.length){box.innerHTML='<div class="gh"><b>Fertig, alle Schritte geschafft!</b><span>'+st.length+'/'+st.length+'</span></div><div class="bar"><i style="width:100%"></i></div><p>Drück jetzt <b>Prüfen</b> und schalte die <b>Simulation</b> ein. Danach kannst du dich frei austoben: Bauteile verschieben, Fehler einbauen und schauen, was die Prüfung sagt.</p>';return}
+ var s=st[k];guideT=s.part||null;if(s.ports)s.ports().forEach(function(n){if(n.indexOf('undefined')<0)guideP[n]=1});
+ box.innerHTML='<div class="gh"><b>Schritt '+(k+1)+' von '+st.length+'</b><span>'+Math.round(k/st.length*100)+' %</span></div><div class="bar"><i style="width:'+Math.round(k/st.length*100)+'%"></i></div><p>'+s.t+'</p><p class="why">'+s.why+'</p>'}$('#hBack').onclick=close;
 var nb=document.querySelector('nav.tabbar button[data-t=haus]');nb.addEventListener('click',function(){if(nb.dataset.was==='1'&&!$('#hStudio').hidden)close();nb.dataset.was='1'});
 $$('nav.tabbar button').forEach(function(b){if(b!==nb)b.addEventListener('click',function(){nb.dataset.was=''})});
 states();
@@ -582,7 +686,7 @@ function checkSpe(){var r=base();need(r,['spe','abs','rv','sv','zap']);
  return r}
 })();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='3',busy=false;
+(function(){var V='4',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
