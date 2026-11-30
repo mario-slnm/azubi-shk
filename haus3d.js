@@ -8,7 +8,7 @@ const MAT = () => ({
   white: M(0xffffff, {roughness: .25}), steel: M(0xb8c0c7, {metalness: .7, roughness: .3}), brass: M(0xc9a24a, {metalness: .8, roughness: .3}),
   kw: M(0x2f6fdc, {roughness: .4}), ww: M(0xd6332a, {roughness: .4}), ab: M(0x8a8f94, {roughness: .5}), heat: M(0xe07a2a),
   glass: M(0x9cc7e8, {transparent: true, opacity: .3}), dark: M(0x2b2f33), wood: M(0xa77b50), spe: M(0xf5f5f5, {roughness: .35}),
-  ghost: M(0xf4f1ec, {transparent: true, opacity: .22})
+  ghost: M(0xf4f1ec, {transparent: true, opacity: .22, depthWrite: false})
 });
 
 function base(container, bg) {
@@ -84,9 +84,10 @@ function F(B, m) {
 export function house(container, opts) {
   const B = base(container, null), m = MAT(), f = F(B, m), {box, pipe} = B;
   const W = 7, D = 5, H = 2.7, K = -2.5;
-  box(14, .1, 12, m.earth, 0, K - .05, 0);
-  [K, 0, H, 2 * H].forEach(y => box(W, .2, D, m.cut, 0, y - .1, 0));
-  [[K, -K], [0, H], [H, H]].forEach(([y, h]) => {
+  box(14, .1, 12, m.earth, 0, K - .3, 0);
+  [K, 0, H, 2 * H].forEach(y => box(W + .04, .2, D + .04, m.cut, 0, y - .1, 0));
+  B.cam.near = .1; B.cam.updateProjectionMatrix();
+  [[K, -K], [0, H], [H, H]].forEach(([y, h0]) => { const h = h0 - .2;
     box(W, h, .2, m.wall, 0, y + h / 2, -D / 2 + .1); box(.2, h, D, m.wall, -W / 2 + .1, y + h / 2, 0);
     const rw = box(.2, h, D, m.ghost, W / 2 - .1, y + h / 2, 0); rw.castShadow = false;
     const pw = box(.12, h, D - .2, m.ghost, .4, y + h / 2, 0); pw.castShadow = false;
