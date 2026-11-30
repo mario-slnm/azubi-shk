@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="5">
+<meta name="app-version" content="6">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -194,6 +194,65 @@ i.pe,.ad.pe{background:repeating-linear-gradient(135deg,#2e9e3e 0 4px,#f2d21b 4p
 .ray{stroke:#f2b705;stroke-width:2;stroke-linecap:round}
 .flame{fill:light-dark(#d6dbe2,#4a525d)}.flame.on{fill:#f08a2b}
 .ebanner{fill:var(--noS);stroke:var(--no);stroke-width:1}.st-t.eban{fill:var(--no);font-weight:700;font-size:11px}
+
+/* ===== Vollbild-Studio ===== */
+body.fs>header,body.fs nav.tabbar{display:none!important}
+html.fs,body.fs{overflow:hidden;overscroll-behavior:none}
+.fsw:not([hidden]){position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.fsbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.fsbar .back{flex:none;width:40px;height:40px}
+.fsbar .ttl b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:15px;border-radius:12px;flex:none}
+.simsw.sm{gap:5px;flex:none}.simsw.sm span{font-size:12.5px}
+.seg2{display:flex;background:var(--card2);border-radius:10px;padding:2px;flex:none}.seg2 button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:6px 9px;border-radius:8px;color:var(--mute)}.seg2 button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fsstage{flex:1;min-height:0;position:relative;border:0!important;border-radius:0!important}
+.fsstage>svg:first-child{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fsstage .zbt{position:absolute;right:8px;top:8px;flex-direction:column;margin:0;z-index:3}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:78px;background:color-mix(in srgb,var(--card) 94%,transparent);border-right:1px solid var(--line);transition:transform .2s;z-index:3;padding:8px 6px}
+.drawer.min{transform:translateX(-100%)}
+.drawer .pals{flex-direction:column;overflow-y:auto;overflow-x:hidden;height:100%;padding:0;margin:0;gap:6px;touch-action:pan-y}
+.drawer .pal{width:100%;min-height:68px;padding:5px 2px;touch-action:pan-y;flex:none}.drawer .pal svg{width:30px;height:30px}.drawer .pal span{font-size:9.5px}.drawer .pal em{font-size:9px}
+.dtog{all:unset;cursor:pointer;position:absolute;left:78px;top:50%;transform:translateY(-50%);width:20px;height:52px;border-radius:0 10px 10px 0;border:1px solid var(--line);border-left:0;background:var(--card);color:var(--mute);z-index:3;transition:left .2s;text-align:center;font-weight:700}
+.drawer.min+.dtog{left:0}
+.toast{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(78%,340px);margin:0;min-height:0;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.3;padding:7px 12px;border-radius:12px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:4}
+.toast.show{opacity:.94}
+.fsbot{background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.bubble .card{margin:0 0 8px;padding:9px 12px;font-size:14.5px;max-height:30vh;overflow:auto;cursor:pointer;position:relative;box-shadow:none}
+.bubble .guide p{font-size:14.5px;margin-top:4px}.bubble .guide .why{font-size:13px}
+.bubble .card::after{content:'▾';position:absolute;right:10px;top:8px;color:var(--mute);font-size:12px}
+.bubble.min .card::after{content:'▸'}
+.bubble.min .card{max-height:38px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:26px}
+.bubble.min .guide>*:not(.gh){display:none}.bubble.min .guide .gh{margin:0}
+.fsbot .dns{margin:0 0 8px}
+.ftools{display:flex;gap:6px}
+.ftools>button{flex:1 1 0}
+.ftools .tool,.ftb{all:unset;flex:1 1 0;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:4px 2px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:11px;text-align:center;line-height:1.1}
+.ftools .tool i{width:16px;height:16px;border-radius:50%}
+.ftb{flex:.8 1 0!important;color:var(--ink)}
+.resb{max-height:55vh;overflow:auto}.resb .reslist{margin:0}
+.fsstage svg.loupe{position:absolute;width:110px!important;height:110px!important;border-radius:50%;border:3px solid var(--ink);background:light-dark(#faf8f4,#20262e);box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;z-index:5;overflow:hidden}
+.loupe .lx{fill:none;stroke:var(--rd);stroke-width:.6}
+.tgtring{fill:none;stroke:#2fbf6b;stroke-width:2.4;opacity:.85}
+.port.dim,.eport.dim{opacity:.25}
+.wprev{stroke-dasharray:5 4;opacity:.85}
+.snap{fill:none;stroke:#2fbf6b;stroke-width:3}.snap.no{stroke:var(--no)}
+
+.mantel{stroke:light-dark(#e9e9e6,#cfd2d6);stroke-width:13;stroke-linecap:round;fill:none}
+.dbox{fill:light-dark(#e9e6df,#3a3f46);stroke:light-dark(#8d8a83,#6f7680);stroke-width:3}.dbox2{fill:light-dark(#f4f2ed,#2c3138)}
+.wago{fill:#ff8a1e;stroke:#c9620a;stroke-width:1}.wago.err{stroke:var(--no);stroke-width:2.5}
+.wslot{fill:#fff;opacity:.85}.whebel{fill:#f2f2f2;stroke:#c9620a;stroke-width:.5}
+.w-g{stroke:#8a8f96}.cu{fill:#d08a3a}
+
+.house{padding:10px 10px 12px}.house svg{display:block;width:100%;height:auto;transition:all .3s}
+.seg3{display:flex;background:var(--card2);border-radius:12px;padding:3px;margin-bottom:8px}.seg3 button{all:unset;flex:1;text-align:center;cursor:pointer;font-size:13.5px;font-weight:600;padding:7px 2px;border-radius:9px;color:var(--mute)}.seg3 button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hroof{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.hwall{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.hkeller{fill:light-dark(#efe9df,#2e2a25)}.hground{stroke:#8a6a4f;stroke-width:3}
+.hfl{font:700 12px Barlow,sans-serif;fill:var(--mute)}
+.hroom rect{fill:light-dark(#f6f8fb,#2a313a);stroke:var(--line);stroke-width:1.5;cursor:pointer}
+.hroom.ok rect{fill:var(--blS);stroke:var(--bl)}.hroom.nx rect{fill:var(--rdS);stroke:var(--rd);stroke-width:2.2}
+.hroom.off rect{cursor:default;opacity:.55}.hroom.off .hrt{fill:var(--mute)}
+.hrt{font:700 13px Barlow,sans-serif;fill:var(--ink);pointer-events:none}.hrs{font:600 11px Barlow,sans-serif;fill:var(--mute);pointer-events:none}.hroom.nx .hrs{fill:var(--rd)}.hroom.ok .hrs{fill:var(--bl)}
+.hprog{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin-top:6px;font-size:14px}.hprog .bar{grid-column:1/3;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.hprog .bar i{display:block;height:100%;background:var(--bl)}.hprog small{grid-column:1/3;color:var(--mute)}
 </style></head><body>
 <header><img src="apple-touch-icon.png" alt=""><h1>Azubi SHK<small id="sub">Werkstatt-Training</small></h1>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -232,28 +291,28 @@ i.pe,.ad.pe{background:repeating-linear-gradient(135deg,#2e9e3e 0 4px,#f2d21b 4p
 <div id="hHome">
 <h2>SHK-Studio</h2>
 <p class="small" style="margin:-4px 2px 12px">Bauteile reinziehen, Leitungen setzen, prüfen und simulieren.</p>
+<div class="card house"><div class="seg3" id="hFloors"><button data-f="all" class="on">Ganzes Haus</button><button data-f="kg">Keller</button><button data-f="eg">EG</button><button data-f="og">OG</button></div>
+<svg id="hHouse" viewBox="0 -20 360 340"></svg>
+<div class="hprog"><b>Haus-Fortschritt</b><span id="hHouseN"></span><div class="bar"><i id="hHouseB"></i></div><small>Tippe auf einen Raum, um ihn zu bauen.</small></div></div>
+<h2 style="margin-top:14px">Alle Aufgaben</h2>
 <div class="topics">
 <button class="topic" data-sc="bad"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><path d="M7 20l-1 2M17 20l1 2"/></svg></div><div><b>Das komplette Bad</b><span>Fallleitung, Lüftung über Dach, Kalt, Warm, Abwasser mit DN</span></div><div class="pc"></div></button>
+<button class="topic" data-sc="kue"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M12 12V5h4"/></svg></div><div><b>Küche</b><span>Spüle und Geschirrspüler</span></div><div class="pc"></div></button>
+<button class="topic" data-sc="gwc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5H7zM5 11h14q0 6-5 7v3h-4v-3q-5-1-5-7z"/></svg></div><div><b>Gäste-WC</b><span>WC und Handwaschbecken</span></div><div class="pc"></div></button>
 <button class="topic" data-sc="spe"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3V1M12 21v2"/></svg></div><div><b>Warmwasserspeicher anschließen</b><span>Absperrventil, Rückflussverhinderer, Sicherheitsventil</span></div><div class="pc"></div></button>
 <div class="topic" style="opacity:.5;cursor:default"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11"/><path d="M9 21v-6h6v6"/></svg></div><div><b>Trinkwasser im Mehrfamilienhaus</b><span>Hausanschluss, Steigstränge, Zirkulation</span></div><div class="pc">bald</div></div>
 <div class="topic" style="opacity:.5;cursor:default"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg></div><div><b>Heizung</b><span>Kessel, Pumpe, Mischer, Ausdehnungsgefäß</span></div><div class="pc">bald</div></div>
 </div></div>
-<div id="hStudio" hidden>
-<div class="qtop"><button class="back" id="hBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="ttl"><b id="hTitle"></b><span class="lvl" id="hLvl"></span></div><label class="simsw"><span>Simulation</span><input type="checkbox" id="hSim"><i></i></label></div>
-<div class="card task" id="hTask"></div>
-<div class="card guide" id="hGuide" hidden></div>
-<div class="pals" id="hPal"></div>
-<div class="zbt"><button id="hZin" aria-label="Vergrößern">+</button><button id="hZout" aria-label="Verkleinern">−</button><button id="hZfit" aria-label="Ganz anzeigen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="stage"><svg id="hSvg" viewBox="0 0 360 330"></svg></div>
-<div class="tools" id="hTools">
-<button class="tool on" data-m="kw"><i style="background:var(--kw)"></i>Kalt</button>
-<button class="tool" data-m="ww"><i style="background:var(--ww)"></i>Warm</button>
-<button class="tool" data-m="ab"><i style="background:var(--ab)"></i>Abwasser</button>
-<button class="tool" data-m="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Löschen</button>
-</div>
+<div id="hStudio" class="fsw" hidden>
+<div class="fsbar"><button class="back" id="hBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="ttl"><b id="hTitle"></b><span class="lvl" id="hLvl"></span></div><label class="simsw sm"><span>Sim</span><input type="checkbox" id="hSim"><i></i></label><button class="btn sm" id="hCheck">Prüfen</button></div>
+<div class="stage fsstage"><svg id="hSvg" viewBox="0 0 360 330"></svg>
+<div class="drawer" id="hDrawer"><div class="pals" id="hPal"></div></div><button class="dtog" id="hDtog" aria-label="Bauteile ein- oder ausblenden">‹</button>
+<div class="zbt"><button id="hZin" aria-label="Vergrößern">+</button><button id="hZout" aria-label="Verkleinern">−</button><button id="hZfit" aria-label="Ganz anzeigen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><p class="hint toast" id="hHint"></p><svg class="loupe" id="hLoupe" hidden></svg></div>
+<div class="fsbot"><div class="bubble" id="hBubble"><div class="card task" id="hTask"></div><div class="card guide" id="hGuide" hidden></div></div>
 <div class="dns" id="hDn" hidden><span>Nennweite:</span><button data-dn="40">DN 40</button><button data-dn="50">DN 50</button><button data-dn="70">DN 70</button><button data-dn="100" class="on">DN 100</button></div>
-<p class="hint" id="hHint"></p>
-<div class="row"><button class="btn" id="hCheck">Prüfen</button><button class="btn alt" id="hUndo">Rückgängig</button><button class="btn alt" id="hSol">Lösung</button><button class="btn alt" id="hClear">Neu</button></div>
-<div id="hRes"></div>
+<div class="ftools" id="hTools"><button class="tool on" data-m="kw"><i style="background:var(--kw)"></i><span>Kalt</span></button><button class="tool" data-m="ww"><i style="background:var(--ww)"></i><span>Warm</span></button><button class="tool" data-m="ab"><i style="background:var(--ab)"></i><span>Abwasser</span></button><button class="tool" data-m="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Löschen</span></button><button class="ftb" id="hUndo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span>Zurück</span></button><button class="ftb" id="hMore"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>Mehr</span></button></div></div>
+<div class="mdl" id="hMoreS" hidden><div class="mbox"><h3>Mehr</h3><button class="lvb" id="hSol"><b>Lösung zeigen</b><span>So sieht eine richtige Lösung aus</span></button><button class="lvb" id="hClear"><b>Neu anfangen</b><span>Alles aus der Zeichnung entfernen</span></button><button class="btn alt" id="hMoreX">Schließen</button></div></div>
+<div class="mdl" id="hResS" hidden><div class="mbox"><h3>Ergebnis</h3><div id="hRes" class="resb"></div><button class="btn" id="hResX">Weiter</button></div></div>
 </div>
 </section>
 <section id="t-elektro">
@@ -287,22 +346,14 @@ i.pe,.ad.pe{background:repeating-linear-gradient(135deg,#2e9e3e 0 4px,#f2d21b 4p
 <p class="small" style="margin:8px 0 0">Elektroarbeiten macht nur eine Elektrofachkraft. Hier lernst du, wie es richtig aussieht.</p></div>
 </div>
 <div id="eQuiz" hidden></div>
-<div id="eStudio" hidden>
-<div class="qtop"><button class="back" id="eBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="ttl"><b id="eTitle"></b><span class="lvl" id="eLvl"></span></div></div>
-<div class="card task" id="eTask"></div>
-<div class="card guide" id="eGuide" hidden></div>
-<div class="zbt"><button id="eZin" aria-label="Vergrößern">+</button><button id="eZout" aria-label="Verkleinern">−</button><button id="eZfit" aria-label="Ganz anzeigen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-<div class="stage"><svg id="eSvg" viewBox="0 0 360 300"></svg></div>
-<div class="tools etools" id="eTools">
-<button class="tool on" data-c="l"><i style="background:#8b5a2b"></i>L braun</button>
-<button class="tool" data-c="s"><i style="background:#1a1a1a;box-shadow:0 0 0 1.5px #888"></i>Schwarz</button>
-<button class="tool" data-c="n"><i style="background:#1f6fd1"></i>N blau</button>
-<button class="tool" data-c="pe"><i class="pe"></i>PE</button>
-<button class="tool" data-c="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Löschen</button>
-</div>
-<p class="hint" id="eHint"></p>
-<div class="row"><button class="btn" id="eCheck">Prüfen</button><button class="btn alt" id="eUndo">Rückgängig</button><button class="btn alt" id="eSol">Lösung</button><button class="btn alt" id="eClear">Neu</button></div>
-<div id="eRes"></div>
+<div id="eStudio" class="fsw" hidden>
+<div class="fsbar"><button class="back" id="eBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="ttl"><b id="eTitle"></b><span class="lvl" id="eLvl"></span></div><div class="seg2" id="eView"><button data-v="dose" class="on">Dose</button><button data-v="plan">Plan</button></div><button class="btn sm" id="eCheck">Prüfen</button></div>
+<div class="stage fsstage"><svg id="eSvg" viewBox="0 0 360 300"></svg>
+<div class="zbt"><button id="eZin" aria-label="Vergrößern">+</button><button id="eZout" aria-label="Verkleinern">−</button><button id="eZfit" aria-label="Ganz anzeigen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><p class="hint toast" id="eHint"></p><svg class="loupe" id="eLoupe" hidden></svg></div>
+<div class="fsbot"><div class="bubble" id="eBubble"><div class="card task" id="eTask"></div><div class="card guide" id="eGuide" hidden></div></div>
+<div class="ftools" id="eTools"><button class="tool on" data-c="l"><i style="background:#8b5a2b"></i><span>L braun</span></button><button class="tool" data-c="s"><i style="background:#1a1a1a;box-shadow:0 0 0 1.5px #888"></i><span>Schwarz</span></button><button class="tool" data-c="n"><i style="background:#1f6fd1"></i><span>N blau</span></button><button class="tool" data-c="pe"><i class="pe"></i><span>PE</span></button><button class="tool" data-c="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Löschen</span></button><button class="ftb" id="eUndo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span>Zurück</span></button><button class="ftb" id="eMore"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>Mehr</span></button></div></div>
+<div class="mdl" id="eMoreS" hidden><div class="mbox"><h3>Mehr</h3><button class="lvb" id="eSol"><b>Lösung zeigen</b><span>So ist es richtig verdrahtet</span></button><button class="lvb" id="eClear"><b>Neu anfangen</b><span>Alles aus der Zeichnung entfernen</span></button><button class="btn alt" id="eMoreX">Schließen</button></div></div>
+<div class="mdl" id="eResS" hidden><div class="mbox"><h3>Ergebnis</h3><div id="eRes" class="resb"></div><button class="btn" id="eResX">Weiter</button></div></div>
 </div>
 </section>
 </main>
@@ -331,7 +382,7 @@ i.pe,.ad.pe{background:repeating-linear-gradient(135deg,#2e9e3e 0 4px,#f2d21b 4p
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 5</p>
+<p class="small" style="margin:6px 2px 0">Version 6</p>
 </div></div>
 
 <script>
@@ -524,6 +575,10 @@ var PARTS={
   ports:{in:{x:-14,y:0,dir:'h',want:'kw',lbl:'Eingang'},out:{x:14,y:0,dir:'h',want:'kw',lbl:'Ausgang (Pfeilspitze)'}},internal:[['in','out']]},
  sv:{name:'Sicherheitsventil',ab:'SV',box:[-14,-18,16,34],draw:function(g,inst,sim){el('path',{d:'M-8 -6L0 6L8 -6Z',class:'st-f'},g);el('path',{d:'M0 -6V-14M0 6V14M-2 -9l4 -2M-2 -12l4 -2',class:'st-l'},g);el('path',{d:'M-7 18H7L2 24V30H-2V24Z',class:'st-f'},g);if(sim&&inst.drip)el('circle',{cx:0,cy:16,r:2,class:'drip'},g)},
   ports:{in:{x:0,y:-16,dir:'v',want:'kw',lbl:'Eingang'}}},
+ spl:{name:'Spüle',ab:'SP',box:[-36,-32,36,40],draw:function(g){el('path',{d:'M-32 -6H32V4Q32 14 22 14H-22Q-32 14 -32 4Z',class:'st-f'},g);el('path',{d:'M-2 -6V-24h12l2 4',class:'st-l'},g);el('path',{d:'M0 14V24q0 6 5 6t5-6M0 30V36',class:'st-l'},g)},
+  ports:{ww:{x:-14,y:-26,dir:'v',want:'ww',lbl:'warm (links)'},kw:{x:14,y:-26,dir:'v',want:'kw',lbl:'kalt (rechts)'},ab:{x:0,y:36,dir:'v',want:'ab',lbl:'Ablauf'}}},
+ gs:{name:'Geschirrspüler',ab:'GS',box:[-24,-32,24,30],draw:function(g){el('rect',{x:-20,y:-22,width:40,height:48,rx:3,class:'st-f'},g);el('path',{d:'M-20 -12H20M-12 -17h4M8 -17h4',class:'st-l'},g);el('path',{d:'M-12 -22V-28M12 -22V-28',class:'st-l thin'},g)},
+  ports:{kw:{x:-12,y:-28,dir:'v',want:'kw',lbl:'Zulauf'},ab:{x:12,y:-28,dir:'v',want:'ab',lbl:'Ablaufschlauch'}}},
  zap:{name:'Zapfstelle',ab:'ZS',box:[-16,-14,16,12],draw:function(g){el('path',{d:'M-12 0H6Q12 0 12 6V9M-2 0V-8M-7 -9H3',class:'st-l'},g)},ports:{in:{x:-14,y:0,dir:'h',want:'ww',lbl:'Anschluss'}}}
 };
 function ico(t){var s=el('svg',{viewBox:PARTS[t].box[0]+' '+PARTS[t].box[1]+' '+(PARTS[t].box[2]-PARTS[t].box[0])+' '+(PARTS[t].box[3]-PARTS[t].box[1])});var g=el('g',{},s);PARTS[t].draw(g,{},false);return s}
@@ -544,15 +599,28 @@ var SC={
   fixed:{skw:{x:12,y:236,dir:'h',want:'src-kw',src:'kw',lbl:'Kaltwasser'}},
   bg:function(g){tx(g,6,220,'Kaltwasser vom Hausanschluss')},
   sol:{parts:[['spe',246,150],['abs',66,236],['rv',114,236],['sv',168,262],['zap',318,72]],pipes:[['f:skw','1:a','kw'],['1:b','2:in','kw'],['2:out','0:kw','kw'],['2:out','3:in','kw'],['0:ww','4:in','ww']]},
-  check:checkSpe}
+  check:checkSpe},
+ kue:{title:'Küche im EG',view:[360,300],task:'Schließe die Spüle an Kalt- und Warmwasser an (warm links, kalt rechts) und den Geschirrspüler an Kaltwasser. Beide Abläufe mit DN 50 an die Fallleitung rechts.',
+  palette:['spl','gs'],max:{spl:1,gs:1},media:['kw','ww','ab'],
+  fixed:{skw:{x:12,y:70,dir:'h',want:'src-kw',src:'kw',lbl:'Kaltwasser'},sww:{x:12,y:88,dir:'h',want:'src-ww',src:'ww',lbl:'Warmwasser'},fl:{x:340,y:250,dir:'h',want:'kanal',sink:'ab',lbl:'Fallleitung'}},
+  bg:function(g){el('path',{d:'M346 20V290',class:'pipe ab',style:'stroke-width:4.5;opacity:.5'},g);tx(g,352,16,'Fallleitung','st-t','end');el('rect',{x:0,y:200,width:330,height:8,fill:'currentColor',opacity:.06},g);tx(g,6,62,'Kaltwasser');tx(g,6,102,'Warmwasser');tx(g,6,196,'Arbeitsplatte')},
+  sol:{parts:[['spl',130,180],['gs',236,176]],pipes:[['f:skw','0:kw','kw'],['f:sww','0:ww','ww'],['f:skw','1:kw','kw'],['0:ab','f:fl','ab',50],['1:ab','f:fl','ab',50]]},
+  check:function(){return checkGen({spl:{kw:1,ww:1,ab:50},gs:{kw:1,ab:50}},'Merke: Küchenspüle und Geschirrspüler brauchen DN 50. Der Geschirrspüler bekommt Kaltwasser und heizt selbst. Unter der Spüle sitzen Eckventile zum Absperren.')}},
+ gwc:{title:'Gäste-WC im EG',view:[360,300],task:'Schließe WC und Handwaschbecken an. Das WC bekommt nur Kaltwasser und DN 100, das Waschbecken kalt und warm und DN 40. Beide an die Fallleitung rechts.',
+  palette:['wc','wt'],max:{wc:1,wt:1},media:['kw','ww','ab'],
+  fixed:{skw:{x:12,y:70,dir:'h',want:'src-kw',src:'kw',lbl:'Kaltwasser'},sww:{x:12,y:88,dir:'h',want:'src-ww',src:'ww',lbl:'Warmwasser'},fl:{x:340,y:270,dir:'h',want:'kanal',sink:'ab',lbl:'Fallleitung'}},
+  bg:function(g){el('path',{d:'M346 20V290',class:'pipe ab',style:'stroke-width:4.5;opacity:.5'},g);tx(g,352,16,'Fallleitung','st-t','end');el('path',{d:'M4 250H330',class:'st-l'},g);tx(g,6,264,'Fußboden');tx(g,6,62,'Kaltwasser');tx(g,6,102,'Warmwasser')},
+  sol:{parts:[['wt',110,170],['wc',250,212]],pipes:[['f:skw','0:kw','kw'],['f:sww','0:ww','ww'],['f:skw','1:kw','kw'],['0:ab','f:fl','ab',40],['1:ab','f:fl','ab',100]]},
+  check:function(){return checkGen({wc:{kw:1,ab:100},wt:{kw:1,ww:1,ab:40}},'Merke: WC DN 100 und nur Kaltwasser. Handwaschbecken DN 40, warm links und kalt rechts.')}}
 };
 
 /* ================= Zustand ================= */
 var cur=null,S=null,tool='kw',dn=100,sel=null,placing=null,sim=false,checked=false,errN={},hist=[],level='mittel',cam=null,suppress=false;
-function world(){var v=SC[cur].view;return{x0:-v[0]*0.6,y0:-v[1]*0.6,x1:v[0]*1.6,y1:v[1]*1.6}}
-function fit(){var v=SC[cur].view;cam={x:0,y:0,w:v[0],h:v[1]};applyCam()}
-function applyCam(){var v=SC[cur].view,W=world();cam.w=Math.min(Math.max(cam.w,v[0]*0.45),v[0]*1.8);cam.h=cam.w*v[1]/v[0];cam.x=Math.min(Math.max(cam.x,W.x0),W.x1-cam.w);cam.y=Math.min(Math.max(cam.y,W.y0),W.y1-cam.h);svg.setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.h)}
-function zoom(f,cx,cy){if(cx==null){cx=cam.x+cam.w/2;cy=cam.y+cam.h/2}var nw=cam.w*f;var v=SC[cur].view;nw=Math.min(Math.max(nw,v[0]*0.45),v[0]*1.8);var k=nw/cam.w;cam.x=cx-(cx-cam.x)*k;cam.y=cy-(cy-cam.y)*k;cam.w=nw;applyCam()}
+function world(){var v=SC[cur].view;return{x0:-v[0]*0.9,y0:-v[1]*1.3,x1:v[0]*1.6,y1:v[1]*2.3}}
+function asp(){var r=svg.getBoundingClientRect(),v=SC[cur].view;return r.width>20&&r.height>20?r.height/r.width:v[1]/v[0]}
+function fit(){var v=SC[cur].view,a=asp(),r=svg.getBoundingClientRect(),dr=document.getElementById('hDrawer'),fw=dr&&!dr.classList.contains('min')&&r.width>200?(r.width-88)/r.width:1,w=Math.max(v[0]/fw,v[1]/a)*1.04,h=w*a;cam={x:(v[0]-fw*w)/2-w*(1-fw),y:(v[1]-h)/2,w:w,h:h};applyCam()}
+function applyCam(){var v=SC[cur].view,W=world();var a=asp();cam.w=Math.min(Math.max(cam.w,v[0]*0.4),v[0]*1.8,(W.y1-W.y0)/a);cam.h=cam.w*a;cam.x=Math.min(Math.max(cam.x,W.x0),W.x1-cam.w);cam.y=Math.min(Math.max(cam.y,W.y0),W.y1-cam.h);svg.setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.h)}
+function zoom(f,cx,cy){if(cx==null){cx=cam.x+cam.w/2;cy=cam.y+cam.h/2}var nw=cam.w*f;var v=SC[cur].view;nw=Math.min(Math.max(nw,v[0]*0.4),v[0]*1.8);var k=nw/cam.w;cam.x=cx-(cx-cam.x)*k;cam.y=cy-(cy-cam.y)*k;cam.w=nw;applyCam()}
 function used(t){return S.parts.filter(function(p){return p.t===t}).length}
 function maxOf(t){var m=SC[cur].max||{};return m[t]||99}
 function key(){return 'azshk_studio_'+cur}
@@ -586,27 +654,27 @@ function fed(){var R={};['kw','ww','ab'].forEach(function(m){R[m]=reach(graph(m)
 function partsOf(t){var r=[];S.parts.forEach(function(p,i){if(p.t===t)r.push(i)});return r}
 
 /* ================= Zeichnen ================= */
-function draw(){var sc=SC[cur];if(!cam)fit();applyCam();svg.innerHTML='';var W=world();
- var g=el('g',{},svg);el('rect',{x:W.x0,y:W.y0,width:W.x1-W.x0,height:W.y1-W.y0,fill:'transparent',class:'bgr'},g);var dots='';for(var x=Math.ceil(W.x0/12)*12+6;x<W.x1;x+=12)for(var y=Math.ceil(W.y0/12)*12+6;y<W.y1;y+=12)dots+='M'+x+' '+y+'h.01';
+function draw(){var sc=SC[cur];if(!cam)fit();applyCam();svg.innerHTML='';var root=el('g',{id:'hRoot'},svg);var W=world();
+ var g=el('g',{},root);el('rect',{x:W.x0,y:W.y0,width:W.x1-W.x0,height:W.y1-W.y0,fill:'transparent',class:'bgr'},g);var dots='';for(var x=Math.ceil(W.x0/12)*12+6;x<W.x1;x+=12)for(var y=Math.ceil(W.y0/12)*12+6;y<W.y1;y+=12)dots+='M'+x+' '+y+'h.01';
  el('path',{d:dots,stroke:'currentColor','stroke-width':1.3,'stroke-linecap':'round',opacity:.13},g);sc.bg(g);
  var F=fed(),simInfo=sim?simState(F):{};
- var pg=el('g',{},svg);
+ var pg=el('g',{},root);
  S.pipes.forEach(function(p,i){var d=route(p[0],p[1],p[2]);if(!d)return;var bad=checked&&(errN[p[0]]||errN[p[1]]);
   el('path',{d:d,class:'pipe '+p[2]+(bad?' bad':'')},pg);
   if(sim&&F[p[2]][p[0]]&&F[p[2]][p[1]]&&!(checked&&bad))el('path',{d:d,class:'flow '+p[2]},pg);
   if(p[2]==='ab'&&p[3]){var c=mid(d);if(c&&c[2]>=34){var b=el('g',{transform:'translate('+c[0]+' '+c[1]+')'},pg);el('rect',{x:-15,y:-7,width:30,height:14,rx:7,class:'dnb'},b);tx(b,0,3.5,'DN '+p[3],'dnt','middle')}}
   var hit=el('path',{d:d,class:'phit',stroke:'transparent','stroke-width':14,fill:'none'},pg);
   hit.addEventListener('click',function(ev){if(tool==='del'){ev.stopPropagation();push();S.pipes.splice(i,1);changed('Leitung gelöscht.')}})});
- var partG=el('g',{},svg);
+ var partG=el('g',{},root);
  S.parts.forEach(function(p,i){var D=PARTS[p.t],gi=el('g',{transform:'translate('+p.x+' '+p.y+')',class:'part'},partG);
   var bx=D.box;el('rect',{x:bx[0],y:bx[1],width:bx[2]-bx[0],height:bx[3]-bx[1],fill:'transparent',class:'pbox'+(checked&&errN['p'+i]?' err':'')},gi);
   D.draw(gi,{hot:simInfo['hot'+i],temp:simInfo['temp'+i],drip:simInfo['drip'+i]},sim);
   gi.addEventListener('pointerdown',function(ev){partDown(ev,i)})});
- var portG=el('g',{},svg);
+ var portG=el('g',{},root);
  function portDot(n){var d=node(n);if(!d)return;var used=S.pipes.filter(function(p){return p[0]===n||p[1]===n});
-  var cls='port';if(used.length)cls+=' '+used[used.length-1][2];if(sel===n)cls+=' sel';if(checked&&errN[n])cls+=' err';
+  var cls='port';if(used.length)cls+=' '+used[used.length-1][2];var wm=wire&&wire.moved,okk=wm&&n!==wire.from&&okEnd(n,tool);if(okk)el('circle',{cx:d.x,cy:d.y,r:8.5,class:'tgtring'},portG);if(wm&&!okk&&n!==wire.from)cls+=' dim';if(sel===n)cls+=' sel';if(checked&&errN[n])cls+=' err';
   if(guideP[n])el('circle',{cx:d.x,cy:d.y,r:8,class:'pulse'},portG);el('circle',{cx:d.x,cy:d.y,r:n.indexOf('f:')===0?4.6:3.6,class:cls},portG);
-  var h=el('circle',{cx:d.x,cy:d.y,r:10,class:'hit','data-n':n},portG);h.addEventListener('click',function(ev){ev.stopPropagation();tapPort(n)})}
+  var h=el('circle',{cx:d.x,cy:d.y,r:12,class:'hit','data-n':n},portG);h.addEventListener('click',function(ev){ev.stopPropagation();if(wireDone)return;tapPort(n)});h.addEventListener('pointerdown',function(ev){wireDown(ev,n)})}
  Object.keys(sc.fixed).forEach(function(k){portDot('f:'+k)});
  S.parts.forEach(function(p,i){Object.keys(PARTS[p.t].ports).forEach(function(k){portDot(i+':'+k)})});
 }
@@ -626,7 +694,8 @@ function tapPort(n){
  push();var np=tool==='ab'?[a,n,tool,dn]:[a,n,tool];S.pipes.push(np);changed(MED[tool]+' verlegt: '+name(a)+' → '+name(n)+'.');var w=wrongNow(np);if(w)pop(w)}
 function explain(n,m){var d=node(n);if(okEnd(n,m))return null;
  if(d.t==='wc'&&m==='ww')return 'Der WC-Spülkasten bekommt nur Kaltwasser. Warmwasser wäre Energieverschwendung und hygienisch unnötig.';
- if((d.want==='kw'||d.want==='ww')&&(m==='kw'||m==='ww')&&(d.t==='wt'||d.t==='du'))return d.obj+': Warmwasser kommt links an, Kaltwasser rechts (von vorne gesehen). So ist es bei allen Armaturen genormt, damit niemand sich verbrüht.';
+ if(d.t==='gs'&&m==='ww')return 'Der Geschirrspüler wird hier an Kaltwasser angeschlossen. Er heizt das Wasser selbst auf.';
+ if((d.want==='kw'||d.want==='ww')&&(m==='kw'||m==='ww')&&(d.t==='wt'||d.t==='du'||d.t==='spl'))return d.obj+': Warmwasser kommt links an, Kaltwasser rechts (von vorne gesehen). So ist es bei allen Armaturen genormt, damit niemand sich verbrüht.';
  if(d.want==='ab'&&m!=='ab')return name(n)+' ist ein Ablauf. Hier kommt nur die Abwasserleitung dran, niemals Trinkwasser.';
  if(m==='ab')return name(n)+' ist ein Trinkwasseranschluss. Abwasser darf nie mit Trinkwasser verbunden werden, sonst verkeimt das Trinkwasser.';
  if(d.want==='src-kw'&&m==='ww')return 'Das ist der Kaltwasseranschluss. Warmwasser kommt vom Warmwasser-Anschluss bzw. vom Speicher.';
@@ -636,7 +705,7 @@ function explain(n,m){var d=node(n);if(okEnd(n,m))return null;
  if(d.t==='zap')return 'Die Zapfstelle wird hier mit Warmwasser vom Speicher (oben) versorgt.';
  if(d.t==='abs'||d.t==='rv'||d.t==='sv')return d.obj+' sitzt in der Kaltwasserleitung vor dem Speicher, nicht in der Warmwasserleitung.';
  return name(n)+': '+MED[m]+' passt hier nicht.'}
-var REQDN={wc:100,wt:40,du:50};
+var REQDN={wc:100,wt:40,du:50,spl:50,gs:50};
 function wrongNow(p){var m=p[2];for(var k=0;k<2;k++){var e=explain(p[k],m);if(e)return e}
  if(m==='ab'){for(var j=0;j<2;j++){var d=node(p[j]);if(d.t&&REQDN[d.t]&&d.want==='ab'&&(p[3]||0)<REQDN[d.t])return d.obj+': Der Ablauf braucht mindestens DN '+REQDN[d.t]+'. Mit DN '+p[3]+' wäre die Leitung zu eng und würde verstopfen. Lösche die Leitung und wähle unten die richtige Nennweite.';
   if(d.t==='fall'||d.t==='haube'||d.want==='kanal'){var o=node(p[1-j]);if((o.t==='fall'||o.t==='haube'||o.want==='kanal')&&(p[3]||0)<100)return 'Fallleitung, Lüftung über Dach und der Anschluss zum Kanal brauchen DN 100, weil hier das Abwasser aller Objekte zusammenkommt.'}}}
@@ -647,6 +716,24 @@ function svgPt(ev){var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;r
 function inSvg(ev){var r=svg.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom}
 function clampPos(t,x,y){var b=PARTS[t].box,W=world();return[Math.min(Math.max(snap(x),W.x0-b[0]),W.x1-b[2]),Math.min(Math.max(snap(y),W.y0-b[1]),W.y1-b[3])]}
 function place(t,x,y){if(used(t)>=maxOf(t)){pop('„'+PARTS[t].name+'“ darfst du in dieser Aufgabe nur '+maxOf(t)+'× verwenden und es ist schon in der Zeichnung. Du kannst das Bauteil verschieben oder mit „Löschen“ entfernen.');return}var p=clampPos(t,x,y);push();S.parts.push({t:t,x:p[0],y:p[1]});changed(PARTS[t].name+' platziert. Verschieben: Bauteil ziehen.')}
+
+/* ===== Leitung ziehen (mit Lupe und Einrasten) ===== */
+var wire=null,wireDone=false,prevG=null;
+function wireDown(ev,n){if(tool==='del'||Object.keys(ptrs).length>1)return;wire={from:n,sx:ev.clientX,sy:ev.clientY,moved:false,to:null}}
+function allPorts(){var r=Object.keys(SC[cur].fixed).map(function(k){return 'f:'+k});S.parts.forEach(function(p,i){Object.keys(PARTS[p.t].ports).forEach(function(k){r.push(i+':'+k)})});return r}
+function nearPort(pt,ex){var best=null,bd=1e9,lim=Math.max(12,cam.w/22);allPorts().forEach(function(n){if(n===ex)return;var d=node(n);if(!d)return;var dd=Math.hypot(d.x-pt.x,d.y-pt.y);if(dd<bd&&dd<lim){bd=dd;best=n}});return best}
+function wireMove(ev){if(!wire.moved){if(Math.hypot(ev.clientX-wire.sx,ev.clientY-wire.sy)<8)return;wire.moved=true;sel=null;if(placing){placing=null;markPal()}prevG=null;draw();try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
+ var pt=svgPt(ev),A=node(wire.from),t=nearPort(pt,wire.from),okT=t&&okEnd(t,tool);wire.to=t;
+ if(prevG)prevG.remove();prevG=el('g',{},$('#hRoot'));var B=t?node(t):pt;
+ el('path',{d:'M'+A.x+' '+A.y+'L'+B.x+' '+B.y,class:'pipe '+tool+' wprev'},prevG);if(t)el('circle',{cx:B.x,cy:B.y,r:7,class:'snap'+(okT?'':' no')},prevG);
+ loupe(ev,pt);hint(t?(okT?'Loslassen: '+name(t):name(t)+': '+MED[tool]+' passt hier nicht'):'Zieh die Leitung zu einem Anschluss.')}
+function wireUp(){if(!wire)return false;var w=wire;wire=null;loupeOff();if(!w.moved)return false;wireDone=true;setTimeout(function(){wireDone=false},350);prevG=null;
+ if(w.to){sel=w.from;tapPort(w.to)}else{draw();hint('Nicht verbunden: Zieh bis auf einen Anschlusspunkt.')}return true}
+function loupe(ev,pt){var L=$('#hLoupe'),r=svg.getBoundingClientRect(),z=Math.max(30,cam.w/6.5);L.removeAttribute('hidden');if(!L.firstChild)L.innerHTML='<use href="#hRoot"/><circle class="lx"/>';
+ L.setAttribute('viewBox',(pt.x-z/2)+' '+(pt.y-z/2)+' '+z+' '+z);var c=L.lastChild;c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',z/30);
+ var x=ev.clientX-r.left-55,y=ev.clientY-r.top-160;if(y<4)y=ev.clientY-r.top+50;L.style.left=Math.min(Math.max(4,x),r.width-114)+'px';L.style.top=y+'px'}
+function loupeOff(){$('#hLoupe').setAttribute('hidden','')}
+addEventListener('resize',function(){if(cur&&!$('#hStudio').hidden){applyCam();draw()}});
 /* Bauteil verschieben / löschen */
 var drag=null;
 function partDown(ev,i){ev.preventDefault();if(Object.keys(ptrs).length>1)return;var p=S.parts[i],pt=svgPt(ev);drag={i:i,dx:pt.x-p.x,dy:pt.y-p.y,sx:ev.clientX,sy:ev.clientY,moved:false,before:JSON.stringify(S)};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
@@ -654,24 +741,24 @@ var ptrs={},pan=null,pinch=null;
 svg.addEventListener('pointerdown',function(ev){ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};var ids=Object.keys(ptrs);
  if(ids.length===2){drag=null;pan=null;var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),w:cam.w};return}
  var tc=ev.target.classList;if(!drag&&!(tc&&(tc.contains('hit')||tc.contains('phit')))){pan={sx:ev.clientX,sy:ev.clientY,cx:cam.x,cy:cam.y,moved:false};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}});
-svg.addEventListener('pointermove',function(ev){if(ptrs[ev.pointerId])ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+svg.addEventListener('pointermove',function(ev){if(ptrs[ev.pointerId])ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};if(wire){if(Object.keys(ptrs).length>1){wire=null;loupeOff();draw()}else{wireMove(ev);return}}
  if(pinch){var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>10){var r=svg.getBoundingClientRect(),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,cx=cam.x+(mx-r.left)/r.width*cam.w,cy=cam.y+(my-r.top)/r.height*cam.h;zoom(pinch.w*pinch.d/d/cam.w,cx,cy)}}return}
  if(pan){var dx=ev.clientX-pan.sx,dy=ev.clientY-pan.sy;if(!pan.moved&&Math.hypot(dx,dy)<5)return;pan.moved=true;var r2=svg.getBoundingClientRect();cam.x=pan.cx-dx*cam.w/r2.width;cam.y=pan.cy-dy*cam.h/r2.height;applyCam();return}
  if(!drag)return;if(!drag.moved&&Math.hypot(ev.clientX-drag.sx,ev.clientY-drag.sy)<5)return;drag.moved=true;var pt=svgPt(ev),p=S.parts[drag.i],c=clampPos(p.t,pt.x-drag.dx,pt.y-drag.dy);if(c[0]!==p.x||c[1]!==p.y){p.x=c[0];p.y=c[1];draw()}});
 function ptrEnd(ev){delete ptrs[ev.pointerId];if(pinch&&Object.keys(ptrs).length<2){pinch=null;suppress=true;setTimeout(function(){suppress=false},300)}if(pan){if(pan.moved){suppress=true;setTimeout(function(){suppress=false},300)}pan=null}}
-svg.addEventListener('pointerup',function(ev){ptrEnd(ev);if(!drag)return;var d=drag;drag=null;
+svg.addEventListener('pointerup',function(ev){var wu=wireUp();ptrEnd(ev);if(wu)return;if(!drag)return;var d=drag;drag=null;
  if(d.moved){hist.push(d.before);changed(PARTS[S.parts[d.i].t].name+' verschoben.');return}
  if(tool==='del'){push();var nm=PARTS[S.parts[d.i].t].name;S.parts.splice(d.i,1);
   S.pipes=S.pipes.filter(function(p){return !(p[0].split(':')[0]==d.i&&p[0].indexOf('f:')<0)&&!(p[1].split(':')[0]==d.i&&p[1].indexOf('f:')<0)}).map(function(p){return p.map(function(n,k){if(k>1||n.indexOf('f:')===0)return n;var j=n.indexOf(':'),pi=+n.slice(0,j);return pi>d.i?(pi-1)+n.slice(j):n})});
   changed(nm+' gelöscht.')}});
-svg.addEventListener('pointercancel',function(ev){ptrEnd(ev);drag=null});
+svg.addEventListener('pointercancel',function(ev){ptrEnd(ev);drag=null;if(wire){wire=null;loupeOff();draw()}});
 svg.addEventListener('click',function(ev){if(suppress)return;if(placing&&!drag){var pt=svgPt(ev);place(placing,pt.x,pt.y);placing=null;markPal()}});
 /* Bauteile-Leiste: ziehen oder antippen */
 var ghost=null;
 function buildPalette(){var pal=$('#hPal');pal.innerHTML='';SC[cur].palette.forEach(function(t){var b=document.createElement('button');b.className='pal';b.dataset.t=t;b.appendChild(ico(t));var s=document.createElement('span');s.textContent=PARTS[t].name;b.appendChild(s);var a=document.createElement('em');a.textContent=PARTS[t].ab;b.appendChild(a);var c=document.createElement('b');c.className='cnt';b.appendChild(c);pal.appendChild(b);
  var st=null;
  b.addEventListener('pointerdown',function(ev){st={x:ev.clientX,y:ev.clientY,id:ev.pointerId,drag:false}});
- b.addEventListener('pointermove',function(ev){if(!st)return;if(!st.drag&&Math.hypot(ev.clientX-st.x,ev.clientY-st.y)>8&&Math.abs(ev.clientY-st.y)>Math.abs(ev.clientX-st.x)*0.6){st.drag=true;try{b.setPointerCapture(st.id)}catch(e){}ghost=document.createElement('div');ghost.className='ghost';ghost.appendChild(ico(t));document.body.appendChild(ghost)}
+ b.addEventListener('pointermove',function(ev){if(!st)return;if(!st.drag&&Math.hypot(ev.clientX-st.x,ev.clientY-st.y)>8&&Math.abs(ev.clientX-st.x)>Math.abs(ev.clientY-st.y)*0.6){st.drag=true;try{b.setPointerCapture(st.id)}catch(e){}ghost=document.createElement('div');ghost.className='ghost';ghost.appendChild(ico(t));document.body.appendChild(ghost)}
   if(st.drag&&used(t)>=maxOf(t)){st=null;if(ghost){ghost.remove();ghost=null}place(t,0,0);return}if(st.drag){ev.preventDefault();ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';svg.classList.toggle('drop',inSvg(ev))}});
  b.addEventListener('pointerup',function(ev){if(!st)return;var s=st;st=null;if(s.drag){if(ghost){ghost.remove();ghost=null}svg.classList.remove('drop');if(inSvg(ev)){var pt=svgPt(ev);place(t,pt.x,pt.y)}else hint('Zum Ablegen auf die Zeichnung ziehen.');return}
   if(Math.hypot(ev.clientX-s.x,ev.clientY-s.y)<8){if(used(t)>=maxOf(t)){place(t,0,0);return}placing=placing===t?null:t;markPal();hint(placing?PARTS[t].name+': Tippe auf die Zeichnung, wo es hin soll. Oder direkt hineinziehen.':'')}});
@@ -679,7 +766,7 @@ function buildPalette(){var pal=$('#hPal');pal.innerHTML='';SC[cur].palette.forE
 function updPal(){$$('#hPal .pal').forEach(function(b){var t=b.dataset.t,u=used(t),m=maxOf(t);b.querySelector('.cnt').textContent=m<99?(m-u)+'×':'';b.classList.toggle('off',u>=m);b.classList.toggle('pulse',guideT===t)})}
 function markPal(){$$('#hPal .pal').forEach(function(b){b.classList.toggle('on',b.dataset.t===placing)})}
 function setTool(t){tool=t;sel=null;$$('#hTools .tool').forEach(function(x){x.classList.toggle('on',x.dataset.m===t)});$('#hDn').hidden=t!=='ab';draw();
- hint(t==='del'?'Tippe auf eine Leitung oder ein Bauteil, um es zu löschen.':MED[t]+(t==='ab'?' DN '+dn:'')+': Tippe einen Anschlusspunkt an und dann das Ziel.')}
+ hint(t==='del'?'Tippe auf eine Leitung oder ein Bauteil, um es zu löschen.':MED[t]+(t==='ab'?' DN '+dn:'')+': Vom Anschluss zum Ziel ziehen oder nacheinander antippen.')}
 $$('#hTools .tool').forEach(function(b){b.onclick=function(){setTool(b.dataset.m)}});
 $$('#hDn button').forEach(function(b){b.onclick=function(){dn=+b.dataset.dn;$$('#hDn button').forEach(function(x){x.classList.toggle('on',x===b)});hint('Abwasser DN '+dn+': Tippe einen Anschlusspunkt an und dann das Ziel.')}});
 $('#hCheck').onclick=function(){var r=SC[cur].check();checked=true;errN=r.err;draw();
@@ -694,9 +781,9 @@ function open(id,lv){cur=id;level=lv||'mittel';load();hist=[];sel=null;placing=n
  $('#hLvl').textContent=level==='anf'?'Anfänger':'Mittel';$('#hGuide').hidden=level!=='anf';$('#hTask').hidden=level==='anf';
  var sc=SC[id];$('#hTitle').textContent=sc.title;$('#hTask').innerHTML='<b>Auftrag:</b> '+sc.task;
  $$('#hTools .tool').forEach(function(b){b.hidden=b.dataset.m!=='del'&&sc.media.indexOf(b.dataset.m)<0});
- buildPalette();guide();setTool('kw');updPal();$('#hRes').innerHTML='';$('#hHome').hidden=true;$('#hStudio').hidden=false;window.scrollTo(0,0);
- hint(S.parts.length?'Weiter geht’s. Bauteile ziehen, Leitungen setzen, dann prüfen.':'Zieh die Bauteile aus der Leiste in die Zeichnung (oder antippen und dann in die Zeichnung tippen).')}
-function close(){$('#hStudio').hidden=true;$('#hHome').hidden=false;states()}
+ buildPalette();guide();setTool('kw');updPal();$('#hRes').innerHTML='';$('#hHome').hidden=true;$('#hStudio').hidden=false;document.body.classList.add('fs');document.documentElement.classList.add('fs');window.scrollTo(0,0);cam=null;$('#hBubble').classList.remove('min');
+ hint(S.parts.length?'Weiter geht’s. Bauteile ziehen, Leitungen setzen, dann prüfen.':'Zieh die Bauteile von links in die Zeichnung.')}
+function close(){$('#hStudio').hidden=true;$('#hHome').hidden=false;document.body.classList.remove('fs');document.documentElement.classList.remove('fs');states()}
 function states(){$$('[data-sc]').forEach(function(b){var s=b.querySelector('.pc');if(s)s.textContent=localStorage.getItem('azshk_studio_'+b.dataset.sc+'_ok')?'✓':''})}
 var pend=null;$$('[data-sc]').forEach(function(b){b.onclick=function(){pend=b.dataset.sc;$('#hLvT').textContent=SC[pend].title;$('#hLv').hidden=false}});
 $$('#hLv [data-lv]').forEach(function(b){b.onclick=function(){$('#hLv').hidden=true;if(pend)open(pend,b.dataset.lv)}});$('#hLvX').onclick=function(){$('#hLv').hidden=true};
@@ -709,6 +796,24 @@ function pipeAt(n,m){return S.pipes.filter(function(p){return p[2]===m&&(p[0]===
 function dnAt(n){var ps=pipeAt(n,'ab');return ps.length?Math.min.apply(null,ps.map(function(p){return p[3]||0})):0}
 function linked(a,b,m,mind){return S.pipes.some(function(p){return p[2]===m&&(p[0]===a&&p[1]===b||p[0]===b&&p[1]===a)&&(!mind||(p[3]||0)>=mind)})}
 var STEPS={
+ kue:[
+  {t:'Zieh die Spüle in die Zeichnung, auf die Arbeitsplatte.',why:'Die Spüle ist der wichtigste Wasseranschluss in der Küche.',part:'spl',ok:function(){return pi('spl')!=null}},
+  {t:'Zieh den Geschirrspüler rechts neben die Spüle.',why:'Der Geschirrspüler steht meist direkt neben der Spüle, weil die Anschlüsse dort liegen.',part:'gs',ok:function(){return pi('gs')!=null}},
+  {t:'Wähle „Kalt“ und zieh vom Kaltwasser zum rechten Anschluss der Spüle.',why:'Kalt ist immer rechts an der Armatur.',ports:function(){return['f:skw',pi('spl')+':kw']},ok:function(){return pi('spl')!=null&&fed().kw[pi('spl')+':kw']}},
+  {t:'Wähle „Warm“ und zieh vom Warmwasser zum linken Anschluss der Spüle.',why:'Warm ist links, damit sich niemand aus Versehen verbrüht.',ports:function(){return['f:sww',pi('spl')+':ww']},ok:function(){return pi('spl')!=null&&fed().ww[pi('spl')+':ww']}},
+  {t:'Wähle „Kalt“ und verbinde das Kaltwasser mit dem Zulauf des Geschirrspülers.',why:'Der Geschirrspüler heizt selbst und bekommt nur Kaltwasser.',ports:function(){return['f:skw',pi('gs')+':kw']},ok:function(){return pi('gs')!=null&&fed().kw[pi('gs')+':kw']}},
+  {t:'Wähle „Abwasser“ und DN 50. Verbinde den Ablauf der Spüle mit der Fallleitung rechts.',why:'Küchenabläufe brauchen DN 50, weil Fett und Essensreste mitkommen.',ports:function(){return[pi('spl')+':ab','f:fl']},ok:function(){var f=fed();return pi('spl')!=null&&f.ab[pi('spl')+':ab']&&dnAt(pi('spl')+':ab')>=50}},
+  {t:'Verbinde auch den Ablauf des Geschirrspülers mit der Fallleitung (DN 50).',why:'Der Ablaufschlauch des Geschirrspülers geht in die Abwasserleitung.',ports:function(){return[pi('gs')+':ab','f:fl']},ok:function(){var f=fed();return pi('gs')!=null&&f.ab[pi('gs')+':ab']&&dnAt(pi('gs')+':ab')>=50}},
+ ],
+ gwc:[
+  {t:'Zieh das WC in die Zeichnung, nah an die Fallleitung.',why:'Das WC hat den dicksten Ablauf und kommt deshalb nah an die Fallleitung.',part:'wc',ok:function(){return pi('wc')!=null}},
+  {t:'Zieh das Handwaschbecken links daneben.',why:'Im Gäste-WC reicht ein kleines Handwaschbecken.',part:'wt',ok:function(){return pi('wt')!=null}},
+  {t:'Wähle „Abwasser“ und DN 100. Verbinde den WC-Ablauf mit der Fallleitung.',why:'WC-Anschlüsse brauchen DN 100.',ports:function(){return[pi('wc')+':ab','f:fl']},ok:function(){var f=fed();return pi('wc')!=null&&f.ab[pi('wc')+':ab']&&dnAt(pi('wc')+':ab')>=100}},
+  {t:'Jetzt DN 40: Verbinde den Ablauf des Waschbeckens mit der Fallleitung.',why:'Waschbecken brauchen DN 40.',ports:function(){return[pi('wt')+':ab','f:fl']},ok:function(){var f=fed();return pi('wt')!=null&&f.ab[pi('wt')+':ab']&&dnAt(pi('wt')+':ab')>=40}},
+  {t:'Wähle „Kalt“ und zieh vom Kaltwasser zum Spülkasten.',why:'Der Spülkasten bekommt nur Kaltwasser.',ports:function(){return['f:skw',pi('wc')+':kw']},ok:function(){return pi('wc')!=null&&fed().kw[pi('wc')+':kw']}},
+  {t:'Kalt auch zum rechten Anschluss des Waschbeckens.',why:'Kalt ist rechts.',ports:function(){return['f:skw',pi('wt')+':kw']},ok:function(){return pi('wt')!=null&&fed().kw[pi('wt')+':kw']}},
+  {t:'Wähle „Warm“ und verbinde Warmwasser mit dem linken Anschluss.',why:'Warm ist links.',ports:function(){return['f:sww',pi('wt')+':ww']},ok:function(){return pi('wt')!=null&&fed().ww[pi('wt')+':ww']}},
+ ],
  bad:[
   {t:'Zieh die Fallleitung aus der Leiste nach rechts in die Zeichnung.',why:'Die Fallleitung ist das Rückgrat der Entwässerung. Alle Objekte leiten ihr Abwasser hinein.',part:'fall',ok:function(){return pi('fall')!=null}},
   {t:'Zieh die Lüftungshaube über das Dach, genau über die Fallleitung.',why:'Die Fallleitung wird über Dach entlüftet. So entsteht kein Unterdruck, der die Geruchverschlüsse leersaugt.',part:'haube',ok:function(){var h=pi('haube');return h!=null&&S.parts[h].y<roofY(S.parts[h].x)}},
@@ -748,13 +853,18 @@ states();
 function base(){var r={ok:true,good:[],bad:[],err:{}};
  S.pipes.forEach(function(p){[0,1].forEach(function(k){if(okEnd(p[k],p[2]))return;r.ok=false;r.err[p[k]]=1;var d=node(p[k]),m=p[2],t;
   if(d.t==='wc'&&m==='ww')t='Der WC-Spülkasten bekommt nur Kaltwasser.';
-  else if((d.want==='kw'||d.want==='ww')&&(m==='kw'||m==='ww')&&(d.t==='wt'||d.t==='du'))t=d.obj+': Warmwasser kommt links an, Kaltwasser rechts. Hier ist es vertauscht.';
+  else if((d.want==='kw'||d.want==='ww')&&(m==='kw'||m==='ww')&&(d.t==='wt'||d.t==='du'||d.t==='spl'))t=d.obj+': Warmwasser kommt links an, Kaltwasser rechts. Hier ist es vertauscht.';
   else if(d.want==='ab'&&m!=='ab')t=name(p[k])+': Hier darf nur Abwasser angeschlossen werden.';
   else if(m==='ab')t=name(p[k])+' ist ein Wasseranschluss, keine Abwasserleitung.';
   else if(d.t==='spe'||d.t==='zap')t=name(p[k])+': '+MED[m]+' passt hier nicht.';
   else t=name(p[k])+': '+MED[m]+' passt hier nicht.';
   if(r.bad.indexOf(t)<0)r.bad.push(t)})});return r}
 function need(r,types){types.forEach(function(t){if(!partsOf(t).length){r.ok=false;r.bad.push(PARTS[t].name+' fehlt noch. Zieh es aus der Leiste in die Zeichnung.')}})}
+function checkGen(req,tip){var r=base();need(r,Object.keys(req));var F=fed();
+ Object.keys(req).forEach(function(t){partsOf(t).forEach(function(i){Object.keys(req[t]).forEach(function(w){var n=i+':'+w,nm=PARTS[t].name+': '+(w==='ab'?'Abwasser':MED[w]),has=S.pipes.some(function(p){return p[2]===w&&(p[0]===n||p[1]===n)});
+  if(!has){r.ok=false;r.err[n]=1;r.bad.push(nm+' fehlt.')}else if(!F[w][n]){r.ok=false;r.err[n]=1;r.bad.push(nm+' ist angeschlossen, aber nicht bis '+(w==='ab'?'zur Fallleitung':w==='kw'?'zum Kaltwasser':'zum Warmwasser')+' verbunden.')}
+  else if(w==='ab'&&S.pipes.some(function(p){return p[2]==='ab'&&(p[0]===n||p[1]===n)&&(p[3]||0)<req[t].ab})){r.ok=false;r.err[n]=1;r.bad.push(PARTS[t].name+': Abwasser braucht mindestens DN '+req[t].ab+'.')}
+  else r.good.push(nm+' richtig angeschlossen')})})});r.tip=tip;return r}
 function checkBad(){var r=base();need(r,['fall','haube','wc','wt','du']);var F=fed();
  var fl=partsOf('fall'),lh=partsOf('haube');
  if(fl.length){var f=fl[0];
@@ -810,11 +920,11 @@ var DEV={
  sup:{name:'Zuleitung',tm:{L:{x:40,y:-30,dx:1,dy:0,role:'L',lbl:'L'},N:{x:40,y:0,dx:1,dy:0,role:'N',lbl:'N'},PE:{x:40,y:30,dx:1,dy:0,role:'PE',lbl:'PE'}},
   draw:function(g){el('rect',{x:-34,y:-74,width:66,height:148,rx:8,class:'st-f'},g);tx(g,-1,-58,'Zuleitung','st-t b','middle');tx(g,-1,-46,'vom Verteiler','st-t','middle');tx(g,-1,52,'B16','st-t','middle');tx(g,-1,64,'FI 30 mA','st-t','middle');
    [['L',-30],['N',0],['PE',30]].forEach(function(r){tx(g,20,r[1]+3.5,r[0],'st-t b','end')})}},
- sw:{name:'Schalter',sw:2,tm:{i:{x:-13,y:30,dx:0,dy:1,role:'S',lbl:'L'},o:{x:13,y:30,dx:0,dy:1,role:'S',lbl:'↑'}},
+ sw:{name:'Schalter',sw:2,tm:{i:{x:-13,y:30,dx:0,dy:1,role:'S',lbl:'L'},o:{x:13,y:30,dx:0,dy:1,role:'S',lbl:'↑'},x:{x:0,y:30,dx:0,dy:1,role:'R',lbl:'grau',d:1},pe:{x:0,y:30,dx:0,dy:1,role:'PE',lbl:'PE',d:1}},
   draw:function(g,on){el('rect',{x:-26,y:-26,width:52,height:52,rx:9,class:'st-f'},g);el('rect',{x:-13,y:-17,width:26,height:30,rx:4,class:'rock'+(on?' on':'')},g);
    el('path',{d:on?'M-13 -12H13':'M-13 8H13',class:'st-l'},g);tx(g,0,-30,on?'AN':'AUS','st-t b','middle');
    el('path',{d:on?'M-13 30V22 M13 30V22 M-13 22L13 22':'M-13 30V22 M13 30V22 M-13 22L9 15',class:'st-l thin'},g)}},
- ws:{name:'Wechselschalter',sw:2,tm:{a:{x:-16,y:30,dx:0,dy:1,role:'S',lbl:'1'},L:{x:0,y:30,dx:0,dy:1,role:'S',lbl:'L'},b:{x:16,y:30,dx:0,dy:1,role:'S',lbl:'2'}},
+ ws:{name:'Wechselschalter',sw:2,tm:{a:{x:-16,y:30,dx:0,dy:1,role:'S',lbl:'1'},L:{x:0,y:30,dx:0,dy:1,role:'S',lbl:'L'},b:{x:16,y:30,dx:0,dy:1,role:'S',lbl:'2'},pe:{x:0,y:30,dx:0,dy:1,role:'PE',lbl:'PE',d:1}},
   draw:function(g,on){el('rect',{x:-26,y:-26,width:52,height:52,rx:9,class:'st-f'},g);el('rect',{x:-13,y:-17,width:26,height:30,rx:4,class:'rock'+(on?' on':'')},g);
    el('path',{d:on?'M-13 -12H13':'M-13 8H13',class:'st-l'},g);tx(g,0,-30,on?'Stellung 2':'Stellung 1','st-t b','middle');
    el('path',{d:'M-16 30V24 M16 30V24 M0 30V22 '+(on?'L14 17':'L-14 17'),class:'st-l thin'},g)}},
@@ -834,28 +944,30 @@ var DEV={
 
 /* ================= Aufgaben ================= */
 var SC={
- steck:{title:'Steckdose anschließen',devs:{z:{t:'sup',x:52,y:150},d:{t:'dose',x:250,y:120}},
+ steck:{dang:{z:90,d:-90},nk:4,sold:[['z:PE','w:1'],['d:PE','w:1'],['z:N','w:2'],['d:N','w:2'],['z:L','w:3'],['d:L','w:3']],title:'Steckdose anschließen',devs:{z:{t:'sup',x:52,y:150},d:{t:'dose',x:250,y:120}},
   task:'Schließe die Schutzkontakt-Steckdose an die Zuleitung an: L, N und PE mit den richtigen Aderfarben.',
   sol:[['z:PE','d:PE','pe'],['z:N','d:N','n'],['z:L','d:L','l']],
   tip:'Merke: Schutzleiter zuerst anklemmen und zuletzt lösen. Bei Schuko-Steckdosen ist nicht festgelegt, ob L links oder rechts sitzt, der PE muss aber immer an den Schutzkontakt.'},
- aus:{title:'Ausschaltung (Licht)',devs:{z:{t:'sup',x:52,y:170},s:{t:'sw',x:170,y:62},la:{t:'lamp',x:290,y:150}},
+ aus:{dang:{z:90,s:-140,la:-40},nk:5,sold:[['z:PE','w:1'],['la:PE','w:1'],['s:pe','w:1'],['z:N','w:2'],['la:N','w:2'],['z:L','w:3'],['s:i','w:3'],['s:o','w:4'],['la:L','w:4']],title:'Ausschaltung (Licht)',devs:{z:{t:'sup',x:52,y:170},s:{t:'sw',x:170,y:62},la:{t:'lamp',x:290,y:150}},
   task:'Die Lampe soll mit einem Schalter ein- und ausgeschaltet werden. Verdrahte Zuleitung, Schalter und Lampe.',
   sol:[['z:PE','la:PE','pe'],['z:N','la:N','n'],['z:L','s:i','l'],['s:o','la:L','s']],
   tip:'Merke: Geschaltet wird immer der Außenleiter L. N und PE gehen direkt zur Lampe. Der geschaltete Leiter vom Schalter zur Lampe ist meist schwarz.'},
- wech:{title:'Wechselschaltung',devs:{z:{t:'sup',x:52,y:200},a:{t:'ws',x:130,y:58},b:{t:'ws',x:240,y:58},la:{t:'lamp',x:290,y:200}},
+ wech:{dang:{z:90,a:-150,b:-90,la:-30},nk:6,sold:[['z:PE','w:1'],['la:PE','w:1'],['a:pe','w:1'],['b:pe','w:1'],['z:N','w:2'],['la:N','w:2'],['z:L','w:3'],['a:L','w:3'],['a:a','w:4'],['b:a','w:4'],['a:b','w:5'],['b:b','w:5'],['b:L','w:6'],['la:L','w:6']],title:'Wechselschaltung',devs:{z:{t:'sup',x:52,y:200},a:{t:'ws',x:130,y:58},b:{t:'ws',x:240,y:58},la:{t:'lamp',x:290,y:200}},
   task:'Die Lampe im Flur soll von zwei Stellen aus geschaltet werden, zum Beispiel unten und oben an der Treppe. Verdrahte beide Wechselschalter und die Lampe.',
   sol:[['z:PE','la:PE','pe'],['z:N','la:N','n'],['z:L','a:L','l'],['a:a','b:a','s'],['a:b','b:b','s'],['b:L','la:L','s']],
   tip:'Merke: L geht an die Wurzel (L) des ersten Wechselschalters. Zwischen den Schaltern liegen die zwei korrespondierenden Leiter (1 zu 1, 2 zu 2). Von der Wurzel des zweiten Schalters geht es zur Lampe.'},
- not:{title:'Heizungs-Notschalter',devs:{z:{t:'sup',x:52,y:170},s:{t:'sw',x:170,y:62,lbl:'Notschalter vor dem Heizraum'},k:{t:'kessel',x:290,y:140}},
+ not:{dang:{z:90,s:-140,k:-40},nk:5,sold:[['z:PE','w:1'],['k:PE','w:1'],['s:pe','w:1'],['z:N','w:2'],['k:N','w:2'],['z:L','w:3'],['s:i','w:3'],['s:o','w:4'],['k:L','w:4']],title:'Heizungs-Notschalter',devs:{z:{t:'sup',x:52,y:170},s:{t:'sw',x:170,y:62,lbl:'Notschalter vor dem Heizraum'},k:{t:'kessel',x:290,y:140}},
   task:'Der Heizkessel soll über einen Heizungs-Notschalter vor dem Heizraum abschaltbar sein. Verdrahte Zuleitung, Notschalter und Kessel.',
   sol:[['z:PE','k:PE','pe'],['z:N','k:N','n'],['z:L','s:i','l'],['s:o','k:L','s']],
   tip:'Merke: Der Heizungs-Notschalter sitzt außerhalb vor dem Heizraum und ist gekennzeichnet. So kann die Heizung im Notfall abgeschaltet werden, ohne den Raum zu betreten. Arbeiten an der Elektroinstallation macht eine Elektrofachkraft.'}
 };
 
 /* ================= Zustand ================= */
+var mode='dose';try{mode=localStorage.getItem('azshk_el_view')||'dose'}catch(e){}
+function WL(){return mode==='dose'?S.d:S.w}
 var cur=null,level='mittel',S=null,hist=[],sel=null,tool='l',checked=false,errT={},guideP={},lastK=-1;
 function key(){return 'azshk_el_'+cur}
-function load(){try{S=JSON.parse(localStorage.getItem(key())||'null')}catch(e){S=null}if(!S||!S.w)S={w:[],sw:{},tg:{}};swKeys().forEach(function(k){if(S.sw[k]==null)S.sw[k]=0})}
+function load(){try{S=JSON.parse(localStorage.getItem(key())||'null')}catch(e){S=null}if(!S||!S.w)S={w:[],sw:{},tg:{}};if(!S.d)S.d=[];swKeys().forEach(function(k){if(S.sw[k]==null)S.sw[k]=0})}
 function save(){try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}}
 function push(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()}
 function hint(t){$('#eHint').textContent=t}
@@ -867,7 +979,7 @@ function has(a,b,cs){return S.w.some(function(w){return (w[0]===a&&w[1]===b||w[0
 
 /* ================= Stromkreis ================= */
 function nets(st,noSw){var P={};function f(x){if(P[x]==null)P[x]=x;while(P[x]!==x){P[x]=P[P[x]];x=P[x]}return x}function u(a,b){P[f(a)]=f(b)}
- S.w.forEach(function(w){u(w[0],w[1])});
+ WL().forEach(function(w){u(w[0],w[1])});
  if(!noSw){var d=devs();Object.keys(d).forEach(function(c){var t=d[c].t,on=st[c];if(t==='sw'&&on)u(c+':i',c+':o');if(t==='ws')u(c+':L',c+(on?':b':':a'))})}
  return f}
 function power(st){var f=nets(st),L=f('z:L'),N=f('z:N'),PE=f('z:PE'),r={short:L===N,lpe:L===PE,npe:N===PE,on:{}};
@@ -877,44 +989,64 @@ function allStates(){var ks=swKeys(),r=[];for(var m=0;m<(1<<ks.length);m++){var 
 
 /* ================= Zeichnen ================= */
 function wpath(a,b){var A=term(a),B=term(b),k=46;return 'M'+A.x+' '+A.y+'C'+(A.x+A.dx*k)+' '+(A.y+A.dy*k)+' '+(B.x+B.dx*k)+' '+(B.y+B.dy*k)+' '+B.x+' '+B.y}
-function draw(){svg.innerHTML='';var pw=power(S.sw),d=devs();
- var bg=el('g',{},svg);var dots='';for(var x=-138;x<500;x+=12)for(var y=-114;y<420;y+=12)dots+='M'+x+' '+y+'h.01';el('rect',{x:-150,y:-130,width:660,height:560,fill:'transparent',class:'bgr'},bg);el('path',{d:dots,class:'grid'},bg);
- var wg=el('g',{},svg),dg=el('g',{},svg),tg=el('g',{},svg);
+function draw(){if(mode==='dose'){drawDose();return}svg.innerHTML='';var root=el('g',{id:'eRoot'},svg);var pw=power(S.sw),d=devs();
+ var bg=el('g',{},root);var dots='';for(var x=-138;x<500;x+=12)for(var y=-114;y<420;y+=12)dots+='M'+x+' '+y+'h.01';el('rect',{x:-150,y:-130,width:660,height:560,fill:'transparent',class:'bgr'},bg);el('path',{d:dots,class:'grid'},bg);
+ var wg=el('g',{},svg),dg=el('g',{},svg),tg=el('g',{},root);
  Object.keys(d).forEach(function(c){var D=DEV[d[c].t],g=el('g',{transform:'translate('+d[c].x+' '+d[c].y+')',class:'edev'},dg);
   var on=D.sw?!!S.sw[c]:!!pw.on[c];D.draw(g,on);
   if(D.sw){if(d[c].lbl)tx(g,0,48,d[c].lbl,'st-t','middle');else if(d[c].t==='ws')tx(g,0,48,c==='a'?'Schalter 1':'Schalter 2','st-t','middle');
    var h=el('rect',{x:-26,y:-26,width:52,height:52,fill:'transparent',class:'swhit'},g);h.addEventListener('click',function(ev){ev.stopPropagation();toggle(c)})}
-  Object.keys(D.tm).forEach(function(k){var t=D.tm[k];if(d[c].t!=='sup')tx(g,t.x,t.y+(t.dy>0?16:-8),t.lbl,'st-t b tl','middle')})});
+  Object.keys(D.tm).forEach(function(k){var t=D.tm[k];if(t.d)return;if(d[c].t!=='sup')tx(g,t.x,t.y+(t.dy>0?16:-8),t.lbl,'st-t b tl','middle')})});
  S.w.forEach(function(w,i){var p=wpath(w[0],w[1]),bad=checked&&(errT[w[0]]||errT[w[1]]);
   el('path',{d:p,class:'wcase'},wg);el('path',{d:p,class:'wire w-'+w[2]+(bad?' bad':'')},wg);if(w[2]==='pe')el('path',{d:p,class:'wire pey'},wg);
   var h=el('path',{d:p,class:'phit',stroke:'transparent','stroke-width':14,fill:'none'},wg);
   h.addEventListener('click',function(ev){if(tool==='del'){ev.stopPropagation();push();S.w.splice(i,1);changed('Ader entfernt.')}})});
- Object.keys(d).forEach(function(c){Object.keys(DEV[d[c].t].tm).forEach(function(k){var n=c+':'+k,t=term(n);
-  var u=S.w.filter(function(w){return w[0]===n||w[1]===n}),cls='eport';if(u.length)cls+=' c-'+u[u.length-1][2];if(sel===n)cls+=' sel';if(checked&&errT[n])cls+=' err';
+ Object.keys(d).forEach(function(c){Object.keys(DEV[d[c].t].tm).forEach(function(k){if(DEV[d[c].t].tm[k].d)return;var n=c+':'+k,t=term(n);
+  var u=S.w.filter(function(w){return w[0]===n||w[1]===n}),cls='eport',wm=wire&&wire.moved,okk=wm&&n!==wire.from&&compat(n);if(okk)el('circle',{cx:t.x,cy:t.y,r:9,class:'tgtring'},tg);if(wm&&!okk&&n!==wire.from)cls+=' dim';if(u.length)cls+=' c-'+u[u.length-1][2];if(sel===n)cls+=' sel';if(checked&&errT[n])cls+=' err';
   if(guideP[n])el('circle',{cx:t.x,cy:t.y,r:9,class:'pulse'},tg);el('circle',{cx:t.x,cy:t.y,r:4.6,class:cls},tg);
-  var h=el('circle',{cx:t.x,cy:t.y,r:11,class:'hit','data-n':n},tg);h.addEventListener('click',function(ev){ev.stopPropagation();tapT(n)})})});
- if(pw.short||pw.lpe||pw.npe){var b=el('g',{},svg);el('rect',{x:70,y:268,width:220,height:24,rx:8,class:'ebanner'},b);tx(b,180,284,pw.short?'Kurzschluss! LS-Schalter hat ausgelöst':'FI-Schalter hat ausgelöst','st-t eban','middle')}}
+  var h=el('circle',{cx:t.x,cy:t.y,r:12,class:'hit','data-n':n},tg);h.addEventListener('click',function(ev){ev.stopPropagation();if(wireDone)return;tapT(n)});h.addEventListener('pointerdown',function(ev){wireDown(ev,n)})})});
+ if(pw.short||pw.lpe||pw.npe){var b=el('g',{},root);el('rect',{x:70,y:268,width:220,height:24,rx:8,class:'ebanner'},b);tx(b,180,284,pw.short?'Kurzschluss! LS-Schalter hat ausgelöst':'FI-Schalter hat ausgelöst','st-t eban','middle')}}
 
 
 /* ================= Ansicht verschieben / zoomen ================= */
-var cam={x:0,y:0,w:360};function applyCam(){cam.w=Math.min(Math.max(cam.w,160),620);var h=cam.w*300/360;cam.x=Math.min(Math.max(cam.x,-150),510-cam.w);cam.y=Math.min(Math.max(cam.y,-130),430-h);svg.setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+h)}
-function fit(){cam={x:0,y:0,w:360};applyCam()}
-function zoom(f,cx,cy){var h=cam.w*300/360;if(cx==null){cx=cam.x+cam.w/2;cy=cam.y+h/2}var nw=Math.min(Math.max(cam.w*f,160),620),k=nw/cam.w;cam.x=cx-(cx-cam.x)*k;cam.y=cy-(cy-cam.y)*k;cam.w=nw;applyCam()}
+var cam={x:0,y:0,w:360};function asp(){var r=svg.getBoundingClientRect();return r.width>20&&r.height>20?r.height/r.width:300/360}
+function applyCam(){var a=asp();cam.w=Math.min(Math.max(cam.w,150),620,560/a);var h=cam.w*a;cam.x=Math.min(Math.max(cam.x,-200),560-cam.w);cam.y=Math.min(Math.max(cam.y,-200),500-h);svg.setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+h)}
+function fit(){var V=mode==='dose'?doseBox():[0,0,360,300],a=asp(),w=Math.max(V[2],V[3]/a)*1.02,h=w*a;cam={x:V[0]+(V[2]-w)/2,y:V[1]+(V[3]-h)/2,w:w};applyCam()}
+function zoom(f,cx,cy){var h=cam.w*asp();if(cx==null){cx=cam.x+cam.w/2;cy=cam.y+h/2}var nw=Math.min(Math.max(cam.w*f,160),620),k=nw/cam.w;cam.x=cx-(cx-cam.x)*k;cam.y=cy-(cy-cam.y)*k;cam.w=nw;applyCam()}
 $('#eZin').onclick=function(){zoom(0.8)};$('#eZout').onclick=function(){zoom(1.25)};$('#eZfit').onclick=fit;
 var ptrs={},pan=null,pinch=null;
 svg.addEventListener('pointerdown',function(ev){ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};var ids=Object.keys(ptrs);
  if(ids.length===2){pan=null;var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),w:cam.w};return}
  var tc=ev.target.classList;if(!(tc&&(tc.contains('hit')||tc.contains('phit')||tc.contains('swhit')))){pan={sx:ev.clientX,sy:ev.clientY,cx:cam.x,cy:cam.y};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}});
-svg.addEventListener('pointermove',function(ev){if(ptrs[ev.pointerId])ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};var r=svg.getBoundingClientRect();
- if(pinch){var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>10){var h=cam.w*300/360,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;zoom(pinch.w*pinch.d/d/cam.w,cam.x+(mx-r.left)/r.width*cam.w,cam.y+(my-r.top)/r.height*h)}}return}
+svg.addEventListener('pointermove',function(ev){if(ptrs[ev.pointerId])ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};if(wire){if(Object.keys(ptrs).length>1){wire=null;loupeOff();draw()}else{wireMove(ev);return}}var r=svg.getBoundingClientRect();
+ if(pinch){var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>10){var h=cam.w*asp(),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;zoom(pinch.w*pinch.d/d/cam.w,cam.x+(mx-r.left)/r.width*cam.w,cam.y+(my-r.top)/r.height*h)}}return}
  if(pan){cam.x=pan.cx-(ev.clientX-pan.sx)*cam.w/r.width;cam.y=pan.cy-(ev.clientY-pan.sy)*cam.w/r.width;applyCam()}});
-function pend2(ev){delete ptrs[ev.pointerId];if(Object.keys(ptrs).length<2)pinch=null;pan=null}
+function pend2(ev){if(ev.type==='pointerup')wireUp();else if(wire){wire=null;loupeOff();draw()}delete ptrs[ev.pointerId];if(Object.keys(ptrs).length<2)pinch=null;pan=null}
 svg.addEventListener('pointerup',pend2);svg.addEventListener('pointercancel',pend2);
 
+
+/* ===== Ader ziehen ===== */
+var wire=null,wireDone=false,prevG=null;
+function compat(n){var r=term(n).role;if(tool==='pe')return r==='PE';if(tool==='n')return r==='N';return r==='L'||r==='S'||r==='Lx'}
+function allT(){var r=[],d=devs();Object.keys(d).forEach(function(c){Object.keys(DEV[d[c].t].tm).forEach(function(k){if(!DEV[d[c].t].tm[k].d)r.push(c+':'+k)})});return r}
+function nearT(pt,ex){var best=null,bd=1e9,lim=Math.max(10,cam.w/26);allT().forEach(function(n){if(n===ex)return;var t=term(n),dd=Math.hypot(t.x-pt.x,t.y-pt.y);if(dd<bd&&dd<lim){bd=dd;best=n}});return best}
+function svgPt(ev){var p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function wireDown(ev,n){if(mode==='dose'&&n.indexOf('w:')===0)return;if(tool==='del'||Object.keys(ptrs).length>1)return;wire={from:n,sx:ev.clientX,sy:ev.clientY,moved:false,to:null}}
+function wireMove(ev){if(!wire.moved){if(Math.hypot(ev.clientX-wire.sx,ev.clientY-wire.sy)<8)return;wire.moved=true;sel=null;prevG=null;draw();try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
+ var pt=svgPt(ev),A=mode==='dose'?coreEnd(wire.from):term(wire.from),t=mode==='dose'?nearK(pt):nearT(pt,wire.from),okT=t&&(mode==='dose'?kFree(t,wire.from):compat(t));wire.to=t;if(prevG)prevG.remove();prevG=el('g',{},$('#eRoot'));var B=t?(mode==='dose'?kPos(t):term(t)):pt;
+ el('path',{d:'M'+A.x+' '+A.y+'L'+B.x+' '+B.y,class:'wire w-'+(mode==='dose'?coreCol(wire.from):tool)+' wprev'},prevG);if(t)el('circle',{cx:B.x,cy:B.y,r:7,class:'snap'+(okT?'':' no')},prevG);
+ loupe(ev,pt);hint(mode==='dose'?(t?(okT?'Loslassen: in Klemme '+t.slice(2)+' stecken':'Diese Klemme ist voll'):'Zieh die Ader in eine Wago-Klemme.'):(t?(okT?'Loslassen: '+tname(t):tname(t)+': passt nicht zu '+COL[tool]):'Zieh die Ader zu einer Klemme.'))}
+function wireUp(){if(!wire)return false;var w=wire;wire=null;loupeOff();if(!w.moved)return false;wireDone=true;setTimeout(function(){wireDone=false},350);prevG=null;
+ if(w.to){if(mode==='dose')plug(w.from,w.to);else{sel=w.from;tapT(w.to)}}else{draw();hint('Nicht verbunden: Zieh bis auf eine Klemme.')}return true}
+function loupe(ev,pt){var L=$('#eLoupe'),r=svg.getBoundingClientRect(),z=Math.max(30,cam.w/6.5);L.removeAttribute('hidden');if(!L.firstChild)L.innerHTML='<use href="#eRoot"/><circle class="lx"/>';
+ L.setAttribute('viewBox',(pt.x-z/2)+' '+(pt.y-z/2)+' '+z+' '+z);var c=L.lastChild;c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',z/30);
+ var x=ev.clientX-r.left-55,y=ev.clientY-r.top-160;if(y<4)y=ev.clientY-r.top+50;L.style.left=Math.min(Math.max(4,x),r.width-114)+'px';L.style.top=y+'px'}
+function loupeOff(){$('#eLoupe').setAttribute('hidden','')}
+addEventListener('resize',function(){if(cur&&!$('#eStudio').hidden){applyCam();draw()}});
 /* ================= Bedienen ================= */
 function toggle(c){S.sw[c]=S.sw[c]?0:1;S.tg[c]=1;save();var pw=power(S.sw),lk=loadKey();draw();guide();
  hint(pw.short?'Kurzschluss: L und N sind direkt verbunden. Der Leitungsschutzschalter löst aus.':pw.lpe||pw.npe?'Der FI-Schalter löst aus: Strom fließt über den Schutzleiter.':(DEV[devs()[lk].t].name+(pw.on[lk]?' ist an.':' ist aus.')))}
-function tapT(n){if(tool==='del'){var i=-1;S.w.forEach(function(w,k){if(w[0]===n||w[1]===n)i=k});if(i<0){hint('Hier ist keine Ader angeklemmt.');return}push();S.w.splice(i,1);changed('Ader entfernt.');return}
+function tapT(n){if(mode==='dose'){tapDose(n);return}if(tool==='del'){var i=-1;S.w.forEach(function(w,k){if(w[0]===n||w[1]===n)i=k});if(i<0){hint('Hier ist keine Ader angeklemmt.');return}push();S.w.splice(i,1);changed('Ader entfernt.');return}
  if(!sel){sel=n;draw();hint(tname(n)+' gewählt. Jetzt die Gegenklemme antippen.');return}
  if(sel===n){sel=null;draw();hint('Auswahl aufgehoben.');return}
  var a=sel;sel=null;if(has(a,n)){draw();hint('Diese Verbindung gibt es schon.');return}
@@ -932,9 +1064,103 @@ function pop(t){$('#ePopT').textContent=t;$('#ePop').hidden=false}
 $('#ePopOk').onclick=function(){$('#ePop').hidden=true};
 $('#ePopUndo').onclick=function(){$('#ePop').hidden=true;if(hist.length){S=JSON.parse(hist.pop());changed('Ader wieder entfernt.')}};
 function changed(m){checked=false;errT={};save();guide();draw();$('#eRes').innerHTML='';if(m)hint(m)}
-function setTool(t){tool=t;sel=null;$$('#eTools .tool').forEach(function(x){x.classList.toggle('on',x.dataset.c===t)});draw();
- hint(t==='del'?'Tippe auf eine Ader, um sie zu entfernen.':COL[t]+': Tippe eine Klemme an und dann die Gegenklemme.')}
-$$('#eTools .tool').forEach(function(b){b.onclick=function(){setTool(b.dataset.c)}});
+function setTool(t){tool=t;sel=null;$$('#eTools .tool').forEach(function(x){x.classList.toggle('on',x.dataset.c===t)});draw();if(mode==='dose'){hint(t==='del'?'Tippe auf eine eingesteckte Ader, um sie zu lösen.':'Zieh eine Ader in eine Wago-Klemme oder tippe Ader und Klemme nacheinander an.');return}
+ hint(t==='del'?'Tippe auf eine Ader, um sie zu entfernen.':COL[t]+': Von Klemme zu Klemme ziehen oder nacheinander antippen.')}
+$$('#eTools .tool').forEach(function(b){b.onclick=function(){setTool(mode==='dose'&&tool==='del'&&b.dataset.c==='del'?'pe':b.dataset.c);if(mode==='dose')b.classList.toggle('on',tool==='del')}});
+
+
+/* ================= Abzweigdose mit Wago-Klemmen ================= */
+var CORES={sup:{cab:'NYM-J 3×1,5',c:[['L','l'],['N','n'],['PE','pe']]},sw:{cab:'NYM-J 4×1,5',c:[['i','l'],['o','s'],['x','g'],['pe','pe']]},ws:{cab:'NYM-J 4×1,5',c:[['L','l'],['a','s'],['b','g'],['pe','pe']]},
+ lamp:{cab:'NYM-J 3×1,5',c:[['L','l'],['N','n'],['PE','pe']]},dose:{cab:'NYM-J 3×1,5',c:[['L','l'],['N','n'],['PE','pe']]},kessel:{cab:'NYM-J 3×1,5',c:[['L','l'],['N','n'],['PE','pe']]}};
+var CN={l:'braun',s:'schwarz',g:'grau',n:'blau',pe:'grün-gelb'};COL.g='Außenleiter (grau)';
+var BX=180,BY=150,BR=108,KW=40,SLOT=5;
+function coreCol(n){var i=n.indexOf(':'),c=n.slice(0,i),k=n.slice(i+1),d=devs()[c];var r=CORES[d.t].c.filter(function(x){return x[0]===k})[0];return r?r[1]:'l'}
+function allCores(){var r=[],d=devs();Object.keys(d).forEach(function(c){CORES[d[c].t].c.forEach(function(x){r.push(c+':'+x[0])})});return r}
+function devName(c){var d=devs()[c];return d.lbl?'Notschalter':DEV[d.t].name+(c==='a'?' 1':c==='b'?' 2':'')}
+function coreName(n){var c=n.slice(0,n.indexOf(':'));return devName(c)+' '+CN[coreCol(n)]}
+function rad(a){return a*Math.PI/180}
+function doseBox(){var x0=BX-BR-6,x1=BX+BR+6,y0=BY-BR-6,y1=BY+BR+6;Object.keys(devs()).forEach(function(c){var G=cableGeo(c);x0=Math.min(x0,G.dev.x-50);x1=Math.max(x1,G.dev.x+50);y0=Math.min(y0,G.dev.y-(G.uy<-.5?44:30));y1=Math.max(y1,G.dev.y+(G.uy<-.5?24:56))});return [x0,y0,x1-x0,y1-y0]}
+function kList(){var r=[];for(var i=1;i<=SC[cur].nk;i++)r.push('w:'+i);return r}
+function kCenter(k){var i=+k.slice(2)-1,cols=[-27,27],rows=SC[cur].nk>4?[-36,0,36]:[-20,20];return {x:BX+cols[i%2],y:BY+rows[Math.floor(i/2)]}}
+function kPos(k){return kCenter(k)}
+function inK(k){return S.d.filter(function(w){return w[1]===k}).map(function(w){return w[0]})}
+function slotPos(k,core){var c=kCenter(k),l=inK(k),i=l.indexOf(core);if(i<0)i=l.length;return {x:c.x-14+i*7,y:c.y}}
+function kFree(k,core){var l=inK(k);return l.indexOf(core)>=0||l.length<SLOT}
+function cableGeo(c){var d=devs()[c],a=rad(SC[cur].dang[c]),ux=Math.cos(a),uy=Math.sin(a);return {ux:ux,uy:uy,px:-uy,py:ux,dev:{x:BX+ux*150,y:BY+uy*150}}}
+function coreBase(n){var c=n.slice(0,n.indexOf(':')),G=cableGeo(c),L=CORES[devs()[c].t].c,i=L.map(function(x){return x[0]}).indexOf(n.slice(n.indexOf(':')+1)),o=(i-(L.length-1)/2)*8;
+ return {x:BX+G.ux*90+G.px*o,y:BY+G.uy*90+G.py*o,ux:G.ux,uy:G.uy,tx:BX+G.ux*70+G.px*o*1.25,ty:BY+G.uy*70+G.py*o*1.25}}
+function plugged(n){var w=S.d.filter(function(w){return w[0]===n})[0];return w?w[1]:null}
+function coreEnd(n){var k=plugged(n);if(k)return slotPos(k,n);var b=coreBase(n);return {x:b.tx,y:b.ty}}
+function nearK(pt){var best=null,bd=1e9;kList().forEach(function(k){var c=kCenter(k),dd=Math.hypot((c.x-pt.x)/1.6,c.y-pt.y);if(dd<bd&&dd<16){bd=dd;best=k}});return best}
+function drawDose(){svg.innerHTML='';var root=el('g',{id:'eRoot'},svg),pw=power(S.sw),d=devs();
+ var bg=el('g',{},root);el('rect',{x:-150,y:-130,width:660,height:560,fill:'transparent',class:'bgr'},bg);
+ // Geräte und Mantelleitungen
+ Object.keys(d).forEach(function(c){var G=cableGeo(c),D=DEV[d[c].t],cg=el('g',{},root);
+  el('path',{d:'M'+(BX+G.ux*124)+' '+(BY+G.uy*124)+'L'+(BX+G.ux*90)+' '+(BY+G.uy*90),class:'mantel'},cg);
+  var g=el('g',{transform:'translate('+G.dev.x+' '+G.dev.y+') scale(.5)',class:'edev'},cg),on=D.sw?!!S.sw[c]:!!pw.on[c];D.draw(g,on);
+  if(D.sw){var h=el('rect',{x:-30,y:-30,width:60,height:60,fill:'transparent',class:'swhit'},g);h.addEventListener('click',function(ev){ev.stopPropagation();toggle(c)})}
+  var ly=G.uy<-.3?G.dev.y-(d[c].t==='kessel'?34:30):G.dev.y+(d[c].t==='sup'?42:30);tx(cg,G.dev.x,ly,devName(c),'st-t b','middle');tx(cg,G.dev.x,ly+10,CORES[d[c].t].cab,'st-t','middle')});
+ // Dose
+ el('circle',{cx:BX,cy:BY,r:BR,class:'dbox'},root);el('circle',{cx:BX,cy:BY,r:BR-6,class:'dbox2'},root);
+ // Klemmen
+ var kg=el('g',{},root);kList().forEach(function(k){var c=kCenter(k),bad=checked&&errT[k];el('rect',{x:c.x-KW/2,y:c.y-8,width:KW,height:16,rx:3,class:'wago'+(bad?' err':'')},kg);
+  for(var i=0;i<SLOT;i++)el('rect',{x:c.x-16.5+i*7,y:c.y-3,width:5,height:6,rx:1,class:'wslot'},kg);
+  for(var j=0;j<SLOT;j++)el('rect',{x:c.x-16.5+j*7,y:c.y-8,width:5,height:3.2,rx:.8,class:'whebel'},kg)});
+ // Adern
+ var ag=el('g',{},root),kh=el('g',{},root),tg=el('g',{},root);
+ allCores().forEach(function(n){var b=coreBase(n),col=coreCol(n),k=plugged(n),e=coreEnd(n),bad=checked&&errT[n];
+  var p=k?'M'+b.x+' '+b.y+'C'+(b.x-b.ux*26)+' '+(b.y-b.uy*26)+' '+e.x+' '+(e.y+(b.y<e.y?-22:22))+' '+e.x+' '+e.y:'M'+b.x+' '+b.y+'L'+e.x+' '+e.y;
+  el('path',{d:p,class:'wcase'},ag);el('path',{d:p,class:'wire w-'+col+(bad?' bad':'')},ag);if(col==='pe')el('path',{d:p,class:'wire pey'},ag);
+  if(!k)el('circle',{cx:e.x,cy:e.y,r:1.8,class:'cu'},ag);
+  var wm=wire&&wire.moved;if(guideP[n])el('circle',{cx:e.x,cy:e.y,r:8,class:'pulse'},tg);if(sel===n)el('circle',{cx:e.x,cy:e.y,r:6,class:'eport sel',style:'fill:none'},tg);
+  var h=el('circle',{cx:e.x,cy:e.y,r:k?5:9,class:'hit','data-n':n},tg);h.addEventListener('click',function(ev){ev.stopPropagation();if(wireDone)return;tapDose(n)});h.addEventListener('pointerdown',function(ev){wireDown(ev,n)})});
+ kList().forEach(function(k){var c=kCenter(k),wm=wire&&wire.moved;if(wm&&kFree(k,wire.from))el('rect',{x:c.x-KW/2-3,y:c.y-11,width:KW+6,height:22,rx:5,class:'tgtring'},kh);if(guideP[k])el('rect',{x:c.x-KW/2-3,y:c.y-11,width:KW+6,height:22,rx:5,class:'pulse'},kh);
+  var h=el('rect',{x:c.x-KW/2-4,y:c.y-12,width:KW+8,height:24,fill:'transparent',class:'hit','data-n':k},kh);h.addEventListener('click',function(ev){ev.stopPropagation();if(wireDone)return;tapDose(k)})});
+ if(pw.short||pw.lpe||pw.npe){var bb=el('g',{},root);el('rect',{x:70,y:268,width:220,height:24,rx:8,class:'ebanner'},bb);tx(bb,180,284,pw.short?'Kurzschluss! LS-Schalter hat ausgelöst':'FI-Schalter hat ausgelöst','st-t eban','middle')}}
+function tapDose(n){if(n.indexOf('w:')===0){if(!sel){hint('Tippe zuerst eine Ader an, dann die Klemme.');return}var a=sel;sel=null;plug(a,n);return}
+ if(tool==='del'){if(!plugged(n)){hint('Diese Ader steckt in keiner Klemme.');return}push();S.d=S.d.filter(function(w){return w[0]!==n});changed(coreName(n)+' gelöst.');return}
+ sel=sel===n?null:n;draw();hint(sel?coreName(n)+' gewählt. Jetzt eine Klemme antippen.':'Auswahl aufgehoben.')}
+function plug(core,k){if(plugged(core)===k){draw();return}if(!kFree(k,core)){pop('Diese Wago-Klemme ist voll. Sie hat nur '+SLOT+' Plätze.');draw();return}
+ var m=wrongDose(core,k);push();S.d=S.d.filter(function(w){return w[0]!==core});S.d.push([core,k,coreCol(core)]);changed(coreName(core)+' in Klemme '+k.slice(2)+' gesteckt.');if(m)pop(m)}
+function wrongDose(core,k){var others=inK(k).filter(function(o){return o!==core}),cc=coreCol(core),rc=term(core).role,A=term(core);
+ if(rc==='R')return 'Die graue Ader wird hier nicht gebraucht. Sie ist Reserve und bleibt frei (in echt mit einer Klemme abgeschlossen).';
+ for(var i=0;i<others.length;i++){var o=others[i],oc=coreCol(o),ro=term(o).role,B=term(o);
+  if((cc==='pe')!==(oc==='pe'))return 'Grün-gelbe Adern kommen nur mit grün-gelben in eine Klemme. Sonst stünde der Schutzleiter und damit das Gehäuse unter Spannung.';
+  if((cc==='n')!==(oc==='n'))return 'Blau (N) gehört nicht mit einem Außenleiter in eine Klemme. Das gibt einen Kurzschluss oder der Verbraucher hat keinen Neutralleiter. In die N-Klemme kommen nur blaue Adern.';
+  if(A.c===B.c&&rc==='S'&&ro==='S')return 'Zwei Adern vom selben Schalter in einer Klemme überbrücken den Schalter. Er hätte keine Wirkung mehr.';
+  if(rc==='L'&&ro==='Lx'||rc==='Lx'&&ro==='L')return 'Braun von der Zuleitung direkt mit L vom Verbraucher: Er wäre immer an und der Schalter wirkungslos. Braun der Zuleitung gehört zu Braun vom Schalter.'}
+ return null}
+function viewUI(){$$('#eView button').forEach(function(b){b.classList.toggle('on',b.dataset.v===mode)});$$('#eTools .tool').forEach(function(b){b.hidden=mode==='dose'&&b.dataset.c!=='del'});
+ var dl=$('#eTools .tool[data-c=del] span');if(dl)dl.textContent=mode==='dose'?'Lösen':'Löschen'}
+$$('#eView button').forEach(function(b){b.onclick=function(){if(mode===b.dataset.v)return;mode=b.dataset.v;try{localStorage.setItem('azshk_el_view',mode)}catch(e){}sel=null;checked=false;errT={};lastK=-1;hist=[];viewUI();fit();setTool(mode==='dose'?'pe':'l');guide();draw();$('#eRes').innerHTML='';
+ hint(mode==='dose'?'Abzweigdose: Zieh die Adern in die Wago-Klemmen.':'Schaltplan: Aderfarbe wählen und Klemmen verbinden.')}});
+function T(){var a=[].slice.call(arguments);return function(){var k=plugged(a[0]);return !!k&&a.every(function(n){return plugged(n)===k})}}
+var STEPSD={
+ steck:[
+  {p:['z:PE','d:PE'],t:'Steck die <b>grün-gelben</b> Adern von Zuleitung und Steckdose in <b>eine</b> Wago-Klemme.',why:'Alle Schutzleiter werden miteinander verbunden. PE zuerst anklemmen, zuletzt lösen.',ok:T('z:PE','d:PE')},
+  {p:['z:N','d:N'],t:'Steck die beiden <b>blauen</b> Adern (N) zusammen in eine freie Klemme.',why:'Der Neutralleiter führt den Strom zurück.',ok:T('z:N','d:N')},
+  {p:['z:L','d:L'],t:'Steck die beiden <b>braunen</b> Adern (L) zusammen in eine freie Klemme.',why:'Über L kommt die Spannung zur Steckdose.',ok:T('z:L','d:L')}],
+ aus:[
+  {p:['z:PE','la:PE','s:pe'],t:'Alle <b>grün-gelben</b> Adern in eine Klemme, auch die vom Schalterkabel.',why:'Der Schutzleiter wird immer durchverbunden, auch wenn der Schalter ihn nicht braucht.',ok:T('z:PE','la:PE','s:pe')},
+  {p:['z:N','la:N'],t:'<b>Blau</b> der Zuleitung und <b>Blau</b> der Lampe in eine Klemme.',why:'N geht direkt zur Lampe. Zum Schalter geht kein N.',ok:T('z:N','la:N')},
+  {p:['z:L','s:i'],t:'<b>Braun</b> der Zuleitung und <b>Braun</b> vom Schalter in eine Klemme.',why:'So kommt der Außenleiter L zum Schalter.',ok:T('z:L','s:i')},
+  {p:['s:o','la:L'],t:'<b>Schwarz</b> vom Schalter und <b>Braun</b> der Lampe in eine Klemme.',why:'Schwarz ist der geschaltete Leiter, er kommt vom Schalter zurück. Die graue Ader bleibt frei.',ok:T('s:o','la:L')},
+  {t:'Tippe auf den <b>Schalter</b> oben und schalte das Licht ein.',why:'Der Strom fließt: L → Schalter → Lampe → N.',ok:function(){return S.tg.s&&power(S.sw).on.la}}],
+ wech:[
+  {p:['z:PE','la:PE','a:pe','b:pe'],t:'Alle vier <b>grün-gelben</b> Adern in eine Klemme.',why:'Der Schutzleiter wird zu allen Geräten durchverbunden.',ok:T('z:PE','la:PE','a:pe','b:pe')},
+  {p:['z:N','la:N'],t:'<b>Blau</b> der Zuleitung und <b>Blau</b> der Lampe zusammen.',why:'N geht direkt zur Lampe.',ok:T('z:N','la:N')},
+  {p:['z:L','a:L'],t:'<b>Braun</b> der Zuleitung mit <b>Braun</b> von Schalter 1.',why:'L geht an die Wurzel des ersten Wechselschalters.',ok:T('z:L','a:L')},
+  {p:['a:a','b:a'],t:'<b>Schwarz</b> von Schalter 1 mit <b>Schwarz</b> von Schalter 2.',why:'Erster korrespondierender Leiter.',ok:T('a:a','b:a')},
+  {p:['a:b','b:b'],t:'<b>Grau</b> von Schalter 1 mit <b>Grau</b> von Schalter 2.',why:'Zweiter korrespondierender Leiter.',ok:T('a:b','b:b')},
+  {p:['b:L','la:L'],t:'<b>Braun</b> von Schalter 2 mit <b>Braun</b> der Lampe.',why:'Von der zweiten Wurzel geht der geschaltete Leiter zur Lampe.',ok:T('b:L','la:L')},
+  {t:'Schalte mit <b>beiden</b> Schaltern hin und her.',why:'Jeder Schalter schaltet die Lampe aus jeder Stellung.',ok:function(){return S.tg.a&&S.tg.b}}],
+ not:[
+  {p:['z:PE','k:PE','s:pe'],t:'Alle <b>grün-gelben</b> Adern in eine Klemme.',why:'Der Kessel hat ein Metallgehäuse, PE ist Pflicht.',ok:T('z:PE','k:PE','s:pe')},
+  {p:['z:N','k:N'],t:'<b>Blau</b> der Zuleitung und <b>Blau</b> vom Kessel zusammen.',why:'N geht direkt zum Kessel.',ok:T('z:N','k:N')},
+  {p:['z:L','s:i'],t:'<b>Braun</b> der Zuleitung mit <b>Braun</b> vom Notschalter.',why:'L geht zuerst zum Notschalter vor dem Heizraum.',ok:T('z:L','s:i')},
+  {p:['s:o','k:L'],t:'<b>Schwarz</b> vom Notschalter mit <b>Braun</b> vom Kessel.',why:'Ist der Notschalter aus, ist der Kessel stromlos. Grau bleibt frei.',ok:T('s:o','k:L')},
+  {t:'Schalte den <b>Notschalter</b> ein.',why:'Der Kessel läuft. Probier auch das Ausschalten.',ok:function(){return S.tg.s&&power(S.sw).on.k}}]
+};
 
 /* ================= Prüfen ================= */
 function check(){var good=[],bad=[],err={},d=devs(),lk=loadKey(),LN=DEV[d[lk].t].name,LD=DEV[d[lk].t],sts=allStates();
@@ -943,8 +1169,10 @@ function check(){var good=[],bad=[],err={},d=devs(),lk=loadKey(),LN=DEV[d[lk].t]
  if(sts.some(function(s){return power(s).lpe}))bad.push('L ist mit dem Schutzleiter verbunden. Der FI-Schalter löst aus, im schlimmsten Fall steht ein Gehäuse unter Spannung.');
  if(sts.some(function(s){return power(s).npe}))bad.push('N und PE sind verbunden. Hinter dem Hausanschluss müssen sie getrennt bleiben, sonst löst der FI-Schalter aus.');
  var f=nets({},true),N=f('z:N'),PE=f('z:PE'),col=0;
- S.w.forEach(function(w){var r=f(w[0]),want=r===N?['n']:r===PE?['pe']:['l','s'];if(want.indexOf(w[2])<0){col++;mark(w[0]);mark(w[1])}});
- if(col)bad.push('Falsche Aderfarbe: N ist blau, PE grün-gelb, Außenleiter braun oder schwarz.');else if(S.w.length)good.push('Aderfarben richtig');
+ WL().forEach(function(w){var r=f(w[0]),want=r===N?['n']:r===PE?['pe']:['l','s','g'];if(want.indexOf(w[2])<0){col++;mark(w[0]);mark(w[1])}});
+ if(col)bad.push(mode==='dose'?'Falsche Adern in einer Klemme: N nur zu N (blau), PE nur zu PE (grün-gelb), Außenleiter nur zu passenden Außenleitern.':'Falsche Aderfarbe: N ist blau, PE grün-gelb, Außenleiter braun oder schwarz.');else if(WL().length)good.push(mode==='dose'?'Adern richtig zusammengeklemmt':'Aderfarben richtig');
+ if(mode==='dose'){var peMiss=allCores().filter(function(n){return coreCol(n)==='pe'&&f(n)!==PE});if(peMiss.length){bad.push('Alle grün-gelben Adern gehören in die PE-Klemme, auch die vom Schalter.');peMiss.forEach(mark)}
+  var res=allCores().filter(function(n){return term(n).role==='R'&&WL().some(function(w){return w[0]===n})});if(res.length){bad.push('Die graue Ader ist hier Reserve und bleibt frei.');res.forEach(mark)}}
  var swN=swKeys().some(function(c){return Object.keys(DEV[d[c].t].tm).some(function(k){var n=c+':'+k;if(f(n)===N){mark(n);return true}})});
  if(swN)bad.push('Der Schalter liegt im Neutralleiter. Geschaltet wird immer der Außenleiter L, sonst steht die Lampe ausgeschaltet noch unter Spannung.');
  if(f(lk+':PE')===PE&&!power(S.sw).npe)good.push('Schutzleiter '+LD.an+' angeschlossen');else{bad.push('Schutzleiter PE fehlt '+LD.an+'. Bei einem Fehler könnte das Gehäuse unter Spannung stehen.');mark(lk+':PE');mark('z:PE')}
@@ -961,8 +1189,8 @@ $('#eCheck').onclick=function(){var r=check();checked=true;errT=r.err;draw();
  r.good.forEach(function(m){h+='<li class="r">✓ '+m+'</li>'});r.bad.forEach(function(m){h+='<li class="w">✗ '+m+'</li>'});
  if(r.ok)h+='<li class="r">'+SC[cur].tip+'</li>';$('#eRes').innerHTML=h+'</ul>';hint(r.ok?(cur==='steck'?'Geschafft!':'Geschafft! Tippe auf den Schalter und probier es aus.'):'Rot markierte Klemmen prüfen.');states()};
 $('#eUndo').onclick=function(){if(!hist.length){hint('Nichts zum Rückgängigmachen.');return}S=JSON.parse(hist.pop());changed('Rückgängig gemacht.')};
-$('#eSol').onclick=function(){push();S.w=SC[cur].sol.map(function(w){return w.slice()});changed('So sieht eine richtige Lösung aus. Mit „Neu“ probierst du es selbst.')};
-$('#eClear').onclick=function(){if(!S.w.length)return;push();S.w=[];changed('Alle Adern entfernt.')};
+$('#eSol').onclick=function(){push();if(mode==='dose')S.d=SC[cur].sold.map(function(w){return [w[0],w[1],coreCol(w[0])]});else S.w=SC[cur].sol.map(function(w){return w.slice()});changed('So sieht eine richtige Lösung aus. Mit „Neu“ probierst du es selbst.')};
+$('#eClear').onclick=function(){if(!WL().length)return;push();if(mode==='dose')S.d=[];else S.w=[];changed('Alle Adern entfernt.')};
 
 /* ================= Anleitung (Anfänger) ================= */
 function W(a,b,cs){return function(){return has(a,b,cs)}}
@@ -992,7 +1220,7 @@ var STEPS={
   {p:['s:o','k:L'],c:'s',t:'Schwarz: Ausgang <b>↑</b> zum <b>L</b> am Kessel.',why:'Ist der Notschalter aus, bekommt der Kessel keinen Strom mehr.',ok:W('s:o','k:L',['l','s'])},
   {t:'Schalte den <b>Notschalter</b> ein. Der Kessel läuft.',why:'Probier auch aus, ihn wieder auszuschalten.',sw:1,ok:function(){return S.tg.s&&power(S.sw).on.k}}]
 };
-function guide(){guideP={};if(level!=='anf'||!cur)return;var st=STEPS[cur],k=0;while(k<st.length&&st[k].ok())k++;var box=$('#eGuide');
+function guide(){guideP={};if(level!=='anf'||!cur)return;var st=(mode==='dose'?STEPSD:STEPS)[cur],k=0;while(k<st.length&&st[k].ok())k++;var box=$('#eGuide');
  if(k>=st.length){box.innerHTML='<div class="gh"><b>Fertig, alle Schritte geschafft!</b><span>'+st.length+'/'+st.length+'</span></div><div class="bar"><i style="width:100%"></i></div><p>Drück jetzt <b>Prüfen</b>. Danach kannst du dich frei austoben: Adern vertauschen und schauen, was passiert.</p>';return}
  var s=st[k];if(s.p)s.p.forEach(function(n){guideP[n]=1});var chg=k!==lastK;lastK=k;if(chg&&s.c&&tool!==s.c&&!sel){tool=s.c;$$('#eTools .tool').forEach(function(x){x.classList.toggle('on',x.dataset.c===tool)})}
  box.innerHTML='<div class="gh"><b>Schritt '+(k+1)+' von '+st.length+'</b><span>'+Math.round(k/st.length*100)+' %</span></div><div class="bar"><i style="width:'+Math.round(k/st.length*100)+'%"></i></div><p>'+s.t+'</p><p class="why">'+s.why+'</p>'}
@@ -1001,9 +1229,9 @@ function guide(){guideP={};if(level!=='anf'||!cur)return;var st=STEPS[cur],k=0;w
 function open(id,lv){cur=id;level=lv||'mittel';load();hist=[];sel=null;checked=false;errT={};lastK=-1;$('#ePop').hidden=true;
  $('#eLvl').textContent=level==='anf'?'Anfänger':'Mittel';$('#eGuide').hidden=level!=='anf';$('#eTask').hidden=level==='anf';
  $('#eTitle').textContent=SC[id].title;$('#eTask').innerHTML='<b>Auftrag:</b> '+SC[id].task;$('#eRes').innerHTML='';
- $('#eHome').hidden=true;$('#eQuiz').hidden=true;$('#eStudio').hidden=false;window.scrollTo(0,0);fit();setTool('l');guide();draw();
- hint(S.w.length?'Weiter geht’s. Klemme antippen, dann die Gegenklemme.':'Wähle die Aderfarbe, tippe eine Klemme an und dann die Gegenklemme.')}
-function close(){$('#eStudio').hidden=true;$('#eHome').hidden=false;states()}
+ $('#eHome').hidden=true;$('#eQuiz').hidden=true;$('#eStudio').hidden=false;document.body.classList.add('fs');document.documentElement.classList.add('fs');$('#eBubble').classList.remove('min');window.scrollTo(0,0);viewUI();fit();setTool(mode==='dose'?'pe':'l');guide();draw();
+ hint(mode==='dose'?'Zieh die Adern in die Wago-Klemmen. Schalter antippen zum Testen.':(S.w.length?'Weiter geht’s. Klemme antippen, dann die Gegenklemme.':'Wähle die Aderfarbe, tippe eine Klemme an und dann die Gegenklemme.'))}
+function close(){$('#eStudio').hidden=true;$('#eHome').hidden=false;document.body.classList.remove('fs');document.documentElement.classList.remove('fs');states()}
 function states(){$$('[data-es]').forEach(function(b){var s=b.querySelector('.pc');if(s)s.textContent=localStorage.getItem('azshk_el_'+b.dataset.es+'_ok')?'✓':''})}
 var pend=null;$$('[data-es]').forEach(function(b){b.onclick=function(){pend=b.dataset.es;$('#eLvT').textContent=SC[pend].title;$('#eLv').hidden=false}});
 $$('#eLv [data-lv]').forEach(function(b){b.onclick=function(){$('#eLv').hidden=true;if(pend)open(pend,b.dataset.lv)}});$('#eLvX').onclick=function(){$('#eLv').hidden=true};
@@ -1014,9 +1242,43 @@ states();
 window.__el={open:open,check:check,S:function(){return S},power:function(){return power(S.sw)}};
 })();</script>
 
+<script>/* Haus mit Stockwerken */
+(function(){var NS='http://www.w3.org/2000/svg',svg=document.getElementById('hHouse');if(!svg)return;
+var R=[['og','bad','Bad',64,46,120,78],['og','','Schlafen',190,46,114,78],['eg','kue','Küche',64,138,120,78],['eg','gwc','Gäste-WC',190,138,114,78],['kg','spe','Speicher',64,232,120,72],['kg','','Heizung (bald)',190,232,114,72]];
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function done(id){try{return !!localStorage.getItem('azshk_studio_'+id+'_ok')}catch(e){return false}}
+var VB={all:'0 -20 360 340',og:'0 30 340 104',eg:'0 122 340 104',kg:'0 216 340 100'};
+function draw(){svg.innerHTML='';var nxt=null;R.forEach(function(r){if(r[1]&&!done(r[1])&&!nxt)nxt=r[1]});
+ el('path',{d:'M24 40L180 -12L336 40',class:'hroof'},svg);el('rect',{x:36,y:34,width:288,height:278,class:'hwall'},svg);
+ el('rect',{x:36,y:222,width:288,height:90,class:'hkeller'},svg);el('path',{d:'M0 222H360',class:'hground'},svg);
+ el('path',{d:'M52 312V40',class:'pipe kw',style:'opacity:.55'},svg);el('path',{d:'M58 312V40',class:'pipe ww',style:'opacity:.55'},svg);el('path',{d:'M312 316V-4',class:'pipe ab',style:'opacity:.6'},svg);
+ [['OG',89],['EG',181],['KG',272]].forEach(function(f){var t=el('text',{x:16,y:f[1],class:'hfl','text-anchor':'middle'},svg);t.textContent=f[0]});
+ R.forEach(function(r){var id=r[1],d=id&&done(id),g=el('g',{class:'hroom'+(id?'':' off')+(d?' ok':'')+(id===nxt?' nx':'')},svg);
+  el('rect',{x:r[3],y:r[4],width:r[5],height:r[6],rx:6},g);
+  var t=el('text',{x:r[3]+r[5]/2,y:r[4]+r[6]/2-2,'text-anchor':'middle',class:'hrt'},g);t.textContent=r[2];
+  var u=el('text',{x:r[3]+r[5]/2,y:r[4]+r[6]/2+14,'text-anchor':'middle',class:'hrs'},g);u.textContent=!id?'':d?'✓ fertig':id===nxt?'als Nächstes':'offen';
+  if(id)g.addEventListener('click',function(){var b=document.querySelector('.topic[data-sc='+id+']');if(b)b.click()})});
+ var tot=R.filter(function(r){return r[1]}).length,n=R.filter(function(r){return r[1]&&done(r[1])}).length;
+ document.getElementById('hHouseN').textContent=n+' / '+tot+' Räume';document.getElementById('hHouseB').style.width=Math.round(n/tot*100)+'%'}
+[].forEach.call(document.querySelectorAll('#hFloors button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#hFloors button'),function(x){x.classList.toggle('on',x===b)});svg.setAttribute('viewBox',VB[b.dataset.f])}});
+draw();new MutationObserver(function(){if(!document.getElementById('hHome').hidden)draw()}).observe(document.getElementById('hHome'),{attributes:true,attributeFilter:['hidden']});
+})();</script>
+<script>/* Vollbild-Studio: Toast, Sprechblase, Mehr- und Ergebnis-Fenster */
+(function(){var $=function(x){return document.getElementById(x)};
+['h','e'].forEach(function(p){
+ function show(id){$(id).hidden=false}function hide(id){$(id).hidden=true}
+ $(p+'More').onclick=function(){show(p+'MoreS')};$(p+'MoreX').onclick=function(){hide(p+'MoreS')};
+ $(p+'Sol').addEventListener('click',function(){hide(p+'MoreS')});$(p+'Clear').addEventListener('click',function(){hide(p+'MoreS')});
+ $(p+'ResX').onclick=function(){hide(p+'ResS')};
+ $(p+'Check').addEventListener('click',function(){if($(p+'Res').innerHTML)show(p+'ResS')});
+ $(p+'Bubble').addEventListener('click',function(){this.classList.toggle('min')});
+ var hn=$(p+'Hint'),tm=null;new MutationObserver(function(){if(!hn.textContent)return;hn.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){hn.classList.remove('show')},3200)}).observe(hn,{childList:true,characterData:true,subtree:true});
+});
+$('hDtog').onclick=function(){var d=$('hDrawer');d.classList.toggle('min');this.textContent=d.classList.contains('min')?'›':'‹';$('hZfit').click()};
+})();</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='5',busy=false;
+(function(){var V='6',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
