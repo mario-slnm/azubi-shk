@@ -9,7 +9,8 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="7">
+<meta name="app-version" content="8">
+<script type="importmap">{"imports":{"three":"./gas/three.module.min.js"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -253,6 +254,21 @@ html.fs,body.fs{overflow:hidden;overscroll-behavior:none}
 .hroom.off rect{cursor:default;opacity:.55}.hroom.off .hrt{fill:var(--mute)}
 .hrt{font:700 13px Barlow,sans-serif;fill:var(--ink);pointer-events:none}.hrs{font:600 11px Barlow,sans-serif;fill:var(--mute);pointer-events:none}.hroom.nx .hrs{fill:var(--rd)}.hroom.ok .hrs{fill:var(--bl)}
 .hprog{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin-top:6px;font-size:14px}.hprog .bar{grid-column:1/3;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.hprog .bar i{display:block;height:100%;background:var(--bl)}.hprog small{grid-column:1/3;color:var(--mute)}
+.h3dbox{position:relative;height:min(62vh,430px);margin:6px -6px 4px;border-radius:14px;overflow:hidden;background:linear-gradient(#eef3f8,#dfe6ee)}
+@media (prefers-color-scheme:dark){.h3dbox{background:linear-gradient(#2a323c,#1f252d)}}
+.h3d-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;display:block}
+.h3d-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.h3d-tag{all:unset;position:absolute;transform:translate(-50%,-50%);background:#fff;color:#16202b;font:700 11.5px/1.2 -apple-system,Inter,Roboto,sans-serif;padding:4px 8px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 8px #0004;text-align:center}
+button.h3d-tag{pointer-events:auto;cursor:pointer}
+.h3d-tag.room{background:#16202bdd;color:#fff;font-size:12.5px;padding:6px 10px}.h3d-tag.room small{display:block;font-weight:600;font-size:10.5px;color:#c9d3de}
+.h3d-tag.room.ok small{color:#8ee3ad}.h3d-tag.room.nx{background:#d6332a}.h3d-tag.room.nx small{color:#fff}.h3d-tag.room.off{opacity:.6}
+.h3d-tag.kw{background:#2f6fdc;color:#fff}.h3d-tag.ww{background:#d6332a;color:#fff}.h3d-tag.ab{background:#6f7378;color:#fff}
+.hview{display:flex;justify-content:flex-end;margin:-2px 0 8px}
+.h3dstage{position:absolute;inset:0;z-index:5;background:#20262e}
+.h3dload,.h3dnote{position:absolute;left:50%;transform:translateX(-50%);margin:0;color:#fff;font-size:13px;font-weight:600;z-index:2;white-space:nowrap}
+.h3dload{top:45%}.h3dnote{bottom:10px;background:#16202bd0;padding:7px 12px;border-radius:12px;pointer-events:none}
+.is3d .drawer,.is3d .dtog,.is3d .zbt,.is3d #hTools,.is3d #hDn,.is3d #hUndo{display:none!important}
+#hDim{flex:none}
 </style></head><body>
 <header><img src="apple-touch-icon.png" alt=""><h1>Azubi SHK<small id="sub">Werkstatt-Training</small></h1>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -292,8 +308,8 @@ html.fs,body.fs{overflow:hidden;overscroll-behavior:none}
 <div id="hHome">
 <h2>SHK-Studio</h2>
 <p class="small" style="margin:-4px 2px 12px">Bauteile reinziehen, Leitungen setzen, prüfen und simulieren.</p>
-<div class="card house"><div class="seg3" id="hFloors"><button data-f="all" class="on">Ganzes Haus</button><button data-f="kg">Keller</button><button data-f="eg">EG</button><button data-f="og">OG</button></div>
-<svg id="hHouse" viewBox="0 -20 360 340"></svg>
+<div class="card house"><div class="hview"><div class="seg2" id="hHouseView"><button data-v="3d" class="on">3D</button><button data-v="plan">Plan</button></div></div><div class="seg3" id="hFloors"><button data-f="all" class="on">Ganzes Haus</button><button data-f="kg">Keller</button><button data-f="eg">EG</button><button data-f="og">OG</button></div>
+<div class="h3dbox" id="hHouse3d" hidden></div><svg id="hHouse" viewBox="0 -20 360 340"></svg>
 <div class="hprog"><b>Haus-Fortschritt</b><span id="hHouseN"></span><div class="bar"><i id="hHouseB"></i></div><small>Tippe auf einen Raum, um ihn zu bauen.</small></div></div>
 <h2 style="margin-top:14px">Alle Aufgaben</h2>
 <div class="topics">
@@ -305,7 +321,7 @@ html.fs,body.fs{overflow:hidden;overscroll-behavior:none}
 <div class="topic" style="opacity:.5;cursor:default"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg></div><div><b>Heizung</b><span>Kessel, Pumpe, Mischer, Ausdehnungsgefäß</span></div><div class="pc">bald</div></div>
 </div></div>
 <div id="hStudio" class="fsw" hidden>
-<div class="fsbar"><button class="back" id="hBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="ttl"><b id="hTitle"></b><span class="lvl" id="hLvl"></span></div><label class="simsw sm"><span>Sim</span><input type="checkbox" id="hSim"><i></i></label><button class="btn sm" id="hCheck">Prüfen</button></div>
+<div class="fsbar"><button class="back" id="hBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="ttl"><b id="hTitle"></b><span class="lvl" id="hLvl"></span></div><div class="seg2" id="hDim"><button data-v="2d" class="on">2D</button><button data-v="3d">3D</button></div><label class="simsw sm"><span>Sim</span><input type="checkbox" id="hSim"><i></i></label><button class="btn sm" id="hCheck">Prüfen</button></div>
 <div class="stage fsstage"><svg id="hSvg" viewBox="0 0 360 330"></svg>
 <div class="drawer" id="hDrawer"><div class="pals" id="hPal"></div></div><button class="dtog" id="hDtog" aria-label="Bauteile ein- oder ausblenden">‹</button>
 <div class="zbt"><button id="hZin" aria-label="Vergrößern">+</button><button id="hZout" aria-label="Verkleinern">−</button><button id="hZfit" aria-label="Ganz anzeigen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><p class="hint toast" id="hHint"></p><svg class="loupe" id="hLoupe" hidden></svg></div>
@@ -383,7 +399,7 @@ html.fs,body.fs{overflow:hidden;overscroll-behavior:none}
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 7</p>
+<p class="small" style="margin:6px 2px 0">Version 8</p>
 </div></div>
 
 <script>
@@ -778,13 +794,27 @@ $('#hUndo').onclick=function(){if(!hist.length){hint('Nichts zum Rückgängigmac
 $('#hSol').onclick=function(){push();var so=SC[cur].sol;S={parts:so.parts.map(function(p){return{t:p[0],x:p[1],y:p[2]}}),pipes:so.pipes.map(function(p){return p.slice()})};changed('So sieht eine richtige Lösung aus. Mit „Neu“ probierst du es selbst.')};
 $('#hClear').onclick=function(){if(!S.parts.length&&!S.pipes.length)return;push();S={parts:[],pipes:[]};changed('Alles gelöscht. Zieh die Bauteile aus der Leiste in die Zeichnung.')};
 $('#hSim').onchange=function(){sim=$('#hSim').checked;draw();if(sim)hint(cur==='spe'?'Der Speicher heizt auf, das Wasser dehnt sich aus: Das Sicherheitsventil tropft in den Trichter, das ist normal.':'Wasser fließt durch alle verbundenen Leitungen, Abwasser mit Gefälle in den Kanal.')};
-function open(id,lv){cur=id;level=lv||'mittel';load();hist=[];sel=null;placing=null;checked=false;errN={};sim=false;$('#hSim').checked=false;cam=null;$('#hPop').hidden=true;
+function open(id,lv){to3d(false);cur=id;level=lv||'mittel';load();hist=[];sel=null;placing=null;checked=false;errN={};sim=false;$('#hSim').checked=false;cam=null;$('#hPop').hidden=true;
  $('#hLvl').textContent=level==='anf'?'Anfänger':'Mittel';$('#hGuide').hidden=level!=='anf';$('#hTask').hidden=level==='anf';
  var sc=SC[id];$('#hTitle').textContent=sc.title;$('#hTask').innerHTML='<b>Auftrag:</b> '+sc.task;
  $$('#hTools .tool').forEach(function(b){b.hidden=b.dataset.m!=='del'&&sc.media.indexOf(b.dataset.m)<0});
  buildPalette();guide();setTool('kw');updPal();$('#hRes').innerHTML='';$('#hHome').hidden=true;$('#hStudio').hidden=false;document.body.classList.add('fs');document.documentElement.classList.add('fs');window.scrollTo(0,0);cam=null;$('#hBubble').classList.remove('min');
  hint(S.parts.length?'Weiter geht’s. Bauteile ziehen, Leitungen setzen, dann prüfen.':'Zieh die Bauteile von links in die Zeichnung.')}
-function close(){$('#hStudio').hidden=true;$('#hHome').hidden=false;document.body.classList.remove('fs');document.documentElement.classList.remove('fs');states()}
+function close(){to3d(false);$('#hStudio').hidden=true;$('#hHome').hidden=false;document.body.classList.remove('fs');document.documentElement.classList.remove('fs');states()}
+/* 3D-Ansicht der eigenen Zeichnung */
+var h3=null,FLOOR={bad:246,kue:250,gwc:250};
+function pts3(d){var r=[],cx=0,cy=0,re=/([MHVL])([-\d.]+)(?:\s([-\d.]+))?/g,m;while((m=re.exec(d))){if(m[1]==='M'||m[1]==='L'){cx=+m[2];cy=+m[3]}else if(m[1]==='H')cx=+m[2];else cy=+m[2];r.push([cx,cy])}return r}
+function floorGuess(){var b=-1e9;S.parts.forEach(function(p){if(p.t==='wc'||p.t==='gs'||p.t==='spl'||p.t==='spe')b=Math.max(b,p.y+PARTS[p.t].box[3])});if(b>-1e9)return b;var m=0;S.parts.forEach(function(p){m=Math.max(m,p.y+PARTS[p.t].box[3])});Object.keys(SC[cur].fixed).forEach(function(k){m=Math.max(m,SC[cur].fixed[k].y)});return m+10}
+function data3d(){var sc=SC[cur];return{parts:S.parts.map(function(p){return{t:p.t,x:p.x,y:p.y,box:PARTS[p.t].box}}),
+ pipes:S.pipes.map(function(p){var d=route(p[0],p[1],p[2]);return d?{pts:pts3(d),m:p[2],dn:p[3]}:null}).filter(Boolean),
+ fixed:Object.keys(sc.fixed).map(function(k){var f=sc.fixed[k];return{x:f.x,y:f.y,lbl:f.lbl,m:f.src||f.sink||(f.want==='kanal'?'ab':'')}}),
+ floor:FLOOR[cur]||floorGuess()}}
+function to3d(on){var w=$('#hStudio');w.classList.toggle('is3d',on);$$('#hDim button').forEach(function(b){b.classList.toggle('on',(b.dataset.v==='3d')===on)});
+ if(h3){h3.dispose();h3=null}var st=$('#h3dStage');if(!on){if(st)st.hidden=true;return}
+ if(!st){st=document.createElement('div');st.id='h3dStage';st.className='h3dstage';$('#hSvg').parentNode.appendChild(st)}st.hidden=false;st.innerHTML='<p class="h3dload">3D wird geladen …</p>';
+ import('./haus3d.js').then(function(M3){if(!w.classList.contains('is3d'))return;st.innerHTML='<p class="h3dnote">Drehen mit einem Finger · Bauen geht in 2D</p>';h3=M3.room(st,data3d())}).catch(function(){st.innerHTML='<p class="h3dload">3D geht auf diesem Gerät leider nicht.</p>'})}
+$$('#hDim button').forEach(function(b){b.onclick=function(){to3d(b.dataset.v==='3d')}});
+window.__h3d=function(){return data3d()};
 function states(){$$('[data-sc]').forEach(function(b){var s=b.querySelector('.pc');if(s)s.textContent=localStorage.getItem('azshk_studio_'+b.dataset.sc+'_ok')?'✓':''})}
 var pend=null;$$('[data-sc]').forEach(function(b){b.onclick=function(){pend=b.dataset.sc;$('#hLvT').textContent=SC[pend].title;$('#hLv').hidden=false}});
 $$('#hLv [data-lv]').forEach(function(b){b.onclick=function(){$('#hLv').hidden=true;if(pend)open(pend,b.dataset.lv)}});$('#hLvX').onclick=function(){$('#hLv').hidden=true};
@@ -1262,7 +1292,15 @@ function draw(){svg.innerHTML='';var nxt=null;R.forEach(function(r){if(r[1]&&!do
  var tot=R.filter(function(r){return r[1]}).length,n=R.filter(function(r){return r[1]&&done(r[1])}).length;
  document.getElementById('hHouseN').textContent=n+' / '+tot+' Räume';document.getElementById('hHouseB').style.width=Math.round(n/tot*100)+'%'}
 [].forEach.call(document.querySelectorAll('#hFloors button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#hFloors button'),function(x){x.classList.toggle('on',x===b)});svg.setAttribute('viewBox',VB[b.dataset.f])}});
-draw();new MutationObserver(function(){if(!document.getElementById('hHome').hidden)draw()}).observe(document.getElementById('hHome'),{attributes:true,attributeFilter:['hidden']});
+var box3=document.getElementById('hHouse3d'),inst=null,v3=(function(){try{return localStorage.getItem('azshk_house_view')||'3d'}catch(e){return '3d'}})(),fl='all';
+function draw3(){if(inst){inst.dispose();inst=null}var on=v3==='3d';box3.hidden=!on;svg.style.display=on?'none':'';
+ [].forEach.call(document.querySelectorAll('#hHouseView button'),function(b){b.classList.toggle('on',b.dataset.v===v3)});
+ if(!on||document.getElementById('hHome').hidden)return;var nxt=null;R.forEach(function(r){if(r[1]&&!done(r[1])&&!nxt)nxt=r[1]});
+ var rooms=R.map(function(r){return{floor:r[0],id:r[1],name:r[2].replace(' (bald)',''),done:!!(r[1]&&done(r[1])),next:r[1]===nxt}});
+ import('./haus3d.js').then(function(M3){if(inst||v3!=='3d')return;inst=M3.house(box3,{rooms:rooms,onPick:function(id){var b=document.querySelector('.topic[data-sc='+id+']');if(b)b.click()}});if(fl!=='all')inst.setFloor(fl)}).catch(function(){v3='plan';draw3()})}
+[].forEach.call(document.querySelectorAll('#hHouseView button'),function(b){b.onclick=function(){v3=b.dataset.v;try{localStorage.setItem('azshk_house_view',v3)}catch(e){}draw3()}});
+[].forEach.call(document.querySelectorAll('#hFloors button'),function(b){b.addEventListener('click',function(){fl=b.dataset.f;if(inst)inst.setFloor(fl)})});
+draw();draw3();new MutationObserver(function(){if(!document.getElementById('hHome').hidden){draw();draw3()}else if(inst){inst.dispose();inst=null}}).observe(document.getElementById('hHome'),{attributes:true,attributeFilter:['hidden']});
 })();</script>
 <script>/* Vollbild-Studio: Toast, Sprechblase, Mehr- und Ergebnis-Fenster */
 (function(){var $=function(x){return document.getElementById(x)};
@@ -1279,7 +1317,7 @@ $('hDtog').onclick=function(){var d=$('hDrawer');d.classList.toggle('min');this.
 })();</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='7',busy=false;
+(function(){var V='8',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
