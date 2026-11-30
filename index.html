@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="6">
+<meta name="app-version" content="7">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -263,6 +263,7 @@ html.fs,body.fs{overflow:hidden;overscroll-behavior:none}
 <div id="wHome">
 <h2>Üben</h2>
 <div class="topics">
+<a class="topic" id="gasTopic" href="gas/"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-2-1-4 0-7z"/><path d="M8 21h8M12 15v6"/></svg></div><div><b>Gasbrenner 3D</b><span id="gasTxt">Anmachen, Flamme einstellen, löten</span></div><div></div></a>
 <button class="topic" data-q="wz"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></div><div><b>Werkzeuge</b><span>Welches Werkzeug wofür?</span><div class="bar"><i id="pb-wz"></i></div></div><div class="pc" id="pc-wz"></div></button>
 <button class="topic" data-q="rd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M3 12h3.5M17.5 12H21"/></svg></div><div><b>Rohrdimensionen</b><span>Zoll, DN, Außendurchmesser, Kupfer</span><div class="bar"><i id="pb-rd"></i></div></div><div class="pc" id="pc-rd"></div></button>
 <button class="topic" data-q="mix"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><div><b>Werkstatt-Test</b><span>15 gemischte Fragen wie im Betrieb</span></div><div></div></button>
@@ -382,7 +383,7 @@ html.fs,body.fs{overflow:hidden;overscroll-behavior:none}
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 6</p>
+<p class="small" style="margin:6px 2px 0">Version 7</p>
 </div></div>
 
 <script>
@@ -506,7 +507,7 @@ function open(m){mode=m;sess={r:0,w:0,n:0};var p;
  if(m==='mix'){p=shuffle(ALLW).slice(0,15)}else if(m==='err'){p=shuffle(wrong())}else{p=shuffle(POOL[m]).sort(function(a,b){function s(f){var x=st[f.id];return !x?0:(x.last===0?0:1+x.r)}return s(a)-s(b)})}
  QS=m==='el'?'#eQuiz':'#wQuiz';HS=m==='el'?'#eHome':'#wHome';queue=p;total=p.length;$(HS).hidden=true;$(QS).hidden=false;window.scrollTo(0,0);next()}
 function close(){$(QS).hidden=true;$(HS).hidden=false;home();window.scrollTo(0,0)}
-$$('.topic').forEach(function(b){b.onclick=function(){open(b.dataset.q)}});
+$$('.topic[data-q]').forEach(function(b){b.onclick=function(){open(b.dataset.q)}});
 function top(){var c=mode==='mix'?'Frage '+Math.min(sess.n+1,total)+'/'+total:'✓ '+sess.r+'  ✗ '+sess.w;
  return '<div class="qtop"><button class="back" id="qb" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b>'+NAMES[mode]+'</b><span class="pill">'+c+'</span></div>'}
 function next(){cur=queue.shift();var Q=$(QS),h=top();
@@ -1278,11 +1279,12 @@ $('hDtog').onclick=function(){var d=$('hDrawer');d.classList.toggle('min');this.
 })();</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='6',busy=false;
+(function(){var V='7',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
 addEventListener('load',function(){setTimeout(check,800)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
 })();</script>
+<script>try{var g=JSON.parse(localStorage.getItem('azshk_gas')||'null');if(g&&g.done){document.getElementById('gasTxt').textContent='✓ geschafft'+(g.f?' ('+g.f+' Fehler)':' ohne Fehler')+' · nochmal üben'}}catch(e){}</script>
 </body></html>
