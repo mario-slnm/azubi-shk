@@ -109,8 +109,8 @@ export function house(container, opts) {
   const pm = (id, mat) => done(id) ? mat : dim(mat);
   // Fallleitung DN 100 mit Lüftung über Dach (gehört zum Bad)
   pipe([[-2.6, H + .15, -2.25], [-2.6, H - .05, -2.25], [sx - .3, H - .05, sz]], .055, pm('bad', m.ab));
-  pipe([[sx - .3, 2 * H - .2, sz], [sx - .3, 2 * H + 2.5, sz]], .05, pm('bad', m.ab));
-  pipe([[sx - .3, 2 * H, sz], [sx - .3, K + .1, sz], [sx - .3, K + .1, D / 2 + .6]], .055, pm('bad', m.ab));
+  pipe([[sx - .3, 2 * H - .2, sz], [sx - .3, 2 * H + 2.25, sz]], .05, pm('bad', m.ab));
+  pipe([[sx - .3, 2 * H, sz], [sx - .3, K - .15, sz]], .055, pm('bad', m.ab));
   pipe([[-1.4, H + .45, -2.25], [-1.4, H + .1, -2.25], [sx - .3, H + .1, sz]], .028, pm('bad', m.ab));
   pipe([[-1.9, .45, -2.3], [-1.9, .15, -2.3], [sx - .3, .15, sz]], .028, pm('kue', m.ab));
   pipe([[2.4, .35, -2.3], [2.4, .12, -2.3], [sx - .3, .12, sz]], .05, pm('gwc', m.ab));
