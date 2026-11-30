@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="1">
+<meta name="app-version" content="2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -76,6 +76,40 @@ tr:last-child td{border-bottom:0}
 /* Platzhalter */
 .soon{text-align:center;padding:36px 20px}
 .soon svg{width:46px;height:46px;color:var(--mute);margin-bottom:8px}
+/* Haustechnik-Studio */
+:root{--kw:#2f8fe0;--ww:#e2412f;--ab:#8a6a4f}
+.task{font-size:15.5px;line-height:1.4;padding:12px 14px}
+.stage{background:light-dark(#faf8f4,#20262e);border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:manipulation}
+.stage svg{display:block;width:100%;height:auto}
+.stage .grid{fill:none}
+.st-l{fill:none;stroke:light-dark(#2a2f36,#d8dce2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.st-f{fill:light-dark(#fff,#2a313a);stroke:light-dark(#2a2f36,#d8dce2);stroke-width:1.6;stroke-linejoin:round}
+.st-t{font:600 10px Barlow,sans-serif;fill:light-dark(#6b7380,#9aa3ae)}
+.pipe{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pipe.kw{stroke:var(--kw)}.pipe.ww{stroke:var(--ww)}.pipe.ab{stroke:var(--ab);stroke-width:5}
+.pipe.bad{stroke-dasharray:3 3}
+.flow{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;opacity:.85;animation:flow .6s linear infinite}
+.flow.ab{animation-duration:.9s}
+@keyframes flow{to{stroke-dashoffset:-9}}
+.port{fill:light-dark(#fff,#2a313a);stroke:light-dark(#5d6672,#9aa3ae);stroke-width:1.6}
+.port.sel{stroke:var(--rd);stroke-width:2.6}
+.port.kw{stroke:var(--kw);fill:var(--kw)}.port.ww{stroke:var(--ww);fill:var(--ww)}.port.ab{stroke:var(--ab);fill:var(--ab)}
+.port.err{stroke:var(--no);stroke-width:2.6}
+.hit{fill:transparent;cursor:pointer}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.tool{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px}
+.tool i{width:14px;height:14px;border-radius:50%}
+.tool.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.hint{font-size:14px;color:var(--mute);margin:6px 2px 10px;min-height:20px}
+.reslist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.reslist li{padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.35}
+.reslist li.r{background:var(--okS)}.reslist li.w{background:var(--noS)}
+.simsw{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.simsw input{display:none}
+.simsw i{width:44px;height:26px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;transition:background .2s}
+.simsw i::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.simsw input:checked+i{background:var(--bl)}.simsw input:checked+i::after{transform:translateX(18px)}
+#hStudio .btn{padding:10px 14px;min-height:46px;font-size:16px}
 /* Menüleiste: schwebende Glas-Pille */
 nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
 @media(min-width:700px){nav.tabbar{--px:max(calc(50% - 240px),22px)}}
@@ -130,7 +164,29 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 
 <!-- ===== PLATZHALTER ===== -->
 <section id="t-fahrplan"><div class="card soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><h3>Prüfungs-Fahrplan</h3><p class="small">Kommt in einem der nächsten Schritte: alle Themen bis zur Prüfung als Checkliste.</p></div></section>
-<section id="t-haus"><div class="card soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M12 20v-6"/></svg><h3>Haustechnik</h3><p class="small">Kommt in einem der nächsten Schritte: Wasser, Abwasser und Heizung im Haus erklärt.</p></div></section>
+<section id="t-haus">
+<div id="hHome">
+<h2>Leitungen verlegen</h2>
+<div class="topics">
+<button class="topic" id="hOpenBad"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><path d="M7 20l-1 2M17 20l1 2"/></svg></div><div><b>Bad anschließen</b><span>Kalt, warm und Abwasser für Dusche, Waschtisch und WC</span></div><div class="pc" id="hBadState"></div></button>
+<div class="topic" style="opacity:.5;cursor:default"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/></svg></div><div><b>Hausanschluss Wasser</b><span>Wasserzähler, Rückflussverhinderer, Filter, Druckminderer</span></div><div class="pc">bald</div></div>
+<div class="topic" style="opacity:.5;cursor:default"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg></div><div><b>Heizung</b><span>Kessel, Pumpe, Mischer, Ausdehnungsgefäß</span></div><div class="pc">bald</div></div>
+</div></div>
+<div id="hStudio" hidden>
+<div class="qtop"><button class="back" id="hBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b>Bad anschließen</b><label class="simsw"><span>Simulation</span><input type="checkbox" id="hSim"><i></i></label></div>
+<div class="card task"><b>Auftrag:</b> Kaltwasser zu allen drei Objekten, Warmwasser zu Dusche und Waschtisch, Abwasser von allen in die Fallleitung.</div>
+<div class="stage"><svg id="hSvg" viewBox="0 0 360 300"></svg></div>
+<div class="tools" id="hTools">
+<button class="tool on" data-m="kw"><i style="background:var(--kw)"></i>Kalt</button>
+<button class="tool" data-m="ww"><i style="background:var(--ww)"></i>Warm</button>
+<button class="tool" data-m="ab"><i style="background:var(--ab)"></i>Abwasser</button>
+<button class="tool" data-m="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Löschen</button>
+</div>
+<p class="hint" id="hHint">Tippe einen Anschlusspunkt an und dann das Ziel.</p>
+<div class="row"><button class="btn" id="hCheck">Prüfen</button><button class="btn alt" id="hUndo">Rückgängig</button><button class="btn alt" id="hSol">Lösung</button><button class="btn alt" id="hClear">Neu</button></div>
+<div id="hRes"></div>
+</div>
+</section>
 <section id="t-elektro"><div class="card soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Elektro</h3><p class="small">Kommt in einem der nächsten Schritte: Leitungen, Aderfarben, Stromkreise.</p></div></section>
 </main>
 
@@ -148,7 +204,7 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 1</p>
+<p class="small" style="margin:6px 2px 0">Version 2</p>
 </div></div>
 
 <script>
@@ -274,8 +330,158 @@ theme(LS.get('theme','auto'));home();
 document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.closest&&t.closest('input,select')))e.preventDefault()});
 })();
 </script>
+<script>/* Haustechnik-Studio: Bad anschließen */
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg',svg=$('#hSvg');
+var KEY='azshk_bad';
+var MED={kw:'Kaltwasser',ww:'Warmwasser',ab:'Abwasser'};
+var LANE={kw:60,ww:76};
+var FALLX=332;
+function abY(x){return 244+(x/FALLX)*14}
+// Anschlusspunkte: want = was dort hingehört
+var P={
+ skw:{x:16,y:60,want:'src-kw',name:'Hausanschluss Kaltwasser'},
+ sww:{x:16,y:76,want:'src-ww',name:'Warmwasser vom Speicher'},
+ dww:{x:80,y:134,want:'ww',obj:'Dusche',side:'links'},
+ dkw:{x:96,y:134,want:'kw',obj:'Dusche',side:'rechts'},
+ dab:{x:84,y:238,want:'ab',obj:'Dusche'},
+ tww:{x:172,y:176,want:'ww',obj:'Waschtisch',side:'links'},
+ tkw:{x:196,y:176,want:'kw',obj:'Waschtisch',side:'rechts'},
+ tab:{x:184,y:200,want:'ab',obj:'Waschtisch'},
+ ckw:{x:266,y:118,want:'kw',obj:'WC-Spülkasten'},
+ cab:{x:282,y:238,want:'ab',obj:'WC'},
+ fall:{x:FALLX,y:258,want:'fall',name:'Fallleitung'}
+};
+var SOL=[['skw','dkw','kw'],['skw','tkw','kw'],['skw','ckw','kw'],['sww','dww','ww'],['sww','tww','ww'],['dab','fall','ab'],['tab','fall','ab'],['cab','fall','ab']];
+var edges=[],hist=[],sel=null,tool='kw',errPorts={},checked=false;
+try{edges=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){edges=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(edges))}catch(e){}}
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function isSrc(id,m){var w=P[id].want;return w==='src-'+m||(m==='ab'&&w==='fall')}
+function route(a,b,m){var A=P[a],B=P[b];
+ if(m==='ab'){ if(isSrc(a,'ab')){var t=A;A=B;B=t}
+  var y1=abY(A.x);
+  if(B.want==='fall')return 'M'+A.x+' '+A.y+'V'+y1+'L'+B.x+' '+B.y;
+  return 'M'+A.x+' '+A.y+'V'+y1+'L'+B.x+' '+abY(B.x)+'V'+B.y}
+ var L=LANE[m];
+ if(isSrc(b,m)){var t2=A;A=B;B=t2}
+ if(isSrc(a,m)||isSrc(b,m))return 'M'+A.x+' '+A.y+'H'+B.x+'V'+B.y;
+ return 'M'+A.x+' '+A.y+'V'+L+'H'+B.x+'V'+B.y}
+/* ---------- Szene ---------- */
+function scene(){
+ var g=el('g',{});
+ // Raster
+ var dots='';for(var x=10;x<360;x+=12)for(var y=10;y<300;y+=12)dots+='M'+x+' '+y+'h.01';
+ el('path',{d:dots,stroke:'currentColor','stroke-width':1.4,'stroke-linecap':'round',opacity:.12},g);
+ // Boden
+ el('rect',{x:0,y:230,width:360,height:70,fill:'currentColor',opacity:.05},g);
+ el('path',{d:'M6 230H346',class:'st-l'},g);
+ var h='';for(var i=10;i<346;i+=9)h+='M'+i+' 236l6 -6';el('path',{d:h,class:'st-l','stroke-width':1,opacity:.5},g);
+ el('text',{x:8,y:246,class:'st-t'},g).textContent='Fußboden';
+ // Fallleitung mit Dachentlüftung
+ el('path',{d:'M'+FALLX+' 26V292H352',class:'pipe ab',opacity:.9},g);
+ el('path',{d:'M320 26L'+FALLX+' 16L344 26',class:'st-l'},g);
+ el('path',{d:'M300 40L360 30',class:'st-l'},g);el('text',{x:304,y:52,class:'st-t'},g).textContent='Dach';
+ el('text',{x:300,y:288,class:'st-t'},g).textContent='zum Kanal';
+ el('text',{x:FALLX-50,y:110,class:'st-t',transform:'rotate(-90 '+(FALLX-6)+' 110)'},g).textContent='Fallleitung DN 100';
+ // Quellen
+ el('text',{x:8,y:48,class:'st-t'},g).textContent='Kaltwasser';
+ el('text',{x:8,y:94,class:'st-t'},g).textContent='Warmwasser';
+ // Dusche
+ el('rect',{x:46,y:222,width:76,height:8,rx:2,class:'st-f'},g);
+ el('circle',{x:0,cx:84,cy:226,r:1.8,fill:'currentColor'},g);
+ el('path',{d:'M84 230V'+(P.dab.y-6),class:'st-l'},g);
+ el('rect',{x:74,y:126,width:28,height:8,rx:3,class:'st-f'},g);
+ el('path',{d:'M88 126V96h12',class:'st-l'},g);el('path',{d:'M96 96h10l3 5h-16z',class:'st-f'},g);
+ el('text',{x:60,y:216,class:'st-t'},g).textContent='Dusche';
+ // Waschtisch
+ el('path',{d:'M150 150H218L208 166H160Z',class:'st-f'},g);
+ el('path',{d:'M184 150V140h10',class:'st-l'},g);
+ el('path',{d:'M172 166V'+(P.tww.y-5)+'M196 166V'+(P.tkw.y-5),class:'st-l'},g);
+ el('path',{d:'M184 166V184q0 6 6 6h0q6 0 6 -6',class:'st-l'},g);
+ el('path',{d:'M184 190V'+(P.tab.y-5),class:'st-l'},g);
+ el('text',{x:222,y:160,class:'st-t'},g).textContent='Waschtisch';
+ // WC
+ el('rect',{x:258,y:110,width:40,height:22,rx:3,class:'st-f'},g);
+ el('path',{d:'M270 121h16',class:'st-l'},g);
+ el('path',{d:'M278 132V184',class:'st-l'},g);
+ el('path',{d:'M256 184H302Q300 212 288 216V230H272V216Q260 212 256 184Z',class:'st-f'},g);
+ el('path',{d:'M282 230V'+(P.cab.y-5),class:'st-l'},g);
+ el('text',{x:308,y:196,class:'st-t'},g).textContent='WC';
+}
+var pipeG,portG;
+function draw(){
+ svg.innerHTML='';svg.style.color='var(--ink)';scene();
+ pipeG=el('g',{});portG=el('g',{});
+ var conn=connected();
+ edges.forEach(function(e,i){var d=route(e[0],e[1],e[2]);
+  var bad=checked&&(!okEnd(e[0],e[2])||!okEnd(e[1],e[2]));
+  var p=el('path',{d:d,class:'pipe '+e[2]+(bad?' bad':'')},pipeG);
+  if($('#hSim').checked&&conn[e[2]][e[0]]&&conn[e[2]][e[1]]&&!bad)el('path',{d:d,class:'flow '+e[2]},pipeG);
+  var hit=el('path',{d:d,stroke:'transparent','stroke-width':16,fill:'none',style:'cursor:pointer'},pipeG);
+  hit.addEventListener('click',function(ev){if(tool==='del'){ev.stopPropagation();hist.push(edges.slice());edges.splice(i,1);sel=null;after('Leitung gelöscht.')}})});
+ Object.keys(P).forEach(function(id){var p=P[id];var used=edges.filter(function(e){return e[0]===id||e[1]===id});
+  var cls='port';if(used.length)cls+=' '+used[used.length-1][2];if(sel===id)cls+=' sel';if(errPorts[id])cls+=' err';
+  var r=(p.want.indexOf('src')===0||p.want==='fall')?8:6.5;
+  el('circle',{cx:p.x,cy:p.y,r:r,class:cls},portG);
+  var h=el('circle',{cx:p.x,cy:p.y,r:14,class:'hit'},portG);
+  h.addEventListener('click',function(){tap(id)})})}
+function okEnd(id,m){var w=P[id].want;return w===m||w==='src-'+m||(m==='ab'&&w==='fall')}
+function label(id){var p=P[id];return p.name||(p.obj+(p.side?' ('+p.side+')':''))}
+function tap(id){
+ if(tool==='del'){hint('Zum Löschen tippe auf eine Leitung.');return}
+ if(!sel){sel=id;draw();hint(MED[tool]+': '+label(id)+' gewählt. Jetzt das Ziel antippen.');return}
+ if(sel===id){sel=null;draw();hint('Auswahl aufgehoben.');return}
+ var a=sel;sel=null;
+ if(edges.some(function(e){return (e[0]===a&&e[1]===id||e[0]===id&&e[1]===a)&&e[2]===tool})){draw();hint('Diese Leitung gibt es schon.');return}
+ hist.push(edges.slice());edges.push([a,id,tool]);after(MED[tool]+' verlegt: '+label(a)+' → '+label(id)+'.')}
+function after(t){checked=false;errPorts={};save();draw();hint(t);$('#hRes').innerHTML='';state()}
+function hint(t){$('#hHint').textContent=t}
+function connected(){var R={kw:{},ww:{},ab:{}};
+ ['kw','ww','ab'].forEach(function(m){var start=Object.keys(P).filter(function(id){return isSrc(id,m)}),seen={},st=start.slice();
+  start.forEach(function(s){seen[s]=1});
+  while(st.length){var c=st.pop();edges.forEach(function(e){if(e[2]!==m)return;var o=e[0]===c?e[1]:e[1]===c?e[0]:null;if(o&&!seen[o]){seen[o]=1;st.push(o)}})}
+  R[m]=seen});return R}
+function check(){
+ checked=true;errPorts={};var msgs=[],ok=true,conn=connected();
+ edges.forEach(function(e){[0,1].forEach(function(k){var id=e[k],w=P[id].want,m=e[2];if(okEnd(id,m))return;
+  ok=false;errPorts[id]=1;var t;
+  if(id==='ckw'&&m==='ww')t='Der WC-Spülkasten bekommt nur Kaltwasser.';
+  else if((w==='kw'||w==='ww')&&(m==='kw'||m==='ww'))t=P[id].obj+': Warmwasser kommt links an, Kaltwasser rechts (von vorne gesehen). Hier ist es vertauscht.';
+  else if(w==='ab')t=P[id].obj+': Am Ablauf darf nur die Abwasserleitung angeschlossen werden.';
+  else if(m==='ab')t=label(id)+' ist ein Wasseranschluss, keine Abwasserleitung.';
+  else if(w==='fall')t='An die Fallleitung kommt nur Abwasser.';
+  else t=label(id)+': '+MED[m]+' passt hier nicht.';
+  if(msgs.indexOf(t)<0)msgs.push(t)})});
+ Object.keys(P).forEach(function(id){var p=P[id];if(['kw','ww','ab'].indexOf(p.want)<0)return;
+  var has=edges.some(function(e){return e[2]===p.want&&(e[0]===id||e[1]===id)});
+  var nm=p.obj+': '+MED[p.want];
+  if(!has){ok=false;errPorts[id]=1;msgs.push(nm+' fehlt.')}
+  else if(!conn[p.want][id]){ok=false;errPorts[id]=1;msgs.push(nm+' ist angeschlossen, aber nicht mit '+(p.want==='ab'?'der Fallleitung':p.want==='kw'?'dem Hausanschluss':'dem Warmwasser')+' verbunden.')}});
+ var h='<ul class="reslist">';
+ if(ok){h+='<li class="r"><b>Alles richtig angeschlossen!</b> Gut gemacht.</li><li class="r">Merke: Einzelanschlussleitungen für Abwasser haben beim WC mindestens DN 100 (bzw. DN 90), bei der Dusche DN 50 und beim Waschtisch DN 40. Alle brauchen Gefälle, ohne Lüftung mindestens 1 %.</li><li class="r">Bei Armaturen gilt: warm links, kalt rechts. Schalte jetzt die Simulation ein und sieh dir an, wie das Wasser fließt.</li>';try{localStorage.setItem(KEY+'_ok','1')}catch(e){}}
+ else msgs.forEach(function(m){h+='<li class="w">'+m+'</li>'});
+ $('#hRes').innerHTML=h+'</ul>';draw();state();
+ hint(ok?'Geschafft!':'Rot umrandete Punkte prüfen. Mit „Löschen“ entfernst du falsche Leitungen.')}
+function state(){var s=$('#hBadState');if(s)s.textContent=localStorage.getItem(KEY+'_ok')?'✓':''}
+/* ---------- Bedienung ---------- */
+$$('#hTools .tool').forEach(function(b){b.onclick=function(){tool=b.dataset.m;sel=null;$$('#hTools .tool').forEach(function(x){x.classList.toggle('on',x===b)});draw();hint(tool==='del'?'Tippe auf eine Leitung, um sie zu löschen.':MED[tool]+': Tippe einen Anschlusspunkt an und dann das Ziel.')}});
+$('#hCheck').onclick=check;
+$('#hUndo').onclick=function(){if(!hist.length){hint('Nichts zum Rückgängigmachen.');return}edges=hist.pop();after('Rückgängig gemacht.')};
+$('#hSol').onclick=function(){hist.push(edges.slice());edges=SOL.map(function(e){return e.slice()});after('So sieht eine richtige Lösung aus. Tipp: Probier es danach mit „Neu“ selbst.')};
+$('#hClear').onclick=function(){if(!edges.length)return;hist.push(edges.slice());edges=[];after('Alles gelöscht. Viel Erfolg!')};
+$('#hSim').onchange=function(){draw();if($('#hSim').checked){var c=connected(),n=edges.filter(function(e){return c[e[2]][e[0]]&&c[e[2]][e[1]]}).length;hint(n?'Wasser fließt durch alle verbundenen Leitungen.':'Noch keine Leitung ist mit dem Hausanschluss oder der Fallleitung verbunden.')}};
+function openStudio(){$('#hHome').hidden=true;$('#hStudio').hidden=false;window.scrollTo(0,0);draw()}
+function closeStudio(){$('#hStudio').hidden=true;$('#hHome').hidden=false;state()}
+$('#hOpenBad').onclick=openStudio;$('#hBack').onclick=closeStudio;
+var nb=document.querySelector('nav.tabbar button[data-t=haus]');nb.addEventListener('click',function(){if(nb.getAttribute('aria-selected')==='true'&&!$('#hStudio').hidden&&nb.dataset.was==='1')closeStudio();nb.dataset.was='1'});
+$$('nav.tabbar button').forEach(function(b){if(b!==nb)b.addEventListener('click',function(){nb.dataset.was=''})});
+state();
+})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='1',busy=false;
+(function(){var V='2',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
