@@ -1,6 +1,7 @@
 /* Haustechnik in 3D: Haus im Schnitt und Raum-Ansicht. Wird bei Bedarf nachgeladen. */
 import * as THREE from './gas/three.module.min.js';
 import {OrbitControls} from './gas/jsm/OrbitControls.js';
+import {RoomEnvironment} from './gas/jsm/RoomEnvironment.js';
 
 const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .6}, o));
 const MAT = () => ({
@@ -8,7 +9,9 @@ const MAT = () => ({
   white: M(0xffffff, {roughness: .25}), steel: M(0xb8c0c7, {metalness: .7, roughness: .3}), brass: M(0xc9a24a, {metalness: .8, roughness: .3}),
   kw: M(0x2f6fdc, {roughness: .4}), ww: M(0xd6332a, {roughness: .4}), ab: M(0x8a8f94, {roughness: .5}), heat: M(0xe07a2a),
   glass: M(0x9cc7e8, {transparent: true, opacity: .3}), dark: M(0x2b2f33), wood: M(0xa77b50), spe: M(0xf5f5f5, {roughness: .35}),
-  ghost: M(0xf4f1ec, {transparent: true, opacity: .22, depthWrite: false})
+  ghost: M(0xf4f1ec, {transparent: true, opacity: .22, depthWrite: false}),
+  mv: M(0xf4f4f2, {roughness: .35}), isoB: M(0x3a6fd0, {roughness: .85}), isoR: M(0xc8352c, {roughness: .85}),
+  press: M(0xd3d9de, {metalness: .9, roughness: .22}), htM: M(0x7d8187, {roughness: .45}), clamp: M(0xc9ced3, {metalness: .7, roughness: .3})
 });
 
 function base(container, bg) {
@@ -19,6 +22,7 @@ function base(container, bg) {
   container.appendChild(r.domElement);
   const tagsEl = document.createElement('div'); tagsEl.className = 'h3d-tags'; container.appendChild(tagsEl);
   const scene = new THREE.Scene(); if (bg != null) scene.background = new THREE.Color(bg);
+  try { const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .45; pm.dispose(); } catch (e) {}
   const cam = new THREE.PerspectiveCamera(45, 1, .02, 200);
   const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .495;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.1));
@@ -29,13 +33,42 @@ function base(container, bg) {
     r, scene, cam, ctl, sun, tags, tagsEl, alive: true, fly: null,
     box(w, h, d, mat, x, y, z, p = scene) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; },
     cyl(rad, h, mat, x, y, z, p = scene, s = 24) { const o = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, s), mat); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; },
-    pipe(pts, rad, mat, p = scene) {
+    pipe(pts, rad, mat, p = scene, o = {}) {
       const v = pts.map(a => new THREE.Vector3(...a)).filter((q, i, a) => i === 0 || q.distanceTo(a[i - 1]) > 1e-4);
       if (v.length < 2) return null;
-      const path = new THREE.CurvePath(); for (let i = 0; i < v.length - 1; i++) path.add(new THREE.LineCurve3(v[i], v[i + 1]));
-      const o = new THREE.Mesh(new THREE.TubeGeometry(path, v.length * 20, rad, 10), mat); o.castShadow = true; p.add(o);
-      v.slice(1, -1).forEach(q => { const s = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.12, 10, 8), mat); s.position.copy(q); p.add(s); });
-      return o;
+      const ab = o.kind ? o.kind === 'ab' : rad >= .028;
+      const core = o.core || mat;
+      // Bogenradius: Trinkwasser ca. 3,5×d, HT-Formstück enger
+      const R0 = ab ? rad * 1.6 : Math.max(rad * 2.6, .03);
+      const path = new THREE.CurvePath(), corners = [], segs = []; let last = v[0].clone();
+      for (let i = 1; i < v.length; i++) {
+        const a = v[i], nx = v[i + 1];
+        if (nx) {
+          const d1 = a.clone().sub(last).normalize(), d2 = nx.clone().sub(a).normalize();
+          const R = Math.min(R0, a.distanceTo(last) * .45, a.distanceTo(nx) * .45);
+          const p1 = a.clone().addScaledVector(d1, -R), p2 = a.clone().addScaledVector(d2, R);
+          if (p1.distanceTo(last) > 1e-4) { path.add(new THREE.LineCurve3(last, p1)); segs.push([last.clone(), p1.clone(), d1]); }
+          path.add(new THREE.QuadraticBezierCurve3(p1, a, p2)); corners.push({p1, p2, d1, d2, a}); last = p2;
+        } else { path.add(new THREE.LineCurve3(last, a)); segs.push([last.clone(), a.clone(), a.clone().sub(last).normalize()]); last = a; }
+      }
+      const L = path.getLength(), n = Math.max(24, Math.ceil(L * 90));
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(path, n, ab ? rad : (o.iso ? rad * .55 : rad), 14), ab ? mat : core); tube.castShadow = true; p.add(tube);
+      if (!ab && o.iso) { const iso = new THREE.Mesh(new THREE.TubeGeometry(path, n, rad, 14), mat); iso.castShadow = true; p.add(iso); }
+      const ring = (q, d, rr, len, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, len, 20), m); c.position.copy(q); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); p.add(c); return c; };
+      if (ab) {
+        // HT-Rohr: Muffe am Anfang jeder Geraden, Formstück-Muffen an den Bögen
+        const mu = o.muffe || mat;
+        segs.forEach(([s0, s1, d]) => { if (s0.distanceTo(s1) > rad * 3) ring(s0.clone().addScaledVector(d, rad * 1.1), d, rad * 1.16, rad * 2.2, mu); });
+        corners.forEach(c => { ring(c.p2.clone().addScaledVector(c.d2, rad * .9), c.d2, rad * 1.16, rad * 1.8, mu); });
+      } else {
+        // Pressfittings an jedem Bogen (Pressringe), Rohrschellen auf langen Geraden
+        const fit = o.fit;
+        if (fit) corners.forEach(c => { [[c.p1, c.d1], [c.p2, c.d2]].forEach(([q, d]) => ring(q, d, rad * (o.iso ? 1.08 : 1.35), rad * 1.1, fit)); });
+        if (o.clamp) segs.forEach(([s0, s1, d]) => { const l = s0.distanceTo(s1); for (let t = .35; t < l - .15; t += .55) { const q = s0.clone().addScaledVector(d, t);
+          const tor = new THREE.Mesh(new THREE.TorusGeometry(rad * 1.12, rad * .14, 6, 18), o.clamp); tor.position.copy(q); tor.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d); p.add(tor);
+          if (o.wallZ != null) { const st = new THREE.Mesh(new THREE.CylinderGeometry(rad * .18, rad * .18, Math.max(.005, q.z - o.wallZ), 6), o.clamp); st.rotation.x = Math.PI / 2; st.position.set(q.x, q.y, (q.z + o.wallZ) / 2); p.add(st); } } });
+      }
+      return tube;
     },
     tag(pos, html, cls = '', onClick) {
       const d = document.createElement(onClick ? 'button' : 'div'); d.className = 'h3d-tag ' + cls; d.innerHTML = html; tagsEl.appendChild(d);
@@ -161,15 +194,16 @@ export function room(container, data) {
   const tex = document.createElement('canvas'); tex.width = tex.height = 128; const c = tex.getContext('2d');
   c.fillStyle = '#d9dee2'; c.fillRect(0, 0, 128, 128); c.strokeStyle = '#b8c0c6'; c.lineWidth = 3; c.strokeRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(tex); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Wd / .3, 1.6 / .3); t.colorSpace = THREE.SRGBColorSpace;
-  const floorM = new THREE.Mesh(new THREE.PlaneGeometry(Wd, 1.6), M(0xffffff, {map: t, roughness: .4, transparent: true, opacity: .92}));
+  const floorM = new THREE.Mesh(new THREE.PlaneGeometry(Wd, 1.6), M(0xffffff, {map: t, roughness: .4, transparent: true, opacity: .6, depthWrite: false}));
   floorM.rotation.x = -Math.PI / 2; floorM.position.set(0, .001, .8); floorM.receiveShadow = true; B.scene.add(floorM);
   box(Wd, .14, 1.6, M(0xb9a07e, {transparent: true, opacity: .35}), 0, -.08, .8).castShadow = false;
   const vw = box(Wd, 1.15, .15, m.ghost, 0, .575, .075); vw.castShadow = false;
   const Z = .07; // Rohrebene
   const col = {kw: m.kw, ww: m.ww, ab: m.ab};
   data.pipes.forEach(p => {
-    const rad = p.m === 'ab' ? Math.max(.02, (p.dn || 50) / 2000 + .004) : .013;
-    pipe(p.pts.map(q => [X(q[0]), Y(q[1]), Z]), rad, col[p.m] || m.ab);
+    const P = p.pts.map(q => [X(q[0]), Y(q[1]), Z]);
+    if (p.m === 'ab') pipe(P, Math.max(.02, (p.dn || 50) / 2000 + .002), m.ab, B.scene, {kind: 'ab', muffe: m.htM});
+    else pipe(P, .016, p.m === 'ww' ? m.isoR : m.isoB, B.scene, {kind: 'tw', iso: true, core: m.mv, fit: m.press, clamp: m.clamp, wallZ: 0});
   });
   const f = F(B, m);
   data.parts.forEach(p => {

@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="10">
+<meta name="app-version" content="11">
 <script type="importmap">{"imports":{"three":"./gas/three.module.min.js"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -399,7 +399,7 @@ button.h3d-tag{pointer-events:auto;cursor:pointer}
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 10</p>
+<p class="small" style="margin:6px 2px 0">Version 11</p>
 </div></div>
 
 <script>
@@ -812,7 +812,7 @@ function data3d(){var sc=SC[cur];return{parts:S.parts.map(function(p){return{t:p
 function to3d(on){var w=$('#hStudio');w.classList.toggle('is3d',on);$$('#hDim button').forEach(function(b){b.classList.toggle('on',(b.dataset.v==='3d')===on)});
  if(h3){h3.dispose();h3=null}var st=$('#h3dStage');if(!on){if(st)st.hidden=true;return}
  if(!st){st=document.createElement('div');st.id='h3dStage';st.className='h3dstage';$('#hSvg').parentNode.appendChild(st)}st.hidden=false;st.innerHTML='<p class="h3dload">3D wird geladen …</p>';
- import('./haus3d.js?v=10').then(function(M3){if(!w.classList.contains('is3d'))return;st.innerHTML='<p class="h3dnote">Drehen mit einem Finger · Bauen geht in 2D</p>';h3=M3.room(st,data3d())}).catch(function(){st.innerHTML='<p class="h3dload">3D geht auf diesem Gerät leider nicht.</p>'})}
+ import('./haus3d.js?v=11').then(function(M3){if(!w.classList.contains('is3d'))return;st.innerHTML='<p class="h3dnote">Drehen mit einem Finger · Bauen geht in 2D</p>';h3=M3.room(st,data3d())}).catch(function(){st.innerHTML='<p class="h3dload">3D geht auf diesem Gerät leider nicht.</p>'})}
 $$('#hDim button').forEach(function(b){b.onclick=function(){to3d(b.dataset.v==='3d')}});
 window.__h3d=function(){return data3d()};
 function states(){$$('[data-sc]').forEach(function(b){var s=b.querySelector('.pc');if(s)s.textContent=localStorage.getItem('azshk_studio_'+b.dataset.sc+'_ok')?'✓':''})}
@@ -1297,7 +1297,7 @@ function draw3(){if(inst){inst.dispose();inst=null}var on=v3==='3d';box3.hidden=
  [].forEach.call(document.querySelectorAll('#hHouseView button'),function(b){b.classList.toggle('on',b.dataset.v===v3)});
  if(!on||document.getElementById('hHome').hidden)return;var nxt=null;R.forEach(function(r){if(r[1]&&!done(r[1])&&!nxt)nxt=r[1]});
  var rooms=R.map(function(r){return{floor:r[0],id:r[1],name:r[2].replace(' (bald)',''),done:!!(r[1]&&done(r[1])),next:r[1]===nxt}});
- import('./haus3d.js?v=10').then(function(M3){if(inst||v3!=='3d')return;inst=M3.house(box3,{rooms:rooms,onPick:function(id){var b=document.querySelector('.topic[data-sc='+id+']');if(b)b.click()}});if(fl!=='all')inst.setFloor(fl)}).catch(function(){v3='plan';draw3()})}
+ import('./haus3d.js?v=11').then(function(M3){if(inst||v3!=='3d')return;inst=M3.house(box3,{rooms:rooms,onPick:function(id){var b=document.querySelector('.topic[data-sc='+id+']');if(b)b.click()}});if(fl!=='all')inst.setFloor(fl)}).catch(function(){v3='plan';draw3()})}
 [].forEach.call(document.querySelectorAll('#hHouseView button'),function(b){b.onclick=function(){v3=b.dataset.v;try{localStorage.setItem('azshk_house_view',v3)}catch(e){}draw3()}});
 [].forEach.call(document.querySelectorAll('#hFloors button'),function(b){b.addEventListener('click',function(){fl=b.dataset.f;if(inst)inst.setFloor(fl)})});
 draw();draw3();new MutationObserver(function(){if(!document.getElementById('hHome').hidden){draw();draw3()}else if(inst){inst.dispose();inst=null}}).observe(document.getElementById('hHome'),{attributes:true,attributeFilter:['hidden']});
@@ -1317,7 +1317,7 @@ $('hDtog').onclick=function(){var d=$('hDrawer');d.classList.toggle('min');this.
 })();</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='10',busy=false;
+(function(){var V='11',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
