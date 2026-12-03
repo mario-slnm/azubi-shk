@@ -216,7 +216,7 @@ function theme(v){if(v==='auto')document.documentElement.removeAttribute('data-t
 $$('#sThem button').forEach(function(b){b.onclick=function(){theme(b.dataset.v)}});
 function sheet(on){$('#sheet').classList.toggle('on',on);$('#sMsg').textContent=''}
 $('#gear').onclick=function(){sheet(true)};$('#sheetBg').onclick=function(){sheet(false)};
-var URL_APP='https://mario-slnm.github.io/Knopf-/azubi-shk/';
+var URL_APP='https://mario-slnm.github.io/azubi-shk/';
 $('#sShare').onclick=function(){if(navigator.share)navigator.share({title:'Azubi SHK',url:URL_APP}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(URL_APP).then(function(){$('#sMsg').textContent='Link kopiert.'})};
 theme(LS.get('theme','auto'));tab(LS.get('tab','heizung'));
 document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.closest&&t.closest('input,select')))e.preventDefault()});
