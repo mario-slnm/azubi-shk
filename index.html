@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="16">
+<meta name="app-version" content="17">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
@@ -202,7 +202,7 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <a class="act" href="AzubiSHK.mobileconfig?v=16">iPhone-Profil laden (Vollbild-App)<span>›</span></a>
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 16</p>
+<p class="small" style="margin:6px 2px 0">Version 17</p>
 </div></div>
 <script>
 (function(){
@@ -254,9 +254,10 @@ function topic(id){var t=T[id];cur={id:id,area:t.a};show();$('#qTitle').textCont
 $$('.topic[data-id]').forEach(function(b){b.onclick=function(){topic(b.dataset.id)}});
 })();
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='16',busy=false;
+(function(){var V='17',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
