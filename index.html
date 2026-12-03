@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="17">
+<meta name="app-version" content="18">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
@@ -125,7 +125,7 @@ tr:last-child td{border-bottom:0}
 .dns button{all:unset;cursor:pointer;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px}
 .dns button.on{border-color:var(--ab);background:color-mix(in srgb,var(--ab) 18%,transparent)}
 /* Menüleiste: schwebende Glas-Pille */
-nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
 @media(min-width:700px){nav.tabbar{--px:max(calc(50% - 240px),22px)}}
 nav.tabbar::before{content:"";position:absolute;z-index:-1;left:var(--px);right:var(--px);top:-5px;bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 11px));border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(40,46,56,.55));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),inset 0 -1px 0 light-dark(rgba(0,0,0,.05),rgba(0,0,0,.25)),0 8px 24px rgba(0,0,0,.18)}
 nav.tabbar button{all:unset;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:2px 0;border-radius:999px;font:600 11px Barlow,sans-serif;color:light-dark(#3a3f47,#d5d8dd);transition:background .15s,color .15s}
@@ -153,6 +153,16 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 .merk ul{margin:6px 0 0;padding-left:20px}.merk li{margin:0 0 6px;line-height:1.4}
 .btns{display:grid;gap:10px;margin-top:12px}
 html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+.calc h3{display:flex;align-items:center;gap:8px}.calc h3 i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--mute)}
+.calc .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.calc input,.calc select{font:600 18px Barlow,sans-serif;color:var(--ink);background:var(--card2);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;min-height:48px;width:100%;-webkit-appearance:none;appearance:none}
+.calc input:focus,.calc select:focus{outline:none;border-color:var(--bl)}
+.calc .res{background:var(--blS);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}
+.calc .res b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif;color:var(--bl)}
+.calc .res.bad b{color:var(--mute)}
+.calc .fm{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.hero.rc{background:linear-gradient(135deg,#3a4350,#5d6672)}
 </style></head><body>
 <div id="scroller">
 <header><img src="apple-touch-icon.png?v=15" alt=""><h1>Azubi SHK<small id="sub">Heizung</small></h1>
@@ -185,6 +195,10 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <button type="button" class="topic" data-id="kl-kk"><div class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><div><b>Kältekreislauf</b><span>Verdichter, Verflüssiger, Expansionsventil, Verdampfer</span></div></button>
 <button type="button" class="topic" data-id="kl-war"><div class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s2 5-2 7M14 12c4 0 7 1 7 4s-5 2-7-2M12 14c0 4-1 7-4 7s-2-5 2-7M10 12c-4 0-7-1-7-4s5-2 7 2"/></svg></div><div><b>Kondensat und Wartung</b><span>Ablauf, Filter, Reinigung</span></div></button>
 </div></section>
+<section id="t-rechner">
+<div class="hero rc"><h3>Rechner</h3><p>Schnell nachrechnen auf der Baustelle. Werte eintippen, das Ergebnis erscheint sofort.</p></div>
+<div class="card calc" id="cV"><h3>Volumenstrom<i>Heizung</i></h3><div class="f"><label>Wärmeleistung in W<input name="q" inputmode="decimal" value="1500"></label><label>Spreizung in K<input name="dt" inputmode="decimal" value="10"></label></div><div class="res"></div><p class="fm">V̇ = Q̇ : (1,163 · ΔT)  ·  V̇ in l/h</p></div><div class="card calc" id="cM"><h3>Ausdehnungsgefäß<i>Heizung</i></h3><div class="f"><label>Statische Höhe in m<input name="h" inputmode="decimal" value="8"></label><label>Sicherheitsventil in bar<input name="sv" inputmode="decimal" value="3"></label></div><div class="res"></div><p class="fm">Vordruck = Höhe : 10 + 0,2 bar  ·  Fülldruck ≈ Vordruck + 0,3 bar</p></div><div class="card calc" id="cR"><h3>Rohrinhalt<i>Sanitär</i></h3><div class="f"><label>Rohr<select name="r"><option value="13">Kupfer 15 × 1</option><option value="16" selected>Kupfer 18 × 1</option><option value="20">Kupfer 22 × 1</option><option value="25">Kupfer 28 × 1,5</option><option value="32">Kupfer 35 × 1,5</option><option value="12">Verbundrohr 16 × 2</option><option value="16">Verbundrohr 20 × 2</option><option value="20">Verbundrohr 26 × 3</option><option value="26">Verbundrohr 32 × 3</option><option value="x">eigener Innen-Ø</option></select></label><label>Innen-Ø in mm<input name="d" inputmode="decimal" value="16"></label><label>Länge in m<input name="l" inputmode="decimal" value="10"></label></div><div class="res"></div><p class="fm">V = π : 4 · d² · L  ·  hilft z. B. beim Spülen und Befüllen</p></div><div class="card calc" id="cG"><h3>Gefälle<i>Abwasser</i></h3><div class="f"><label>Länge in m<input name="l" inputmode="decimal" value="3"></label><label>Gefälle in %<input name="g" inputmode="decimal" value="1"></label></div><div class="res"></div><p class="fm">Höhenunterschied = Länge · Gefälle  ·  1 % = 1 cm pro m</p></div><div class="card calc" id="cL"><h3>Längenausdehnung<i>Rohre</i></h3><div class="f"><label>Werkstoff<select name="a"><option value="0.0166">Kupfer</option><option value="0.0115">Stahl</option><option value="0.016">Edelstahl</option><option value="0.026">Verbundrohr</option><option value="0.15">PE-X</option><option value="0.08">PP / HT</option></select></label><label>Rohrlänge in m<input name="l" inputmode="decimal" value="10"></label><label>Temperaturänderung in K<input name="dt" inputmode="decimal" value="50"></label></div><div class="res"></div><p class="fm">ΔL = α · L · ΔT  ·  α in mm pro m und K</p></div><div class="card calc" id="cX"><h3>Mischwasser<i>Trinkwasser</i></h3><div class="f"><label>Menge kalt in l<input name="m1" inputmode="decimal" value="10"></label><label>Temperatur kalt in °C<input name="t1" inputmode="decimal" value="10"></label><label>Menge warm in l<input name="m2" inputmode="decimal" value="10"></label><label>Temperatur warm in °C<input name="t2" inputmode="decimal" value="60"></label></div><div class="res"></div><p class="fm">t Misch = (m₁ · t₁ + m₂ · t₂) : (m₁ + m₂)</p></div>
+</section>
 <section id="t-thema">
 <div class="qtop"><button type="button" class="back" id="qBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b id="qTitle"></b><span class="pill" id="qPill"></span></div>
 <div id="qBody"></div>
@@ -195,6 +209,7 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <button role="tab" data-t="heizung" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3 5 5 5 9.5a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3.5 2.5 3.5 0-3-1.5-5 0-8z"/></svg><span>Heizung</span></button>
 <button role="tab" data-t="sanitaer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Sanitär</span></button>
 <button role="tab" data-t="klima" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg><span>Klima</span></button>
+<button role="tab" data-t="rechner" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg><span>Rechner</span></button>
 </nav>
 <div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="pn">
 <div class="grab"></div><h3>Einstellungen</h3>
@@ -202,14 +217,14 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <a class="act" href="AzubiSHK.mobileconfig?v=16">iPhone-Profil laden (Vollbild-App)<span>›</span></a>
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 17</p>
+<p class="small" style="margin:6px 2px 0">Version 18</p>
 </div></div>
 <script>
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var LS={get:function(k,d){try{var v=localStorage.getItem('azshk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('azshk_'+k,JSON.stringify(v))}catch(e){}}};
-var SUBS={heizung:'Heizung',sanitaer:'Sanitär',klima:'Klima'};
+var SUBS={heizung:'Heizung',sanitaer:'Sanitär',klima:'Klima',rechner:'Rechner'};
 function tab(t){if(!SUBS[t])t='heizung';$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});$$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});$('#sub').textContent=SUBS[t];LS.set('tab',t);document.getElementById('scroller').scrollTop=0}
 $$('nav.tabbar button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 function theme(v){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);$$('#sThem button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});LS.set('theme',v)}
@@ -254,10 +269,29 @@ function topic(id){var t=T[id];cur={id:id,area:t.a};show();$('#qTitle').textCont
 $$('.topic[data-id]').forEach(function(b){b.onclick=function(){topic(b.dataset.id)}});
 })();
 </script>
+<script>/* Rechner */
+(function(){'use strict';
+function num(c,n){var e=c.querySelector('[name="'+n+'"]');var v=parseFloat(String(e.value).replace(',','.'));return isFinite(v)?v:NaN}
+function f(v,d){return v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function out(c,big,txt){var r=c.querySelector('.res');var ok=big!=null;r.classList.toggle('bad',!ok);r.innerHTML=ok?'<b>'+big+'</b>'+(txt||''):'<b>–</b>Bitte gültige Werte eintragen.'}
+var C={
+cV:function(c){var q=num(c,'q'),dt=num(c,'dt');if(!(q>0&&dt>0))return out(c);var v=q/(1.163*dt);out(c,f(v,0)+' l/h','= '+f(v/60,2)+' l/min')},
+cM:function(c){var h=num(c,'h'),sv=num(c,'sv');if(!(h>=0&&sv>0))return out(c);var p0=Math.max(h/10+0.2,0.7),pf=p0+0.3;
+ out(c,'Vordruck '+f(p0,1)+' bar','Fülldruck kalt etwa '+f(pf,1)+' bar'+(h/10+0.2<0.7?'<br>Mindestens 0,7 bar Vordruck.':'')+(pf>sv-0.5?'<br><b style="font-size:16px;color:var(--no)">Achtung:</b> zu nah am Sicherheitsventil, mindestens 0,5 bar Abstand halten.':''))},
+cR:function(c){var sel=c.querySelector('[name="r"]'),di=c.querySelector('[name="d"]');if(sel.value!=='x'&&document.activeElement!==di)di.value=sel.value;var d=num(c,'d'),l=num(c,'l');if(!(d>0&&l>=0))return out(c);var v=Math.PI/4*d*d*l/1000;out(c,f(v,2)+' l','= '+f(Math.PI/4*d*d/1000,3)+' l pro m · '+f(d,0)+' mm innen')},
+cG:function(c){var l=num(c,'l'),g=num(c,'g');if(!(l>=0&&g>=0))return out(c);var h=l*g;out(c,f(h,1)+' cm','Höhenunterschied auf '+f(l,1)+' m')},
+cL:function(c){var a=num(c,'a'),l=num(c,'l'),dt=num(c,'dt');if(!(l>=0&&isFinite(dt)))return out(c);var d=a*l*Math.abs(dt);out(c,f(d,1)+' mm','Längenänderung bei '+f(Math.abs(dt),0)+' K')},
+cX:function(c){var m1=num(c,'m1'),t1=num(c,'t1'),m2=num(c,'m2'),t2=num(c,'t2');if(!(m1>=0&&m2>=0&&m1+m2>0&&isFinite(t1)&&isFinite(t2)))return out(c);var t=(m1*t1+m2*t2)/(m1+m2);out(c,f(t,1)+' °C','Mischmenge '+f(m1+m2,1)+' l')}
+};
+Object.keys(C).forEach(function(id){var c=document.getElementById(id);if(!c)return;var run=function(){C[id](c)};
+ c.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run)});
+ var sel=c.querySelector('[name="r"]');if(sel)c.querySelector('[name="d"]').addEventListener('input',function(){sel.value='x'});
+ run()});
+})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='17',busy=false;
+(function(){var V='18',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
