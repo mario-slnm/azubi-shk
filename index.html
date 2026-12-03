@@ -27,7 +27,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) calc(96px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
+html,body{height:100%;overflow:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
+#scroller{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) calc(96px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}#scroller::-webkit-scrollbar{display:none;width:0;height:0}
 header{padding:14px max(5vw,18px) 4px;display:flex;align-items:center;gap:12px}
 header img{width:42px;height:42px;border-radius:10px;flex:none}
 header h1{font:700 clamp(28px,7vw,36px)/1.05 "Barlow Condensed",sans-serif;margin:0;flex:1}
@@ -168,6 +169,7 @@ nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background
 .pc.ok{color:var(--ok)}
 html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </style></head><body>
+<div id="scroller">
 <header><img src="apple-touch-icon.png" alt=""><h1>Azubi SHK<small id="sub">Heizung</small></h1>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </header>
@@ -203,6 +205,7 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <div id="qBody"></div>
 </section>
 </main>
+</div>
 <nav class="tabbar" role="tablist">
 <button role="tab" data-t="heizung" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3 5 5 5 9.5a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3.5 2.5 3.5 0-3-1.5-5 0-8z"/></svg><span>Heizung</span></button>
 <button role="tab" data-t="sanitaer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Sanitär</span></button>
@@ -223,7 +226,7 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var LS={get:function(k,d){try{var v=localStorage.getItem('azshk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('azshk_'+k,JSON.stringify(v))}catch(e){}}};
 var SUBS={heizung:'Heizung',sanitaer:'Sanitär',klima:'Klima'};
-function tab(t){if(!SUBS[t])t='heizung';$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});$$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});$('#sub').textContent=SUBS[t];LS.set('tab',t);window.scrollTo(0,0)}
+function tab(t){if(!SUBS[t])t='heizung';$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});$$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});$('#sub').textContent=SUBS[t];LS.set('tab',t);document.getElementById('scroller').scrollTop=0}
 $$('nav.tabbar button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 function theme(v){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);$$('#sThem button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});LS.set('theme',v)}
 $$('#sThem button').forEach(function(b){b.onclick=function(){theme(b.dataset.v)}});
@@ -348,7 +351,7 @@ function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math
 function best(id){return LS.get('best_'+id,null)}
 function paint(){$$('.topic[data-id]').forEach(function(b){var v=best(b.dataset.id),pc=b.querySelector('.pc');pc.textContent=v==null?'neu':v+' %';pc.classList.toggle('ok',v===100);b.querySelector('.bar i').style.width=(v||0)+'%'})}
 var cur=null;
-function show(){$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-thema')});window.scrollTo(0,0)}
+function show(){$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-thema')});document.getElementById('scroller').scrollTop=0}
 function back(){var a=cur&&cur.area||'heizung';var b=$('nav.tabbar button[data-t="'+a+'"]');if(b)b.click();paint()}
 $('#qBack').onclick=function(){if(cur&&cur.mode==='quiz'&&cur.id)topic(cur.id);else back()};
 function topic(id){var t=T[id];cur={id:id,area:t.a,mode:'info'};show();$('#qTitle').textContent=t.n;var v=best(id);$('#qPill').textContent=NAMES[t.a];
