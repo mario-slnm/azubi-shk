@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="18">
+<meta name="app-version" content="19">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
@@ -125,7 +125,7 @@ tr:last-child td{border-bottom:0}
 .dns button{all:unset;cursor:pointer;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px}
 .dns button.on{border-color:var(--ab);background:color-mix(in srgb,var(--ab) 18%,transparent)}
 /* Menüleiste: schwebende Glas-Pille */
-nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
 @media(min-width:700px){nav.tabbar{--px:max(calc(50% - 240px),22px)}}
 nav.tabbar::before{content:"";position:absolute;z-index:-1;left:var(--px);right:var(--px);top:-5px;bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 11px));border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(40,46,56,.55));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),inset 0 -1px 0 light-dark(rgba(0,0,0,.05),rgba(0,0,0,.25)),0 8px 24px rgba(0,0,0,.18)}
 nav.tabbar button{all:unset;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:2px 0;border-radius:999px;font:600 11px Barlow,sans-serif;color:light-dark(#3a3f47,#d5d8dd);transition:background .15s,color .15s}
@@ -163,6 +163,22 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 .calc .res.bad b{color:var(--mute)}
 .calc .fm{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .hero.rc{background:linear-gradient(135deg,#3a4350,#5d6672)}
+.dbs{position:relative;margin:0 0 10px}.dbs input{font:500 17px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 12px 42px;width:100%;min-height:50px;-webkit-appearance:none;appearance:none}
+.dbs input:focus{outline:none;border-color:var(--bl)}.dbs svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px;margin:0 -2px;touch-action:pan-x}.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;flex:none;cursor:pointer;padding:7px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dbn{font-size:13.5px;color:var(--mute);margin:2px 2px 8px}
+.it{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 8px}
+.it .hd{display:flex;align-items:center;gap:8px}.it .hd b{flex:1;font-size:17px}
+.it .tg{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card2);color:var(--mute)}
+.it .tg.h{background:var(--rdS);color:var(--rd)}.it .tg.s{background:var(--blS);color:var(--bl)}.it .tg.k{background:color-mix(in srgb,#1aa39a 16%,transparent);color:#1aa39a}
+.it .sm{font-size:14.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.it .dt{display:none;margin-top:10px;font-size:15px;line-height:1.4}.it.op .dt{display:block}.it.op .sm{color:var(--ink)}
+.it .dt p{margin:0 0 8px}.it .dt em{font-style:normal;font-weight:700;display:block;font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.it .dt .ach{background:var(--rdS);border-radius:12px;padding:9px 11px}
+.it .ar{width:18px;height:18px;color:var(--mute);transition:transform .2s;flex:none}.it.op .ar{transform:rotate(180deg)}
+.hero.db{background:linear-gradient(135deg,#6b4bd6,#1f78d1)}
 </style></head><body>
 <div id="scroller">
 <header><img src="apple-touch-icon.png?v=15" alt=""><h1>Azubi SHK<small id="sub">Heizung</small></h1>
@@ -199,6 +215,12 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <div class="hero rc"><h3>Rechner</h3><p>Schnell nachrechnen auf der Baustelle. Werte eintippen, das Ergebnis erscheint sofort.</p></div>
 <div class="card calc" id="cV"><h3>Volumenstrom<i>Heizung</i></h3><div class="f"><label>Wärmeleistung in W<input name="q" inputmode="decimal" value="1500"></label><label>Spreizung in K<input name="dt" inputmode="decimal" value="10"></label></div><div class="res"></div><p class="fm">V̇ = Q̇ : (1,163 · ΔT)  ·  V̇ in l/h</p></div><div class="card calc" id="cM"><h3>Ausdehnungsgefäß<i>Heizung</i></h3><div class="f"><label>Statische Höhe in m<input name="h" inputmode="decimal" value="8"></label><label>Sicherheitsventil in bar<input name="sv" inputmode="decimal" value="3"></label></div><div class="res"></div><p class="fm">Vordruck = Höhe : 10 + 0,2 bar  ·  Fülldruck ≈ Vordruck + 0,3 bar</p></div><div class="card calc" id="cR"><h3>Rohrinhalt<i>Sanitär</i></h3><div class="f"><label>Rohr<select name="r"><option value="13">Kupfer 15 × 1</option><option value="16" selected>Kupfer 18 × 1</option><option value="20">Kupfer 22 × 1</option><option value="25">Kupfer 28 × 1,5</option><option value="32">Kupfer 35 × 1,5</option><option value="12">Verbundrohr 16 × 2</option><option value="16">Verbundrohr 20 × 2</option><option value="20">Verbundrohr 26 × 3</option><option value="26">Verbundrohr 32 × 3</option><option value="x">eigener Innen-Ø</option></select></label><label>Innen-Ø in mm<input name="d" inputmode="decimal" value="16"></label><label>Länge in m<input name="l" inputmode="decimal" value="10"></label></div><div class="res"></div><p class="fm">V = π : 4 · d² · L  ·  hilft z. B. beim Spülen und Befüllen</p></div><div class="card calc" id="cG"><h3>Gefälle<i>Abwasser</i></h3><div class="f"><label>Länge in m<input name="l" inputmode="decimal" value="3"></label><label>Gefälle in %<input name="g" inputmode="decimal" value="1"></label></div><div class="res"></div><p class="fm">Höhenunterschied = Länge · Gefälle  ·  1 % = 1 cm pro m</p></div><div class="card calc" id="cL"><h3>Längenausdehnung<i>Rohre</i></h3><div class="f"><label>Werkstoff<select name="a"><option value="0.0166">Kupfer</option><option value="0.0115">Stahl</option><option value="0.016">Edelstahl</option><option value="0.026">Verbundrohr</option><option value="0.15">PE-X</option><option value="0.08">PP / HT</option></select></label><label>Rohrlänge in m<input name="l" inputmode="decimal" value="10"></label><label>Temperaturänderung in K<input name="dt" inputmode="decimal" value="50"></label></div><div class="res"></div><p class="fm">ΔL = α · L · ΔT  ·  α in mm pro m und K</p></div><div class="card calc" id="cX"><h3>Mischwasser<i>Trinkwasser</i></h3><div class="f"><label>Menge kalt in l<input name="m1" inputmode="decimal" value="10"></label><label>Temperatur kalt in °C<input name="t1" inputmode="decimal" value="10"></label><label>Menge warm in l<input name="m2" inputmode="decimal" value="10"></label><label>Temperatur warm in °C<input name="t2" inputmode="decimal" value="60"></label></div><div class="res"></div><p class="fm">t Misch = (m₁ · t₁ + m₂ · t₂) : (m₁ + m₂)</p></div>
 </section>
+<section id="t-bauteile">
+<div class="hero db"><h3>Bauteile</h3><p>Armaturen, Verbindungen, Rohre und Geräte zum Nachschlagen. Tippe einen Eintrag an für Details.</p></div>
+<div class="dbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="dbQ" type="search" placeholder="Suchen, z. B. Ventil, Löten, Pumpe" autocomplete="off" enterkeyhint="search"></div>
+<div class="chips" id="dbB"></div><div class="chips" id="dbK"></div>
+<p class="dbn" id="dbN"></p><div id="dbL"></div>
+</section>
 <section id="t-thema">
 <div class="qtop"><button type="button" class="back" id="qBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b id="qTitle"></b><span class="pill" id="qPill"></span></div>
 <div id="qBody"></div>
@@ -209,6 +231,7 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <button role="tab" data-t="heizung" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3 5 5 5 9.5a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3.5 2.5 3.5 0-3-1.5-5 0-8z"/></svg><span>Heizung</span></button>
 <button role="tab" data-t="sanitaer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Sanitär</span></button>
 <button role="tab" data-t="klima" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg><span>Klima</span></button>
+<button role="tab" data-t="bauteile" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg><span>Bauteile</span></button>
 <button role="tab" data-t="rechner" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg><span>Rechner</span></button>
 </nav>
 <div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="pn">
@@ -217,14 +240,14 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <a class="act" href="AzubiSHK.mobileconfig?v=16">iPhone-Profil laden (Vollbild-App)<span>›</span></a>
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 18</p>
+<p class="small" style="margin:6px 2px 0">Version 19</p>
 </div></div>
 <script>
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var LS={get:function(k,d){try{var v=localStorage.getItem('azshk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('azshk_'+k,JSON.stringify(v))}catch(e){}}};
-var SUBS={heizung:'Heizung',sanitaer:'Sanitär',klima:'Klima',rechner:'Rechner'};
+var SUBS={heizung:'Heizung',sanitaer:'Sanitär',klima:'Klima',bauteile:'Bauteile',rechner:'Rechner'};
 function tab(t){if(!SUBS[t])t='heizung';$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});$$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});$('#sub').textContent=SUBS[t];LS.set('tab',t);document.getElementById('scroller').scrollTop=0}
 $$('nav.tabbar button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 function theme(v){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);$$('#sThem button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});LS.set('theme',v)}
@@ -269,6 +292,87 @@ function topic(id){var t=T[id];cur={id:id,area:t.a};show();$('#qTitle').textCont
 $$('.topic[data-id]').forEach(function(b){b.onclick=function(){topic(b.dataset.id)}});
 })();
 </script>
+<script>/* Bauteile-Datenbank */
+(function(){'use strict';
+var DB=[
+// Armaturen
+['Kugelhahn','a','hs','Absperrarmatur mit durchbohrter Kugel. Eine Vierteldrehung (90°) öffnet oder schließt.','Absperren von Leitungen in Heizung und Trinkwasser, z. B. Hauptabsperrung, vor Geräten.','Nur ganz auf oder ganz zu, nicht zum Regeln. Hebel quer zur Leitung = zu.'],
+['Schrägsitzventil','a','s','Absperrventil mit schräg liegendem Ventilsitz. Strömungsgünstiger als ein Geradsitzventil.','Absperren im Trinkwasser, oft in Zähleranlagen und Kellerleitungen.','Durchflussrichtung beachten: Pfeil auf dem Gehäuse.'],
+['Eckventil','a','s','Kleines Absperrventil mit 90°-Abgang, meist mit Rosette an der Wand.','Anschluss von Waschtisch-, Spülen- und WC-Armaturen.','Erlaubt Austausch der Armatur ohne das Haus abzusperren. Bei Spülmaschine Geräteventil verwenden.'],
+['Geräteventil','a','s','Eckventil mit Schlauchanschluss und eingebautem Rückflussverhinderer.','Spül- und Waschmaschine.','Schützt das Trinkwasser vor Rückfließen aus dem Gerät.'],
+['Rückflussverhinderer','a','hs','Federbelastete Klappe oder Kegel, öffnet nur in eine Fließrichtung.','Nach dem Wasserzähler, in Geräteanschlüssen, in Heizkreisen gegen Fehlzirkulation (Schwerkraftbremse).','Einbaurichtung beachten. Prüfbar, wenn ein Prüfstutzen vorhanden ist.'],
+['Systemtrenner (BA)','a','hs','Sicherungseinrichtung mit drei Druckzonen. Bei Druckabfall öffnet ein Ablass und trennt die Systeme.','Füllen der Heizung mit Trinkwasser, Anschluss von Anlagen mit Flüssigkeiten bis Kategorie 4.','Nach DIN EN 1717. Ablauf mit freiem Auslauf vorsehen und jährlich warten.'],
+['Sicherheitsventil','a','hs','Öffnet bei Überschreiten des Ansprechdrucks und lässt Wasser ab.','Heizung meist 3 bar, Trinkwassererwärmer meist 6 bar.','Abblaseleitung sichtbar und gefahrlos über Trichter ableiten. Nie verschließen.'],
+['Druckminderer','a','s','Senkt den Leitungsdruck auf einen einstellbaren, gleichbleibenden Hinterdruck.','Am Hausanschluss nach dem Filter, wenn der Versorgungsdruck zu hoch ist.','Hinterdruck am Manometer prüfen. Schützt Armaturen und senkt Geräusche.'],
+['Rückspülfilter','a','s','Feinfilter, der Partikel zurückhält. Durch Rückspülen lässt er sich reinigen.','Direkt nach dem Wasserzähler, vor dem Druckminderer.','Regelmäßig rückspülen, etwa alle 6 Monate, sonst Keime und Druckverlust.'],
+['Thermostatventil','a','h','Heizkörperventil mit Thermostatkopf, der nach der Raumtemperatur öffnet und schließt.','Am Vorlauf des Heizkörpers.','Ventilunterteil oft voreinstellbar für den hydraulischen Abgleich.'],
+['Rücklaufverschraubung','a','h','Absperrbare Verschraubung am Heizkörper-Rücklauf, teils voreinstellbar.','Heizkörper abnehmen ohne die Anlage zu entleeren, Abgleich.','Zum Absperren und Abgleich Kappe abschrauben, mit Inbus einstellen.'],
+['Dreiwegemischer','a','h','Mischt Vorlauf- und Rücklaufwasser, meist mit Stellmotor.','Gemischter Heizkreis, z. B. Fußbodenheizung.','Senkt die Vorlauftemperatur. Anschlüsse nach Herstellerbild belegen.'],
+['Strangregulierventil','a','h','Ventil zum Einstellen und Messen des Volumenstroms in einem Strang, mit Messnippeln.','Hydraulischer Abgleich größerer Anlagen.','Einstellwert aus Berechnung oder Diagramm, Kontrolle mit Messgerät.'],
+['Schnellentlüfter','a','h','Automatischer Entlüfter mit Schwimmer, lässt Luft selbsttätig ab.','Hochpunkte der Heizung, Kessel, Verteiler.','Kappe zum Betrieb leicht öffnen. Nicht als Ersatz fürs Entlüften beim Füllen.'],
+['KFE-Hahn','a','h','Kessel-Füll-Entleer-Hahn mit Schlauchanschluss.','Füllen und Entleeren von Heizung und Speichern.','Zum Füllen mit Trinkwasser nur über Systemtrenner anschließen.'],
+['Zirkulationsregulierventil','a','s','Thermostatisches Ventil, das den Zirkulationsvolumenstrom je Strang nach der Temperatur regelt.','Am Ende jedes Zirkulationsstrangs.','Sorgt dafür, dass alle Stränge mind. 55 °C halten (hydraulischer Abgleich der Zirkulation).'],
+['Thermostatischer Mischer','a','s','Mischt Warm- und Kaltwasser auf eine eingestellte Temperatur.','Verbrühschutz nach dem Speicher oder an Duschen.','Speicher kann heiß laufen (Legionellenschutz), an der Zapfstelle kommt sicher z. B. 45 °C an.'],
+['Serviceventil','a','k','Absperrventil am Außengerät des Split-Klimageräts mit Schraderanschluss.','Anschluss der Kältemittelleitungen, Manometer, Vakuumpumpe.','Erst nach Dichtheitsprüfung und Evakuieren öffnen. Nur mit Sachkunde.'],
+['Expansionsventil','a','k','Drosselt das flüssige Kältemittel, Druck und Temperatur sinken.','Zwischen Verflüssiger und Verdampfer.','Thermostatisch oder elektronisch geregelt über die Überhitzung.'],
+['Vierwegeventil','a','k','Kehrt die Fließrichtung im Kältekreislauf um.','Split-Gerät und Wärmepumpe zum Umschalten Kühlen/Heizen.','Bei Störung schaltet das Gerät oft nur noch in eine Betriebsart.'],
+// Verbindungen
+['Pressverbindung','v','hs','Fitting mit O-Ring wird mit Pressmaschine und passender Backe verformt.','Kupfer, Edelstahl, C-Stahl, Mehrschichtverbundrohr.','Kontur (unverpresst undicht) beachten. Einstecktiefe markieren, Backe zum System passend.'],
+['Weichlöten','v','hs','Löten unter 450 °C mit Zinnlot und Flussmittel, Kapillarspalt füllt sich.','Kupfer im Trinkwasser bis 28 mm, Heizung.','Flussmittelreste entfernen. Hartlöten im Trinkwasser bis 28 mm nicht zulässig.'],
+['Hartlöten','v','hk','Löten über 450 °C, z. B. mit Kupfer-Phosphor-Lot.','Kältetechnik, Heizung, größere Kupferdurchmesser.','In der Kältetechnik mit Stickstoff spülen, sonst Zunder im Rohr.'],
+['Gewindeverbindung','v','hs','Kegeliges Whitworth-Rohrgewinde (R/Rp), gedichtet mit Hanf und Paste oder Dichtfaden.','Armaturen, Stahlrohr, Übergänge.','Hanf dünn und in Gewinderichtung wickeln. Kein Hanf bei flachdichtenden Verschraubungen.'],
+['Flachdichtende Verschraubung','v','hs','Überwurfmutter mit Flachdichtung, dichtet an der Stirnfläche.','Pumpen, Zähler, Heizkörper, Wärmeerzeuger.','Neue Dichtung verwenden, nicht mit Hanf dichten.'],
+['Klemmringverschraubung','v','hs','Überwurfmutter drückt einen Klemmring auf das Rohr.','Anschluss von Kupferrohr an Eckventile, Heizkörperventile, Messtechnik.','Bei weichem Kupfer Stützhülse einsetzen, nicht überdrehen.'],
+['Steckverbindung','v','hs','Rohr wird eingesteckt und durch Haltekralle und O-Ring gesichert.','Kunststoff- und Verbundrohre, schnelle Reparaturen.','Rohr rechtwinklig ablängen, entgraten, Einstecktiefe markieren.'],
+['Flanschverbindung','v','h','Zwei Flansche mit Dichtung, verschraubt.','Große Nennweiten, Pumpen, Armaturen ab etwa DN 50.','Schrauben über Kreuz anziehen.'],
+['Bördelverbindung','v','k','Rohrende wird 45° aufgebördelt und mit Überwurfmutter auf einen Kegel gepresst.','Kältemittelleitungen am Split-Gerät.','Bördel sauber und rissfrei, Drehmomentschlüssel verwenden, Kältemittelöl auf die Dichtfläche.'],
+['HT-Steckmuffe','v','s','Muffe mit Lippendichtung für Abwasserrohre.','HT- und KG-Rohre.','Gleitmittel nutzen, Rohr bis Anschlag einstecken, etwa 1 cm zurückziehen (Dehnungsspiel).'],
+['Schweißverbindung','v','h','Rohre werden stoffschlüssig verbunden, z. B. Gasschmelzschweißen bei Stahl.','Stahlrohr in der Heizung, Gasleitung.','Nur mit Ausbildung. Brandschutz und Arbeitsschutz beachten.'],
+// Rohre
+['Kupferrohr','r','hsk','Korrosionsbeständig, lötbar und pressbar. Weich (Ring), halbhart, hart (Stange).','Trinkwasser, Heizung, Gas, Kältetechnik.','Fließregel: nicht vor verzinktem Stahl einbauen.'],
+['Edelstahlrohr','r','hs','Sehr korrosionsbeständig, wird gepresst.','Trinkwasser, Heizung, Solar.','Nicht im Trinkwasser hartlöten. Werkstoffpaarung beachten.'],
+['C-Stahlrohr','r','h','Außen verzinkter, unlegierter Stahl, wird gepresst.','Geschlossene Heizungsanlagen.','Nicht für Trinkwasser: rostet bei Sauerstoff.'],
+['Verzinktes Stahlrohr','r','hs','Stahlrohr mit Zinkschicht, mit Gewinde verbunden.','Ältere Trinkwasseranlagen, heute selten im Neubau.','Nicht nach Kupfer einbauen. Nur bis 60 °C geeignet.'],
+['Mehrschichtverbundrohr','r','hs','Kunststoff mit Aluminiumschicht, biegsam und formstabil.','Trinkwasser, Heizkörperanbindung, Fußbodenheizung.','Kalibrieren und entgraten vor dem Pressen.'],
+['PE-X-Rohr','r','hs','Vernetztes Polyethylen, flexibel, oft mit Sauerstoffsperre.','Fußbodenheizung, Trinkwasser im Schutzrohr.','Große Längenausdehnung, UV-empfindlich.'],
+['HT-Rohr','r','s','Hochtemperaturbeständiges Kunststoffrohr (PP), meist grau.','Abwasser im Gebäude.','Mit Steckmuffen verbunden. Schallschutzrohre bei Wohnräumen.'],
+['KG-Rohr','r','s','Kanalgrundrohr aus PVC oder PP, meist orange-braun.','Grundleitungen im Erdreich.','Im Sandbett verlegen, Gefälle einhalten.'],
+['Kältemittelleitung','r','k','Kupferrohr in Kältequalität, innen sauber und trocken, meist vorgedämmt.','Verbindung von Innen- und Außengerät.','Enden verschlossen lagern, Biegeradien einhalten.'],
+// Geräte und Bauteile
+['Membran-Ausdehnungsgefäß','g','hs','Stahlbehälter mit Membran und Gaspolster, nimmt Ausdehnungswasser auf.','Heizung (rot), Trinkwasser (weiß, durchströmt).','Vordruck ≈ statische Höhe : 10 + 0,2 bar, jährlich prüfen.'],
+['Umwälzpumpe','g','h','Elektrisch betriebene Pumpe, die das Heizungswasser umwälzt.','Heizkreise, Kessel, Speicherladung.','Hocheffizienzpumpe, Regelart Δp-v bei Heizkörpern, Δp-c bei Fußbodenheizung.'],
+['Zirkulationspumpe','g','s','Kleine Pumpe für das Trinkwarmwasser, Gehäuse aus Bronze oder Edelstahl.','Zirkulationsleitung zurück zum Speicher.','Kein Grauguss im Trinkwasser. Mit Rückflussverhinderer.'],
+['Hydraulische Weiche','g','h','Rohrstück mit großem Querschnitt, entkoppelt Erzeuger- und Verbraucherkreis.','Anlagen mit mehreren Heizkreisen und Pumpen.','Trennt die Volumenströme. Oft mit Entlüfter und Schlammablass.'],
+['Pufferspeicher','g','h','Großer Behälter mit Heizungswasser, speichert Wärme.','Wärmepumpe, Holzkessel, Solar.','Weniger Takten des Erzeugers. Gut dämmen.'],
+['Trinkwassererwärmer','g','s','Speicher mit Wärmetauscher, erwärmt Trinkwasser.','Zentrale Warmwasserbereitung.','Austritt mindestens 60 °C, Sicherheitsgruppe mit Sicherheitsventil.'],
+['Wasserzähler','g','s','Misst den Wasserverbrauch, gehört dem Versorger.','Hausanschluss, in der Wasserzähleranlage.','Fließrichtung beachten. Zählerbügel und Absperrungen davor und dahinter.'],
+['Geruchsverschluss','g','s','Siphon mit Sperrwasser, hält Kanalgase zurück.','Unter jedem Entwässerungsgegenstand.','Mindestens 50 mm Sperrwasserhöhe.'],
+['Rückstauverschluss','g','s','Klappe, die bei Rückstau aus dem Kanal schließt.','Abläufe unterhalb der Rückstauebene, z. B. im Keller.','Rückstauebene meist Straßenoberkante. Regelmäßig warten.'],
+['Hebeanlage','g','s','Sammelt Abwasser und pumpt es über die Rückstauebene.','Kellerräume mit Toilette oder Waschmaschine.','Druckleitung mit Rückstauschleife über die Rückstauebene führen.'],
+['Kondensatpumpe','g','k','Kleine Pumpe, die Kondensat zum nächsten Ablauf fördert.','Klimageräte und Brennwertkessel ohne natürliches Gefälle.','Mit Alarmkontakt bei Störung, Schwimmer sauber halten.'],
+['Lüftungsgerät mit WRG','g','k','Gerät mit Ventilatoren, Filtern und Wärmeübertrager.','Kontrollierte Wohnungslüftung.','Filter regelmäßig wechseln, Kondensatablauf mit Siphon.']
+];
+
+var BN={h:'Heizung',s:'Sanitär',k:'Klima'},KN={a:'Armaturen',v:'Verbindungen',r:'Rohre',g:'Geräte'};
+var st={q:'',b:'',k:''},open={};
+function norm(t){return String(t).toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss')}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function chips(el,map,key,all){el.innerHTML='<button type="button" class="chip" data-v="">'+all+'</button>'+Object.keys(map).map(function(k){return'<button type="button" class="chip" data-v="'+k+'">'+map[k]+'</button>'}).join('');
+ el.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){st[key]=c.dataset.v;draw()}})}
+var L=document.getElementById('dbL');
+function draw(){
+ document.querySelectorAll('#dbB .chip').forEach(function(c){c.classList.toggle('on',c.dataset.v===st.b)});
+ document.querySelectorAll('#dbK .chip').forEach(function(c){c.classList.toggle('on',c.dataset.v===st.k)});
+ var w=norm(st.q).split(/\s+/).filter(Boolean);
+ var r=DB.map(function(e,i){return{e:e,i:i}}).filter(function(x){var e=x.e;if(st.k&&e[1]!==st.k)return false;if(st.b&&e[2].indexOf(st.b)<0)return false;var t=norm(e.join(' '));return w.every(function(x){return t.indexOf(x)>=0})});
+ r.sort(function(a,b){var q=norm(st.q);if(q){var an=norm(a.e[0]).indexOf(q)===0?0:1,bn=norm(b.e[0]).indexOf(q)===0?0:1;if(an!==bn)return an-bn}return a.e[0].localeCompare(b.e[0],'de')});
+ document.getElementById('dbN').textContent=r.length+(r.length===1?' Eintrag':' Einträge');
+ L.innerHTML=r.length?r.map(function(x){var e=x.e;return'<button type="button" class="it'+(open[x.i]?' op':'')+'" data-i="'+x.i+'"><div class="hd"><b>'+esc(e[0])+'</b>'+e[2].split('').map(function(b){return'<span class="tg '+b+'">'+BN[b]+'</span>'}).join('')+'<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="sm">'+esc(e[3])+'</div><div class="dt"><p><em>'+KN[e[1]]+' · Einsatz</em>'+esc(e[4])+'</p><p class="ach"><em>Merke</em>'+esc(e[5])+'</p></div></button>'}).join(''):'<div class="card soon"><b>Nichts gefunden.</b><p class="small" style="margin:4px 0 0">Anderes Suchwort probieren oder Filter zurücksetzen.</p></div>';
+ L.querySelectorAll('.it').forEach(function(b){b.onclick=function(){var i=b.dataset.i;open[i]=!open[i];b.classList.toggle('op',!!open[i])}})}
+chips(document.getElementById('dbB'),BN,'b','Alle Bereiche');chips(document.getElementById('dbK'),KN,'k','Alle Arten');
+var q=document.getElementById('dbQ');q.addEventListener('input',function(){st.q=q.value;draw()});
+draw();
+})();</script>
 <script>/* Rechner */
 (function(){'use strict';
 function num(c,n){var e=c.querySelector('[name="'+n+'"]');var v=parseFloat(String(e.value).replace(',','.'));return isFinite(v)?v:NaN}
@@ -291,7 +395,7 @@ Object.keys(C).forEach(function(id){var c=document.getElementById(id);if(!c)retu
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='18',busy=false;
+(function(){var V='19',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
