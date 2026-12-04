@@ -151,7 +151,7 @@
 
   // ---------- Handy mit App ----------
   const PH = { w: 540, h: 1100 };
-  function phone(ctx, t, u, img, place) {
+  function phone(ctx, t, u, img, place, prevImg = null, k = 1) {
     const w = PH.w, h = PH.h, x = -w / 2, y = -h / 2;
     // Leuchten des Bildschirms auf die Umgebung
     ctx.fillStyle = rgrad(ctx, 0, 0, 100, 760, [[0, 'rgba(220,240,255,0.22)'], [1, 'rgba(220,240,255,0)']]);
@@ -164,11 +164,17 @@
     const b = 20, sx = x + b, sy = y + b, sw = w - 2 * b, sh = h - 2 * b;
     ctx.save(); rr(ctx, sx, sy, sw, sh, 54); ctx.clip();
     ctx.fillStyle = '#ffffff'; ctx.fillRect(sx, sy, sw, sh);
-    if (img) {
-      const sc = sw / img.width, ih = img.height * sc;
-      const scroll = Math.max(0, ih - sh + 46) * ease.inOutQuad(clamp((u - 0.15) / 0.7));
-      ctx.drawImage(img, sx, sy + 46 - scroll, sw, ih);
-    }
+    // App-Bereich wechselt wie in der App: neuer Bildschirm schiebt sich von rechts herein
+    const shot = (im, dx, scrollU) => {
+      if (!im) return;
+      const sc = sw / im.width, ih = im.height * sc;
+      const scroll = Math.max(0, ih - sh + 46) * ease.inOutQuad(clamp(scrollU));
+      ctx.drawImage(im, sx + dx, sy + 46 - scroll, sw, ih);
+    };
+    if (prevImg && k < 1) { shot(prevImg, -sw * 0.35 * k, 1); ctx.fillStyle = `rgba(0,0,0,${0.25 * k})`; ctx.fillRect(sx, sy, sw, sh); }
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = prevImg && k < 1 ? 30 : 0;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + sw * (prevImg ? 1 - k : 0), sy, sw, sh); ctx.restore();
+    shot(img, sw * (prevImg ? 1 - k : 0), (u - 0.2) / 0.7);
     statusBar(ctx, sx, sy, sw, place);
     // Dynamic Island
     ctx.fillStyle = '#000'; rr(ctx, -70, sy + 10, 140, 34, 17); ctx.fill();
@@ -236,28 +242,37 @@
 
   const PLACES = { klo, keller, flugzeug };
 
-  function draw(ctx, t, clip, t0, t1, img) {
-    const u = clamp((t - t0) / Math.max(0.1, t1 - t0));
-    const inP = ease.outCubic(clamp((t - t0) / 0.28)); // schneller Schwenk hinein
+  // Ort im Hintergrund, um dx verschoben; während des Schwenks mit Bewegungsunschärfe (zwei blasse Kopien)
+  function scene(ctx, t, place, dx, blur, sx, sy) {
+    const one = (ox, a) => { ctx.save(); ctx.globalAlpha = a; ctx.translate(dx + ox + sx * 0.5, sy * 0.5); PLACES[place](ctx, t); ctx.restore(); };
+    one(0, 1);
+    if (blur > 0.02) { one(-70 * blur, 0.3); one(70 * blur, 0.3); }
+  }
+
+  // o = { clip, t0, t1, img, prev, prevImg }  — prev: Ort davor (dann Schwenk-Überleitung), sonst ohne
+  function draw(ctx, t, o) {
+    const TR = 0.5;
+    const u = clamp((t - o.t0) / Math.max(0.1, o.t1 - o.t0));
+    const k = o.prev ? ease.inOutCubic(clamp((t - o.t0) / TR)) : 1; // Schwenk von prev nach clip
+    const blur = o.prev ? Math.sin(Math.PI * clamp((t - o.t0) / TR)) : 0;
     // Handkamera: leichtes Wackeln aus Rauschen
     const sx = 10 * noise1(t * 1.3, 11), sy = 8 * noise1(t * 1.1, 12), rot = 0.012 * noise1(t * 0.9, 13);
-    ctx.save();
-    ctx.translate(W / 2, H / 2); ctx.scale(lerp(1.08, 1, inP), lerp(1.08, 1, inP)); ctx.translate(-W / 2 + lerp(90, 0, inP) + sx * 0.5, -H / 2 + sy * 0.5);
-    PLACES[clip.place](ctx, t);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    if (o.prev && k < 1) { scene(ctx, t, o.prev.place, -W * k, blur, sx, sy); scene(ctx, t, o.clip.place, W * (1 - k), blur, sx, sy); }
+    else scene(ctx, t, o.clip.place, 0, 0, sx, sy);
     ctx.restore();
-    // Handy mit Händen (bewegt sich etwas stärker als der Hintergrund: Nähe)
+    // Handy mit Hand bleibt im Bild; beim Schwenk kippt es leicht mit
     ctx.save();
-    ctx.translate(W / 2 - 30 + sx + lerp(-60, 0, inP), 800 + sy + lerp(140, 0, inP)); ctx.rotate(-0.03 + rot); ctx.scale(0.9, 0.9);
+    ctx.translate(W / 2 - 30 + sx - 40 * blur, 800 + sy + 20 * blur); ctx.rotate(-0.03 + rot - 0.05 * blur); ctx.scale(0.9, 0.9);
     hand(ctx);
-    phone(ctx, t, u, img, clip.place);
+    phone(ctx, t, u, o.img, o.clip.place, o.prev ? o.prevImg : null, k);
     ctx.restore();
     // Blick aus dem Augenwinkel: weiche dunkle Ränder
     ctx.fillStyle = rgrad(ctx, W / 2, H * 0.46, H * 0.32, H * 0.75, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.45)']]);
     ctx.fillRect(0, 0, W, H);
-    placeLabel(ctx, t, t0, clip.label);
-    // weißer Blitz beim Schnitt
-    const fl = 1 - clamp((t - t0) / 0.12);
-    if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${0.55 * fl})`; ctx.fillRect(0, 0, W, H); }
+    // Ortsschild: altes fliegt raus, neues springt rein
+    if (o.prev && t - o.t0 < 0.25) { ctx.save(); ctx.globalAlpha = 1 - clamp((t - o.t0) / 0.25); placeLabel(ctx, o.t0, o.t0 - 1, o.prev.label); ctx.restore(); }
+    placeLabel(ctx, t, o.t0 + (o.prev ? 0.15 : 0), o.clip.label);
   }
 
   globalThis.POV = { draw };

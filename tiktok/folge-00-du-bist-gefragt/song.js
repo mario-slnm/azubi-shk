@@ -30,8 +30,23 @@ function onset(t, max) {
   while (i - win >= lim && peak(i - win) > 0.006) i -= win;
   return Math.max(0, i / SR - 0.03);
 }
-for (const v of sc.VO) {
-  const A = tk.lines.find((l) => l.bar === v.bar && l.slot === 'a'), Bl = tk.lines.find((l) => l.bar === v.bar && l.slot === 'b');
+// Aufnahme-Zeilen der Reihe nach den Abschnitten zuordnen (Taktnummern können sich seit der Aufnahme verschoben haben)
+const takeBars = [...new Set(tk.lines.map((l) => l.bar))];
+const place = (from, to, t) => {
+  const seg = src.slice(Math.round(from * SR), Math.round(to * SR));
+  for (let i = 0; i < 240 && i < seg.length; i++) { seg[i] *= i / 240; seg[seg.length - 1 - i] *= i / 240; }
+  voice.addMono(seg.map((x) => x * g), t, 1);
+};
+// Teil einer Zeile (Wörter i0..i1) als eigene Untertitel-Zeile, um `shift` verschoben
+const part = (l, i0, i1, shift) => {
+  const ws = l.words.slice(i0, i1 + 1);
+  return { t: +(ws[0].t + shift).toFixed(3), end: +(ws[ws.length - 1].end + shift).toFixed(3), text: ws.map((w) => w.w).join(' ').replace(/Es Ha Ka/, 'SHK'), who: 'mod',
+    words: ws.map((w) => ({ w: w.w, t: +(w.t + shift).toFixed(3), end: +(w.end + shift).toFixed(3) })) };
+};
+let clips = null, clipsEnd = null;
+for (const [vi, v] of sc.VO.entries()) {
+  const A = tk.lines.find((l) => l.bar === takeBars[vi] && l.slot === 'a'), Bl = tk.lines.find((l) => l.bar === takeBars[vi] && l.slot === 'b');
+  if (v.bar === sc.B.app) { appBlock(v, A, Bl); continue; }
   // Zeile A und B getrennt einsetzen; ist der Block zu lang für den Abschnitt, wird die Pause dazwischen gekürzt.
   // Die Zeitstempel von ElevenLabs liegen oft etwas zu spät: echten Stimmeinsatz im Ton suchen (sonst fehlt z. B. „Ser-“).
   const fromA = onset(A.t, 0.4), fromB = Math.max(A.end + 0.02, onset(Bl.t, Math.min(0.4, Bl.t - A.end - 0.02)));
@@ -42,11 +57,6 @@ for (const v of sc.VO) {
   const atB = at + (A.end - fromA) + gap;
   const endB = atB + (Bl.end + POST - fromB);
   if (endB - POST > sc.VO_END(v.bar) + 0.1) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${endB.toFixed(2)}s, Abschnitt endet ${sc.VO_END(v.bar).toFixed(2)}s`);
-  const place = (from, to, t) => {
-    const seg = src.slice(Math.round(from * SR), Math.round(to * SR));
-    for (let i = 0; i < 240 && i < seg.length; i++) { seg[i] *= i / 240; seg[seg.length - 1 - i] *= i / 240; }
-    voice.addMono(seg.map((x) => x * g), t, 1);
-  };
   place(fromA, Math.min(A.end + Math.min(POST, gap0 / 2), fromB), at);
   place(fromB, Bl.end + POST, atB);
   for (const l of [A, Bl]) { const shift = l === A ? at - fromA : atB - fromB; lines.push({
@@ -54,6 +64,33 @@ for (const v of sc.VO) {
     ...(l.say !== l.display ? { display: l.display } : {}),
     words: l.words.map((w) => ({ w: w.w, t: +(w.t + shift).toFixed(3), end: +(w.end + shift).toFixed(3) })),
   }); }
+}
+
+// App-Abschnitt: Zeile A, dann „Du kannst sie überall nutzen: auf dem Klo,“ – ab „überall“ läuft der Klo-Einschnitt.
+// Jeder Ort steht CLIP_DUR Sekunden; „im Keller“ und „oder im Flugzeug.“ setzen jeweils kurz nach dem Wechsel ein.
+function appBlock(v, A, Bl) {
+  const at = sc.VO_START(v.bar), fromA = onset(A.t, 0.4);
+  const idx = (re, from = 0) => Bl.words.findIndex((w, i) => i >= from && re.test(w.w));
+  const iUe = idx(/überall/), iKlo = idx(/Klo/), iIm = iKlo + 1, iKel = idx(/Keller/), iOder = idx(/oder/);
+  const endA = A.end + POST;
+  place(fromA, endA, at);
+  { const sh = at - fromA; lines.push({ t: +(A.t + sh).toFixed(3), end: +(A.end + sh).toFixed(3), text: A.say, who: 'mod', ...(A.say !== A.display ? { display: A.display } : {}),
+    words: A.words.map((w) => ({ w: w.w, t: +(w.t + sh).toFixed(3), end: +(w.end + sh).toFixed(3) })) }); }
+  // Satz 1 nach einer kurzen Pause
+  const from1 = Math.max(endA, onset(Bl.t, 0.4)), at1 = at + (endA - fromA) + 0.25;
+  const to1 = Bl.words[iKlo].end + 0.12;
+  place(from1, to1, at1);
+  lines.push(part(Bl, 0, iKlo, at1 - from1));
+  const c0 = +(Bl.words[iUe].t + (at1 - from1) - 0.12).toFixed(3);
+  clips = [c0, c0 + sc.CLIP_DUR, c0 + 2 * sc.CLIP_DUR];
+  clipsEnd = +(c0 + 3 * sc.CLIP_DUR).toFixed(3);
+  // „im Keller“ und „oder im Flugzeug.“ jeweils 0,45 s nach dem Wechsel
+  for (const [k, i0, i1, to] of [[1, iIm, iKel, Bl.words[iKel].end + 0.12], [2, iOder, Bl.words.length - 1, Bl.end + POST]]) {
+    const from = onset(Bl.words[i0].t, 0.12), atk = clips[k] + 0.45;
+    place(from, to, atk);
+    lines.push(part(Bl, i0, i1, atk - from));
+  }
+  if (clipsEnd > sc.VO_END(v.bar) + 0.05) console.warn(`Achtung: Einschnitte enden bei ${clipsEnd.toFixed(2)}s, Abschnitt endet ${sc.VO_END(v.bar).toFixed(2)}s`);
 }
 
 // ---------- Zeitpunkte der Ideenkarten: wenn ihr Stichwort gesprochen wird ----------
@@ -64,15 +101,10 @@ const ideas = sc.IDEAS.map((it, i) => {
   return w ? w.t : it.t;
 });
 
-// ---------- Einschnitte (Handy aus der Ich-Perspektive): beim Ortsnamen ----------
-// der erste Ort beginnt schon bei „überall“, damit jeder Einschnitt lang genug steht
-const clips = sc.CLIPS.map((c, i) => { const w = words.find((x) => x.w.includes(i === 0 ? 'überall' : c.key)); return w ? +(w.t - 0.12).toFixed(3) : c.t; });
-const appEnd = lines.filter((l) => l.t >= sc.S.app[0] && l.t < sc.S.app[1]).reduce((a, l) => Math.max(a, l.end), 0);
-const clipsEnd = Math.min(sc.S.app[1] - 0.05, appEnd + 0.35);
-
 // ---------- Klänge ----------
-for (const t of clips) fx.addMono(I.noiseSweep(0.35, 6000, 1200, { q: 0.8, pink: true }), t - 0.12, 0.09);
-fx.addMono(I.noiseSweep(0.35, 1200, 6000, { q: 0.8, pink: true }), clipsEnd - 0.12, 0.07);
+// Überleitungen: Wusch bei jedem Ortswechsel (Schwenk) und beim Zurück in die Werkstatt
+for (const t of clips) fx.addMono(I.noiseSweep(0.5, 5000, 900, { q: 0.7, pink: true }), t - 0.05, 0.09);
+fx.addMono(I.noiseSweep(0.5, 900, 5000, { q: 0.7, pink: true }), clipsEnd - sc.CLIP_TR - 0.05, 0.07);
 for (const t of ev.cuts) fx.addMono(I.noiseSweep(0.45, 5000, 900, { q: 0.7, pink: true }), t - 0.1, 0.1);
 for (const [i, t] of ideas.entries()) { const x = I.marimba(m(['C5', 'E5', 'G5', 'C6'][i])); fx.addMono(x, t, 0.14, -0.2 + i * 0.13); fx.addMono(I.pop(1800 + i * 300, 40 + i), t, 0.12); verb.addMono(x, t, 0.06); }
 for (const [i, cm] of sc.COMMENTS.entries()) { fx.addMono(I.pop(2400 + i * 200, 60 + i), cm.t, 0.16, 0.2); fx.addMono(I.bell(mtof(m(['E6', 'G6', 'A6'][i])), 0.25, 1.2, 3.5), cm.t + 0.03, 0.05); }
