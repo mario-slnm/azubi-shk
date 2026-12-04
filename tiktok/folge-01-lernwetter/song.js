@@ -1,0 +1,99 @@
+// DER SOUNDTRACK — jeder Klang kommt aus einem Ereignis in score.js.   node song.js   (STEMS=1 schreibt Stems)
+// Bewusst zurückhaltend gemischt: später kommt noch die eigene Stimme (oder TikTok-Sprachausgabe) darüber.
+const path = require('path');
+const { SR, Bus, reverb, pingpong } = require('./engine/audio/dsp');
+const I = require('./engine/audio/instruments');
+const MIX = require('./engine/audio/mix');
+const { mtof } = require('./engine/music');
+const sc = require('./score');
+const { T, BEAT, DURATION, m, ev, clock } = sc;
+
+const N = Math.ceil(DURATION * SR);
+const bus = () => new Bus(N);
+const drums = bus(), bass = bus(), pad = bus(), keys = bus(), lead = bus(), brass = bus(), fx = bus();
+const verb = bus(), dly = bus();
+const pan = (x) => Math.max(-1, Math.min(1, x));
+
+// ---------- JINGLE: Nachrichten-Fanfare + Pauke, Titel stempelt ----------
+const fan = [['C4', 0, 0.5], ['G4', 0.5, 0.5], ['C5', 1, 1.2], ['E5', 2, 0.4], ['D5', 2.5, 0.4], ['G5', 3, 2.2]];
+for (const [n, b, d] of fan) {
+  const t = ev.jingle + b * BEAT;
+  const a = I.brassNote(m(n), d * BEAT, { bright: 0.9 }), lo = I.brassNote(m(n) - 12, d * BEAT, { bright: 0.7, seed: 5 });
+  brass.addStereo(a.L, a.R, t, 0.28); brass.addStereo(lo.L, lo.R, t, 0.14); verb.addStereo(a.L, a.R, t, 0.12);
+}
+drums.addMono(I.timpani(m('C2'), { decay: 1.2 }), ev.jingle, 0.6);
+drums.addMono(I.timpani(m('G1'), { decay: 1.6 }), ev.jingle + 3 * BEAT, 0.5);
+drums.addMono(I.crash(3), ev.jingle, 0.25, 0.2);
+for (let i = 0; i < 8; i++) drums.addMono(I.timpani(m('C2'), { decay: 0.3 }), T(1, 2) + i * BEAT / 4, 0.12 + i * 0.03); // Wirbel in die erste Wetterlage
+
+// ---------- Groove ab Takt 2: leichter Beat, Shaker, Clap auf 2 und 4 ----------
+const K = I.kick({ tail: 0.22 }), CL = I.clap(), HC = [I.hat(false, 11), I.hat(false, 12)], CR = I.crash(18);
+const SH = [I.shaker(1, 15), I.shaker(0.6, 16)];
+const kicks = [];
+clock.eachStep(2, 14, 16, (t, b, s) => {
+  if (s % 8 === 0) { drums.addMono(K, t, 0.65); kicks.push(t); }
+  if (s === 10) drums.addMono(K, t, 0.35);
+  if (s % 8 === 4) { drums.addMono(CL, t, 0.32); verb.addMono(CL, t, 0.15); }
+  if (s % 2 === 0) drums.addMono(SH[s % 4 === 0 ? 1 : 0], t, 0.12, 0.35);
+  if (s % 4 === 2) drums.addMono(HC[(s / 2) % 2], t, 0.1, -0.3);
+});
+for (const t of ev.cuts) { drums.addMono(CR, t, 0.22, -0.2); fx.addMono(I.noiseSweep(0.5, 6000, 900, { q: 0.7, pink: true }), t, 0.18); }
+
+// ---------- Bass ----------
+clock.eachStep(2, 14, 8, (t) => {
+  const c = sc.chordAt(t); if (!c) return;
+  const s = Math.round(clock.beatPos(t) * 2) % 8;
+  const R = c.bass + 12;
+  if (s === 0 || s === 3 || s === 4 || s === 6) bass.addMono(I.bass(s === 6 ? R + 7 : R, BEAT / 2 * (s === 0 ? 1.4 : 0.8), { sub: 0.7 }), t, 0.45);
+});
+bass.addMono(I.bass(m('C2'), 2.6, { bright: 0.3, sub: 1 }), T(14), 0.45);
+
+// ---------- Flächen ----------
+for (const c of sc.chords) {
+  for (const n of c.notes) { const { L, R } = I.padNote(n, c.t1 - c.t0 + (c.t0 >= T(14) ? 1.2 : 0.2), { cutoff: 1300, attack: 0.3, release: 1.2 }); pad.addStereo(L, R, c.t0, 0.06); }
+}
+// E-Piano-Akkorde auf den Offbeats (Moderations-Feeling)
+clock.eachStep(2, 12, 8, (t) => {
+  const s = Math.round(clock.beatPos(t) * 2) % 8;
+  if (s !== 1 && s !== 5) return;
+  const c = sc.chordAt(t); if (!c) return;
+  for (const n of c.notes) keys.addMono(I.epiano(n + 12, 0.25), t, 0.035, 0.15);
+});
+
+// ---------- HEIZUNG: Sonnenstrahlen, je einer pro Schlag, Marimba aufwärts ----------
+for (const r of sc.sunRays) { const x = I.marimba(r.midi); lead.addMono(x, r.t, 0.16, pan(-0.3 + r.i * 0.2)); verb.addMono(x, r.t, 0.1); }
+// ---------- SANITÄR: Tropfen auf jeder Achtel, Pizzicato ----------
+for (const d of sc.rain) { const x = I.pizz(d.midi); lead.addMono(x, d.t, 0.7, pan(d.x * 1.2 - 0.6)); fx.addMono(I.pop(2600 + d.x * 900, 20 + d.k), d.t + 0.05, 0.05, pan(d.x - 0.5)); }
+// ---------- KLIMA: Schneeflocken, Spieluhr ----------
+for (const f of sc.snow) { const x = I.musicBox(f.midi); keys.addMono(x, f.t, 0.09, pan(f.x * 1.2 - 0.6)); verb.addMono(x, f.t, 0.16); dly.addMono(x, f.t, 0.07); }
+// ---------- BAUTEILE: Zähler 0 → 52, Holz-Ticks, Ankunft mit Stab ----------
+for (const [i, t] of sc.count.ticks.entries()) drums.addMono(I.woodTick(1 + i * 0.07), t, 0.25, 0.2);
+{ const st = I.brassNote(m('G4'), 0.35, { stab: true }); brass.addStereo(st.L, st.R, sc.count.t1, 0.3); fx.addMono(I.pop(1200, 77), sc.count.t1, 0.2); }
+// ---------- OFFLINE: Empfangsbalken fallen (Blips abwärts), dann der Haken ----------
+for (const b of sc.bars) fx.addMono(I.pulse(b.midi, 0.12, { duty: 0.25, decay: 0.08 }), b.t, 0.5, 0.25);
+for (const [i, f] of ['C5', 'E5', 'G5', 'C6'].entries()) { const x = I.bell(mtof(m(f)), 0.9, 1.4, 3.5); keys.addMono(x, ev.offlineCheck + i * 0.04, 0.09, pan(-0.2 + i * 0.15)); }
+fx.addMono(I.pop(1500, 91), ev.offlineCheck, 0.25);
+
+// ---------- SCHLUSS: Fanfare wieder, Sonne geht auf, Logo-Glocken ----------
+for (const [n, b, d] of [['C5', 0, 0.5], ['E5', 0.5, 0.5], ['G5', 1, 1.5]]) {
+  const t = ev.sunUp + b * BEAT; const a = I.brassNote(m(n), d * BEAT); brass.addStereo(a.L, a.R, t, 0.22); verb.addStereo(a.L, a.R, t, 0.1);
+}
+fx.addMono(I.subBoom(1.2), ev.sunUp, 0.3);
+for (const [i, f] of ['G5', 'C6', 'E6', 'G6'].entries()) keys.addMono(I.bell(mtof(m(f)), 1.4, 1.6, 3.5), ev.logo + i * 0.06, 0.07, pan(-0.3 + i * 0.2));
+for (const f of ['C4', 'E4', 'G4', 'C5']) { const a = I.brassNote(m(f), BEAT * 2.5); brass.addStereo(a.L, a.R, T(14), 0.1); }
+
+// ---------- Mix ----------
+MIX.sidechain([pad, bass], kicks, { depth: 0.35 });
+const stems = {
+  drums, bass, pad, keys, lead, brass, fx,
+  verb: reverb(verb, { room: 0.8, damp: 0.4 }),
+  dly: pingpong(dly, BEAT * 0.75, 0.3, 3500),
+};
+const GAIN = { drums: 0.45, bass: 0.7, pad: 2.2, keys: 1.2, lead: 1.6, brass: 1.6, fx: 0.8, verb: 1, dly: 1 };
+const out = path.join(__dirname, 'out');
+const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
+MIX.highpass(mix, 25);
+MIX.fadeOut(mix, DURATION - 1.2, DURATION);
+const M = MIX.master(mix, parseFloat(process.env.DRIVE || '0.8'), undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : null });
+MIX.writeWav(path.join(out, 'music.wav'), mix);
+console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS at drive ${M.drive.toFixed(2)}` : ''})`);
