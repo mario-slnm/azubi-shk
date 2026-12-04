@@ -182,9 +182,9 @@
   const SK = { base: '#e3a982', light: '#f2c3a0', mid: '#d39771', dark: '#b4765a', crease: 'rgba(140,80,55,0.45)', nail: '#f4d2c2', nailTip: '#fbe9df' };
 
   // ein Finger als Kapsel von (x0,y0) nach (x1,y1) mit Breite w; Nagel am Ende, Falten an den Gelenken
-  function finger(ctx, x0, y0, x1, y1, w, { nail = true, joints = [0.45, 0.75] } = {}) {
+  function finger(ctx, x0, y0, x1, y1, w, { nail = true, joints = [0.45, 0.75], flip = false } = {}) {
     const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
-    ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang);
+    ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang); if (flip) ctx.scale(1, -1);
     // leicht verjüngt: an der Spitze 88 % breit
     const r0 = w / 2, r1 = w * 0.44;
     const path = () => {
@@ -227,26 +227,24 @@
     ctx.beginPath(); ctx.moveTo(110, 1300); ctx.bezierCurveTo(140, 1000, 200, 860, 270, hh + 230); ctx.lineTo(520, hh + 170); ctx.lineTo(640, 1300); ctx.closePath(); ctx.fill();
     ctx.fillStyle = SLEEVE_D;
     ctx.beginPath(); ctx.moveTo(150, hh + 420); ctx.bezierCurveTo(180, hh + 330, 220, hh + 260, 280, hh + 220); ctx.lineTo(520, hh + 160); ctx.lineTo(540, hh + 240); ctx.lineTo(310, hh + 300); ctx.bezierCurveTo(260, hh + 340, 230, hh + 400, 210, hh + 470); ctx.closePath(); ctx.fill();
-    // Daumen: schaut rechts an der Kante nur klein hervor (Spitze nach oben, Nagel seitlich)
-    finger(ctx, hw - 30, 40, hw + 6, -200, 76, { joints: [0.5] });
-    // Handfläche/Handgelenk: fast ganz hinter dem Handy
-    const pg = ctx.createRadialGradient(hw, hh - 80, 30, hw - 40, hh, 360);
-    pg.addColorStop(0, SK.light); pg.addColorStop(0.55, SK.base); pg.addColorStop(1, SK.mid);
+    // Handgelenk und Handballen: vom Handy schräg nach unten rechts in den Ärmel, gleichmäßig breit, weich schattiert
+    const pg = ctx.createLinearGradient(120, hh + 60, 420, hh + 20);
+    pg.addColorStop(0, SK.mid); pg.addColorStop(0.45, SK.light); pg.addColorStop(1, SK.base);
     ctx.fillStyle = pg;
     ctx.beginPath();
-    ctx.moveTo(-120, hh - 40);
-    ctx.bezierCurveTo(-60, hh + 70, 120, hh + 140, 260, hh + 230);   // unten: Handballen und Handgelenk
-    ctx.lineTo(480, hh + 170);
-    ctx.bezierCurveTo(hw + 60, hh - 10, hw + 30, 140, hw - 10, 60);   // rechts: schmaler Rand der Handfläche
-    ctx.lineTo(hw - 200, -60);
+    ctx.moveTo(-60, hh - 40);
+    ctx.bezierCurveTo(-30, hh + 60, 140, hh + 150, 260, hh + 240);   // linke Kante des Handgelenks
+    ctx.lineTo(500, hh + 175);
+    ctx.bezierCurveTo(430, hh + 120, hw + 30, hh + 20, hw + 8, hh - 120); // rechte Kante, kaum über den Handyrand
+    ctx.lineTo(hw - 60, -40);
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = SK.crease; ctx.lineWidth = 3; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(hw + 4, hh - 60); ctx.bezierCurveTo(hw + 40, hh + 10, hw + 40, hh + 70, hw + 20, hh + 130); ctx.stroke();
-    // kleiner Finger stützt das Handy unten, schaut knapp unter der Unterkante hervor (Spitze nach links)
-    finger(ctx, 120, hh + 26, -120, hh + 30, 58, { nail: false, joints: [0.4, 0.7] });
+    // kleiner Finger: Ansatz hinter dem Handy, schaut unten knapp hervor
+    finger(ctx, 150, hh - 34, -100, hh + 30, 56, { nail: false, joints: [0.42], flip: true });
+    // Daumen: nur die Kuppe mit Nagel schaut rechts aus der Kante (hell, zum Licht gedreht)
+    finger(ctx, hw - 40, 10, hw + 16, -170, 70, { joints: [], flip: true });
     // Schatten des Handys auf der Hand
-    ctx.save(); ctx.shadowColor = 'rgba(40,20,10,0.5)'; ctx.shadowBlur = 26; ctx.shadowOffsetX = 10; ctx.shadowOffsetY = 14;
-    ctx.fillStyle = 'rgba(40,20,10,0.35)'; rr(ctx, -hw + 4, -hh + 14, PH.w - 4, PH.h - 4, 72); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.shadowColor = 'rgba(40,20,10,0.45)'; ctx.shadowBlur = 22; ctx.shadowOffsetX = 8; ctx.shadowOffsetY = 12;
+    ctx.fillStyle = 'rgba(40,20,10,0.3)'; rr(ctx, -hw + 4, -hh + 14, PH.w - 4, PH.h - 4, 72); ctx.fill(); ctx.restore();
   }
 
   // Ort als Schild oben rechts (links oben steht das Senderlogo)
