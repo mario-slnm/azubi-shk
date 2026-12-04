@@ -216,42 +216,53 @@
     ctx.restore();
   }
 
+  // Offene Hand (Handinnenfläche zum Betrachter), das Handy liegt flach darauf – wie auf dem Referenzfoto:
+  // Daumen waagrecht unter der Unterkante, Finger nach oben rechts, Handfläche rechts neben dem Handy sichtbar.
   function hand(ctx) {
     const hw = PH.w / 2, hh = PH.h / 2;
-    // --- Unterarm mit Hemdärmel (von unten rechts), Falten und Knopf am Bündchen
-    const sg = ctx.createLinearGradient(80, 900, 560, 760);
-    sg.addColorStop(0, '#2a6fbe'); sg.addColorStop(0.5, SLEEVE); sg.addColorStop(1, '#174a85');
+    // --- Ärmel unten rechts
+    const sg = ctx.createLinearGradient(300, 1100, 700, 900);
+    sg.addColorStop(0, '#2a6fbe'); sg.addColorStop(0.6, SLEEVE); sg.addColorStop(1, '#174a85');
     ctx.fillStyle = sg;
-    ctx.beginPath(); ctx.moveTo(70, hh + 230); ctx.bezierCurveTo(150, hh + 150, 250, hh + 110, 330, hh + 120);
-    ctx.lineTo(780, 1100); ctx.lineTo(780, 1300); ctx.lineTo(360, 1300); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(10,40,80,0.35)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-    for (const [x0, y0, x1, y1] of [[250, 800, 340, 900], [320, 760, 430, 830], [220, 900, 300, 1040]]) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2 + 20, (y0 + y1) / 2, x1, y1); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(230, 1300); ctx.bezierCurveTo(260, 1020, 330, 900, 420, 860); ctx.lineTo(700, 760); ctx.lineTo(700, 1300); ctx.closePath(); ctx.fill();
     ctx.fillStyle = SLEEVE_D;
-    ctx.beginPath(); ctx.moveTo(60, hh + 220); ctx.bezierCurveTo(150, hh + 130, 260, hh + 90, 345, hh + 105);
-    ctx.lineTo(372, hh + 185); ctx.bezierCurveTo(290, hh + 175, 190, hh + 215, 112, hh + 300); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#e9eef5'; ctx.beginPath(); ctx.arc(300, hh + 150, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(250, 1010); ctx.bezierCurveTo(300, 900, 360, 850, 430, 830); ctx.lineTo(700, 730); ctx.lineTo(700, 820); ctx.lineTo(450, 915); ctx.bezierCurveTo(390, 940, 340, 990, 310, 1060); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e9eef5'; ctx.beginPath(); ctx.arc(520, 830, 11, 0, Math.PI * 2); ctx.fill();
 
-    // --- Handfläche/Handrücken hinter dem Handy, Handballen schaut unten heraus
-    const pg = ctx.createRadialGradient(-20, hh - 60, 40, 40, hh - 20, 330);
-    pg.addColorStop(0, SK.light); pg.addColorStop(0.55, SK.base); pg.addColorStop(1, SK.dark);
+    // --- Finger (Innenseite, ohne Nägel) nach oben rechts, teils aus dem Bild
+    const fing = [[[250, -190], [540, -640], 118], [[370, -110], [710, -530], 122], [[465, 0], [790, -340], 114], [[530, 115], [800, -110], 96]];
+    for (let i = fing.length - 1; i >= 0; i--) { const [[x0, y0], [x1, y1], w] = fing[i]; finger(ctx, x0, y0, x1, y1, w, { nail: false, joints: [0.42, 0.72] }); }
+
+    // --- Handfläche
+    const pg = ctx.createRadialGradient(330, 220, 40, 300, 260, 420);
+    pg.addColorStop(0, SK.light); pg.addColorStop(0.6, SK.base); pg.addColorStop(1, SK.mid);
     ctx.fillStyle = pg;
     ctx.beginPath();
-    ctx.moveTo(-hw + 40, hh - 360);
-    ctx.bezierCurveTo(-hw + 20, hh - 120, -hw + 40, hh + 110, -80, hh + 140);   // Kleinfinger-Ballen links unten
-    ctx.bezierCurveTo(20, hh + 170, 120, hh + 250, 200, hh + 240);              // Handgelenk
-    ctx.bezierCurveTo(300, hh + 200, 330, hh + 110, hw + 40, hh - 60);          // Daumenballen rechts
-    ctx.bezierCurveTo(hw + 70, hh - 200, hw + 20, hh - 380, hw - 40, hh - 420);
+    ctx.moveTo(-40, hh - 30);                                   // Daumenwurzel an der Unterkante
+    ctx.bezierCurveTo(60, hh + 120, 260, hh + 260, 430, hh + 230); // Handballen unten
+    ctx.bezierCurveTo(560, hh + 200, 620, 300, 600, 60);           // Kleinfinger-Seite rechts
+    ctx.bezierCurveTo(590, -120, 520, -230, 420, -260);            // Fingeransätze
+    ctx.bezierCurveTo(330, -300, 220, -290, 160, -220);
+    ctx.bezierCurveTo(100, -100, 60, 200, -40, hh - 30);
     ctx.closePath(); ctx.fill();
-    // Handlinien auf dem sichtbaren Ballen
-    ctx.strokeStyle = SK.crease; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(-60, hh + 60); ctx.quadraticCurveTo(80, hh + 120, 190, hh + 110); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(150, hh + 30); ctx.quadraticCurveTo(220, hh + 110, 210, hh + 200); ctx.stroke();
+    // Fingeransatz-Polster
+    ctx.fillStyle = 'rgba(245,200,170,0.22)';
+    for (const [x, y, r] of [[300, -200, 70], [430, -170, 66], [520, -80, 60], [570, 40, 50]]) { ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.7, -0.6, 0, Math.PI * 2); ctx.fill(); }
+    // Handlinien (Herz-, Kopf-, Lebenslinie) im sichtbaren Teil rechts vom Handy
+    ctx.strokeStyle = SK.crease; ctx.lineCap = 'round';
+    ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(hw + 10, -60); ctx.bezierCurveTo(380, -90, 480, -40, 590, 70); ctx.stroke();
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hw + 10, 80); ctx.bezierCurveTo(380, 70, 470, 120, 560, 230); ctx.stroke();
+    ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(hw + 10, 240); ctx.bezierCurveTo(340, 360, 340, 520, 300, hh + 180); ctx.stroke();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(140,80,55,0.25)';
+    for (const [x0, y0, x1, y1] of [[420, 300, 500, 420], [460, 260, 540, 330], [360, 440, 470, 520]]) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2 + 12, (y0 + y1) / 2 - 8, x1, y1); ctx.stroke(); }
 
-    // --- Daumen an der rechten Kante (seitlich gesehen, Nagel oben)
-    finger(ctx, hw - 10, hh - 80, hw + 22, hh - 360, 74, { joints: [0.5] });
+    // --- Daumen waagrecht unter der Unterkante, Spitze nach links
+    finger(ctx, 90, hh + 70, -250, hh + 70, 104, { nail: false, joints: [0.4] });
+    // Daumenballen-Wölbung
+    ctx.fillStyle = 'rgba(245,200,170,0.5)'; ctx.beginPath(); ctx.ellipse(170, hh + 90, 130, 70, -0.2, 0, Math.PI * 2); ctx.fill();
 
-    // weicher Schatten, den das Handy auf die Hand wirft
-    ctx.save(); ctx.shadowColor = 'rgba(40,20,10,0.45)'; ctx.shadowBlur = 26;
+    // Schatten, den das Handy auf die Hand wirft
+    ctx.save(); ctx.shadowColor = 'rgba(40,20,10,0.5)'; ctx.shadowBlur = 30; ctx.shadowOffsetX = 14; ctx.shadowOffsetY = 18;
     ctx.fillStyle = 'rgba(40,20,10,0.35)'; rr(ctx, -hw + 4, -hh + 14, PH.w - 4, PH.h - 4, 72); ctx.fill(); ctx.restore();
   }
 
@@ -285,7 +296,7 @@
     ctx.restore();
     // Handy mit Händen (bewegt sich etwas stärker als der Hintergrund: Nähe)
     ctx.save();
-    ctx.translate(W / 2 + sx + lerp(-60, 0, inP), 860 + sy + lerp(140, 0, inP)); ctx.rotate(-0.03 + rot);
+    ctx.translate(W / 2 - 90 + sx + lerp(-60, 0, inP), 800 + sy + lerp(140, 0, inP)); ctx.rotate(-0.03 + rot); ctx.scale(0.9, 0.9);
     hand(ctx);
     phone(ctx, t, u, img, clip.place);
     ctx.restore();
