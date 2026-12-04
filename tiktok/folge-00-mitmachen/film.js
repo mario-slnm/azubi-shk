@@ -17,7 +17,7 @@
     hairStyle: 'short', hair: '#4a3423', skin: '#E2A97E', facialHair: 'mustache',
     outfit: 'shirt', shirt: '#1f5fa8', collar: '#16477f', sleeves: 'long',
     bottoms: 'pants', pants: '#39414d', shorts: '#39414d', build: 'regular', shoes: '#2a2420',
-    headwear: 'cap', headwearColor: C.red,
+    headwear: 'cap', headwearColor: C.red, workCap: true,
   };
   globalThis.CAST = { handwerker: HANDWERKER };
 

@@ -264,5 +264,55 @@
     ctx.restore();
   }
 
+  // --------- Arbeitsmütze von vorn (ersetzt die Seiten-Kappe aus Ch.headwear) ---------
+  // Kopf-Koordinaten wie in Ch.headwear: Ursprung = Kopfmitte, Stirn ≈ y -34, Scheitel ≈ y -92
+  const shadeC = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.round(Math.min(255, v * k)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+  function workCap(ctx, col) {
+    const dark = shadeC(col, 0.78), darker = shadeC(col, 0.62), light = shadeC(col, 1.12);
+    ctx.save(); ctx.translate(0, -24); // sitzt über den Augenbrauen
+    // Krone (sechs Bahnen, von vorn: Mitte + zwei Seiten sichtbar)
+    ctx.beginPath(); ctx.moveTo(-69, -30);
+    ctx.bezierCurveTo(-72, -78, -40, -100, 0, -100);
+    ctx.bezierCurveTo(40, -100, 72, -78, 69, -30);
+    ctx.quadraticCurveTo(0, -42, -69, -30); ctx.closePath();
+    ctx.fillStyle = col; ctx.fill();
+    // Licht oben links, Schatten zu den Seiten
+    ctx.save(); ctx.clip();
+    const g = ctx.createRadialGradient(-22, -84, 4, -10, -70, 80); g.addColorStop(0, 'rgba(255,255,255,0.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(-80, -110, 160, 90);
+    ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(-80, -110, 18, 90); ctx.fillRect(62, -110, 18, 90);
+    ctx.restore();
+    // Nähte der Bahnen
+    ctx.strokeStyle = dark; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, -99); ctx.quadraticCurveTo(sx * 30, -82, sx * 34, -38); ctx.stroke(); }
+    ctx.setLineDash([4, 5]); ctx.lineWidth = 1.6; ctx.strokeStyle = light;
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 5, -97); ctx.quadraticCurveTo(sx * 35, -80, sx * 40, -38); ctx.stroke(); }
+    ctx.setLineDash([]);
+    // Luftlöcher + Knopf oben
+    ctx.fillStyle = darker; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * 46, -74, 3.2, 2.6, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = dark; ctx.beginPath(); ctx.ellipse(0, -99, 9, 5, 0, 0, Math.PI * 2); ctx.fill();
+    // Aufnäher vorn: kleines SHK-Logo
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-25, -74, 50, 26, 7); ctx.fill();
+    ctx.font = `900 19px Inter`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    [['S', '#e2412f', -13], ['H', '#1f78d1', 0], ['K', '#1aa3a3', 13]].forEach(([c, f, x]) => { ctx.fillStyle = f; ctx.fillText(c, x, -60); });
+    // Schattenkante auf der Stirn unter dem Schirm
+    ctx.fillStyle = 'rgba(60,25,10,0.18)'; ctx.beginPath(); ctx.ellipse(0, -22, 56, 9, 0, 0, Math.PI * 2); ctx.fill();
+    // Schirm: zeigt zum Betrachter, leicht gewölbt; Oberseite + dunklere Kante
+    ctx.beginPath(); ctx.moveTo(-74, -34);
+    ctx.quadraticCurveTo(0, -46, 74, -34);
+    ctx.quadraticCurveTo(80, -24, 66, -18);
+    ctx.quadraticCurveTo(0, -4, -66, -18);
+    ctx.quadraticCurveTo(-80, -24, -74, -34); ctx.closePath();
+    ctx.fillStyle = dark; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-70, -22); ctx.quadraticCurveTo(0, -6, 70, -22); ctx.quadraticCurveTo(0, -12, -70, -22);
+    ctx.fillStyle = darker; ctx.fill();
+    // Steppnähte auf dem Schirm
+    ctx.strokeStyle = light; ctx.lineWidth = 1.5; ctx.setLineDash([4, 5]);
+    for (const k of [0, 1]) { ctx.beginPath(); ctx.moveTo(-60 + k * 6, -27 + k * 3); ctx.quadraticCurveTo(0, -14 + k * 3, 60 - k * 6, -27 + k * 3); ctx.stroke(); }
+    ctx.restore();
+  }
+  const baseHeadwear = Ch.headwear;
+  Ch.headwear = (ctx, st, seed) => (st && st.headwear === 'cap' && st.workCap ? workCap(ctx, st.headwearColor || '#e2412f') : baseHeadwear(ctx, st, seed));
+
   globalThis.Handwerker = { draw, COL };
 })();
