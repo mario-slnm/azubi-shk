@@ -1,6 +1,11 @@
 // DER SOUNDTRACK — jeder Klang kommt aus einem Ereignis in score.js.   node song.js   (STEMS=1 schreibt Stems)
 // Bewusst zurückhaltend gemischt: später kommt noch die eigene Stimme (oder TikTok-Sprachausgabe) darüber.
 const path = require('path');
+const fs = require('fs');
+// Stimme: Piper mit dem deutschen Modell "Thorsten" (voices/, siehe README). length_scale 0.9 = etwas flotter.
+if (!process.env.PIPER_MODEL) process.env.PIPER_MODEL = path.join(__dirname, 'voices', 'de_DE-thorsten-high.onnx');
+if (!fs.existsSync(process.env.PIPER_MODEL)) console.warn('Stimmmodell fehlt: ' + process.env.PIPER_MODEL + ' (siehe README) – Sprecher bleibt stumm');
+const Voice = require('./engine/audio/voice');
 const { SR, Bus, reverb, pingpong } = require('./engine/audio/dsp');
 const I = require('./engine/audio/instruments');
 const MIX = require('./engine/audio/mix');
@@ -82,15 +87,35 @@ fx.addMono(I.subBoom(1.2), ev.sunUp, 0.3);
 for (const [i, f] of ['G5', 'C6', 'E6', 'G6'].entries()) keys.addMono(I.bell(mtof(m(f)), 1.4, 1.6, 3.5), ev.logo + i * 0.06, 0.07, pan(-0.3 + i * 0.2));
 for (const f of ['C4', 'E4', 'G4', 'C5']) { const a = I.brassNote(m(f), BEAT * 2.5); brass.addStereo(a.L, a.R, T(14), 0.1); }
 
+// ---------- SPRECHER: Zeile A kurz nach dem Taktstrich, Zeile B direkt danach ----------
+const outDir = path.join(__dirname, 'out');
+const ENGINE = fs.existsSync(process.env.PIPER_MODEL) ? 'piper' : 'none';
+// 1. Durchgang: Länge jeder Zeile messen (wird zwischengespeichert)
+const sayA = (v) => v.sayA || v.a, sayB = (v) => v.sayB || v.b;
+const probe = Voice.speak(sc.VO.flatMap((v) => [{ at: 0, text: sayA(v) }, { at: 0, text: sayB(v) }]), { out: outDir, engine: ENGINE, save: false });
+const durOf = (text) => { const l = probe.lines.find((x) => x.text === text.replace(/\s+/g, ' ').trim()) || probe.lines.find((x) => x.text.startsWith(text.slice(0, 12))); return l ? l.end - l.t : 2.5; };
+const lines = [];
+for (const v of sc.VO) {
+  const a = sc.VO_START(v.bar), b = a + durOf(sayA(v)) + sc.VO_GAP, end = b + durOf(sayB(v));
+  const limit = v.bar >= 12 ? DURATION - 1.2 : T(v.bar + 2) - 0.05;
+  if (end > limit) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${end.toFixed(2)}s, Abschnitt endet ${limit.toFixed(2)}s`);
+  lines.push({ at: a, text: sayA(v), who: 'mod', ...(v.sayA ? { display: v.a } : {}) }, { at: b, text: sayB(v), who: 'mod', ...(v.sayB ? { display: v.b } : {}) });
+}
+// 2. Durchgang: platzieren, out/voice.json schreiben (Wortzeiten + Mundbewegung)
+const VOX = Voice.speak(lines, { out: outDir, engine: ENGINE, length: DURATION });
+const voice = new Bus(N); VOX.bus.mixInto ? VOX.bus.mixInto(voice, 1) : null;
+console.log(`Sprecher: ${VOX.engine}, ${lines.length} Zeilen, letzte endet bei ${VOX.lines[VOX.lines.length - 1].end.toFixed(2)}s`);
+
 // ---------- Mix ----------
 MIX.sidechain([pad, bass], kicks, { depth: 0.35 });
+MIX.duck([drums, bass, pad, keys, lead, brass, fx, verb, dly], voice, { depth: 0.5, attack: 0.02, release: 0.35, threshold: 0.03 });
 const stems = {
-  drums, bass, pad, keys, lead, brass, fx,
+  voice, drums, bass, pad, keys, lead, brass, fx,
   verb: reverb(verb, { room: 0.8, damp: 0.4 }),
   dly: pingpong(dly, BEAT * 0.75, 0.3, 3500),
 };
-const GAIN = { drums: 0.45, bass: 0.7, pad: 2.2, keys: 1.2, lead: 1.6, brass: 1.6, fx: 0.8, verb: 1, dly: 1 };
-const out = path.join(__dirname, 'out');
+const GAIN = { voice: 2.2, drums: 0.45, bass: 0.7, pad: 2.2, keys: 1.2, lead: 1.6, brass: 1.6, fx: 0.8, verb: 1, dly: 1 };
+const out = outDir;
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
 MIX.highpass(mix, 25);
 MIX.fadeOut(mix, DURATION - 1.2, DURATION);

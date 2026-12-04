@@ -22,14 +22,16 @@
   const IMGS = {};
   const NAMES = ['heizung', 'heizung-merk', 'sanitaer', 'sanitaer-merk', 'klima', 'klima-merk', 'bauteile', 'bauteile-detail'];
   let icon = null;
+  let VOX = null, SUBS = S.subtitles; // aus out/voice.json (song.js), sonst Ersatz-Untertitel
 
   // ---------- Hilfen ----------
   const screenAt = (t) => { let s = S.SCREENS[0]; for (const x of S.SCREENS) if (t >= x.t) s = x; return s; };
-  const lineAt = (t) => S.subtitles.find((l) => t >= l.t && t < l.end);
+  const lineAt = (t) => SUBS.find((l) => t >= l.t && t < l.end);
   const hop = (t, amp) => (t >= T(2) && t < T(14) ? amp * Math.abs(Math.sin(Math.PI * clock.phase(t))) : 0);
 
-  // Mund: ohne Sprachausgabe eine gleichmäßige "Sprech"-Bewegung während jeder Zeile
+  // Mund: echte Lippenbewegung aus der Stimme; ohne Stimme eine gleichmäßige "Sprech"-Bewegung
   function mouthAt(t) {
+    if (VOX && VOX.engine !== 'none') return Subs.mouth(VOX, t, 'mod');
     const l = lineAt(t);
     if (!l) return { open: 0, wide: 0.5, talking: false };
     const k = (t - l.t) * 7.5;
@@ -314,6 +316,8 @@
     async init() {
       for (const n of NAMES) IMGS[n] = await Studio.loadImage(`assets/${n}.png`);
       icon = await Studio.loadImage('assets/icon.png');
+      VOX = await Studio.loadJSON('out/voice.json');
+      if (VOX && VOX.lines && VOX.lines.length) SUBS = Subs.fromVoice(VOX, { maxWords: 7, hold: 0.3 });
     },
     draw(ctx, t) {
       studio(ctx, t);
@@ -322,7 +326,7 @@
       presenter(ctx, t);
       lowerThird(ctx, t);
       stationBug(ctx, t);
-      Subs.draw(ctx, t, S.subtitles, { style: 'box', size: 54, y: 1462, maxW: SAFE.w * 0.98 });
+      Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1462, maxW: SAFE.w * 0.98 });
     },
     post: { paper: 0, vignette: 0.35, grain: 0.03 },
     fadeOut: 0.8,

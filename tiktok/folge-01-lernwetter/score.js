@@ -13,11 +13,11 @@
   const STYLE = 'flat';
   const [W, H] = U.formatSize(FORMAT);
   const SAFE = U.safeArea(W, H);
-  const clock = makeClock({ bpm: 100, offset: 0.3 });
+  const clock = makeClock({ bpm: 88, offset: 0.3 });
   const { T, BEAT, BAR } = clock;
-  const DURATION = T(14) + 0.8; // ≈ 34.7 s
+  const DURATION = T(14) + 1.0; // ≈ 39.5 s
 
-  // Abschnitte = Wetterlagen, je 2 Takte (4,8 s)
+  // Abschnitte = Wetterlagen, je 2 Takte (5,45 s)
   const S = {
     intro: [0, T(2)], heizung: [T(2), T(4)], sanitaer: [T(4), T(6)], klima: [T(6), T(8)],
     bauteile: [T(8), T(10)], offline: [T(10), T(12)], outro: [T(12), DURATION],
@@ -86,23 +86,26 @@
   const count = { t0: T(8, 0), t1: T(8, 3), ticks: [0, 1, 2, 3, 4, 5].map((i) => T(8, i * 0.5)) };
   const bars = [0, 1, 2, 3].map((i) => ({ i, t: T(10, i), midi: m(['A5', 'F5', 'D5', 'A4'][i]) })); // Empfangsbalken fallen weg
 
-  // Sprechertext (der Moderator). t/end = wann die Zeile gesprochen wird → Untertitel + Mund
-  const subtitles = [
-    { t: T(0, 1), end: T(1, 0), text: 'Guten Abend und willkommen zum Lernwetter' },
-    { t: T(1, 0.2), end: T(2, 0), text: 'für alle Azubis in Sanitär, Heizung, Klima!' },
-    { t: T(2, 0.5), end: T(3, 0), text: "Im Bereich Heizung wird's richtig warm:" },
-    { t: T(3, 0.2), end: T(4, 0), text: 'Wärmeerzeuger, Heizkreis, Sicherheit und mehr.' },
-    { t: T(4, 0.5), end: T(5, 0), text: "Bei Sanitär bleibt's nass:" },
-    { t: T(5, 0.2), end: T(6, 0), text: 'Trinkwasser, Abwasser und Sanitärobjekte.' },
-    { t: T(6, 0.5), end: T(7, 0), text: "Im Klima-Gebiet wird's kühl:" },
-    { t: T(7, 0.2), end: T(8, 0), text: 'Lüftung, Split-Geräte und der Kältekreis.' },
-    { t: T(8, 0.5), end: T(9, 0), text: 'Dazu 52 Bauteile zum Nachschlagen,' },
-    { t: T(9, 0.2), end: T(10, 0), text: 'mit Suche und Filter für jede Baustelle.' },
-    { t: T(10, 0.5), end: T(11, 0), text: 'Kein Netz im Keller? Kein Problem:' },
-    { t: T(11, 0.2), end: T(12, 0), text: 'Die App läuft auch offline.' },
-    { t: T(12, 0.5), end: T(13, 0), text: 'Aussichten für deine Prüfung: sonnig!' },
-    { t: T(13, 0.2), end: T(14, 0), text: 'Azubi SHK – Link in der Bio.' },
+  // Sprechertext (der Moderator): je Wetterlage zwei Zeilen. song.js spricht sie mit Piper (Stimme Thorsten):
+  // Zeile A startet kurz nach dem Taktstrich, Zeile B direkt nach A. Die echten Zeiten (Wörter + Mund)
+  // landen in out/voice.json, das film.js für Untertitel und Lippen liest.
+  const VO = [
+    { bar: 0, a: 'Guten Abend und willkommen zum Lernwetter', b: 'für alle Azubis in Sanitär, Heizung, Klima!' },
+    // sayA/sayB: so wird gesprochen, wenn es anders klingen soll als der Untertitel
+    { bar: 2, a: "Im Bereich Heizung wird's richtig warm:", b: 'Wärmeerzeuger, Heizkreis, Sicherheit und mehr.' },
+    { bar: 4, a: "Bei Sanitär bleibt's nass:", b: 'Trinkwasser, Abwasser und Sanitärobjekte.' },
+    { bar: 6, a: "Im Klima-Gebiet wird's kühl:", b: 'Lüftung, Split-Geräte und der Kältekreis.' },
+    { bar: 8, a: 'Dazu 52 Bauteile zum Nachschlagen,', b: 'mit Suche und Filter für jede Baustelle.' },
+    { bar: 10, a: 'Kein Netz im Keller? Kein Problem:', b: 'Die App läuft auch offline.' },
+    { bar: 12, a: 'Aussichten für deine Prüfung: sonnig!', b: 'Azubi SHK – Link in der Bio.', sayB: 'Azubi, Es Ha Ka. Link in der Bio.' },
   ];
+  const VO_START = (bar) => T(bar, bar === 0 ? 0.5 : 0.25); // kurz nach dem Taktstrich (im Intro nach dem Stempel)
+  const VO_GAP = 0.18;                                    // Atempause zwischen A und B
+  // Ersatz-Untertitel, falls noch keine Stimme erzeugt wurde
+  const subtitles = VO.flatMap((v) => [
+    { t: VO_START(v.bar), end: T(v.bar + 1, 0), text: v.a },
+    { t: T(v.bar + 1, 0.2), end: T(v.bar + 2, 0), text: v.b },
+  ]);
 
   const markers = {
     jingle: { t: ev.jingle, sync: 'a' },
@@ -119,7 +122,7 @@
 
   const SCORE = {
     FPS, FORMAT, STYLE, W, H, SAFE, DURATION, clock, T, BEAT, BAR, S, ORDER, sectionAt, SCREENS, LOWER, m,
-    chords, chordAt, ev, sunRays, rain, snow, count, bars, subtitles, markers,
+    chords, chordAt, ev, sunRays, rain, snow, count, bars, subtitles, VO, VO_START, VO_GAP, markers,
   };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();

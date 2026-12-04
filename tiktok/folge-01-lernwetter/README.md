@@ -1,9 +1,10 @@
-# Folge 01 – Das SHK-Lernwetter (TikTok, 9:16, ca. 35 s)
+# Folge 01 – Das SHK-Lernwetter (TikTok, 9:16, ca. 39 s)
 
 Ein Handwerker moderiert wie beim Wetterbericht im Studio. Versetzt hinter ihm steht eine Videowand mit der Azubi-SHK-App.
 Heizung = sonnig, Sanitär = Regen, Klima = Frost, dazu 52 Bauteile, Offline-Modus und „Prüfung: sonnig“.
 
 Gebaut mit dem Animation-Studio-Skill: Bild und Musik werden komplett im Code erzeugt, ohne npm-Pakete.
+Der Moderator spricht mit der deutschen Piper-Stimme „Thorsten“. Mund und Untertitel folgen der Stimme, die Musik wird unter der Sprache leiser.
 
 ## Dateien
 - `score.js`: Zeitplan (Abschnitte, Sprechertext, Ereignisse). Gilt für Musik und Bild.
@@ -11,18 +12,26 @@ Gebaut mit dem Animation-Studio-Skill: Bild und Musik werden komplett im Code er
 - `song.js`: Musik (Fanfare, Groove, Klänge für Sonne, Regen und Schnee)
 - `assets/`: Screenshots der App (Version 20) + App-Icon
 - `screenshots.js`: erzeugt die Screenshots neu aus `../../index.html` (Playwright)
-- `Sprechertext.txt`: Text mit Zeitmarken zum Einsprechen
+- `Sprechertext.txt`: der gesprochene Text mit Zeitmarken
+- `voices/`: Stimmmodell (die `.onnx`-Datei ist 114 MB groß und nicht eingecheckt, siehe unten)
 
 ## Video neu erzeugen
-Voraussetzungen: Node 22+, ffmpeg, Chrome/Chromium.
+Voraussetzungen: Node 22+, ffmpeg, Chrome/Chromium, Piper (`pip install piper-tts`) und das Stimmmodell:
+
+```bash
+cd tiktok/folge-01-lernwetter/voices
+curl -L -O https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
+# die eingecheckte .onnx.json gehört dazu (length_scale 0.9 = etwas flotter gesprochen)
+```
 
 ```bash
 cd tiktok/folge-01-lernwetter
-node song.js                    # Musik    -> out/music.wav
+LUFS=-14 node song.js           # Stimme + Musik -> out/music.wav, out/voice.json
 node engine/render.js video     # Bild     -> out/video.mp4 (dauert ein paar Minuten)
 node engine/render.js mux       # fertig   -> out/folge-01-lernwetter.mp4
 node engine/render.js verify    # Ton/Bild synchron prüfen
 ```
 
-Das Video enthält noch keine Stimme. Den Sprechertext in TikTok selbst einsprechen oder per Text-zu-Sprache einfügen.
+Texte ändern: in `score.js` unter `VO` (`sayA`/`sayB` = abweichende Aussprache, z. B. „Es Ha Ka“ für SHK).
+Ohne Stimmmodell läuft alles weiter, der Moderator bleibt dann aber stumm.
 `out/` wird nicht eingecheckt.
