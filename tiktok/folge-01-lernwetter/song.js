@@ -87,24 +87,56 @@ fx.addMono(I.subBoom(1.2), ev.sunUp, 0.3);
 for (const [i, f] of ['G5', 'C6', 'E6', 'G6'].entries()) keys.addMono(I.bell(mtof(m(f)), 1.4, 1.6, 3.5), ev.logo + i * 0.06, 0.07, pan(-0.3 + i * 0.2));
 for (const f of ['C4', 'E4', 'G4', 'C5']) { const a = I.brassNote(m(f), BEAT * 2.5); brass.addStereo(a.L, a.R, T(14), 0.1); }
 
-// ---------- SPRECHER: Zeile A kurz nach dem Taktstrich, Zeile B direkt danach ----------
+// ---------- SPRECHER ----------
+// Vorrang: die ElevenLabs-Aufnahme (voices/elevenlabs/, erzeugt mit `node elevenlabs.js`). Sonst Piper.
 const outDir = path.join(__dirname, 'out');
-const ENGINE = fs.existsSync(process.env.PIPER_MODEL) ? 'piper' : 'none';
-// 1. Durchgang: Länge jeder Zeile messen (wird zwischengespeichert)
-const sayA = (v) => v.sayA || v.a, sayB = (v) => v.sayB || v.b;
-const probe = Voice.speak(sc.VO.flatMap((v) => [{ at: 0, text: sayA(v) }, { at: 0, text: sayB(v) }]), { out: outDir, engine: ENGINE, save: false });
-const durOf = (text) => { const l = probe.lines.find((x) => x.text === text.replace(/\s+/g, ' ').trim()) || probe.lines.find((x) => x.text.startsWith(text.slice(0, 12))); return l ? l.end - l.t : 2.5; };
-const lines = [];
-for (const v of sc.VO) {
-  const a = sc.VO_START(v.bar), b = a + durOf(sayA(v)) + sc.VO_GAP, end = b + durOf(sayB(v));
-  const limit = v.bar >= 12 ? DURATION - 1.2 : T(v.bar + 2) - 0.05;
-  if (end > limit) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${end.toFixed(2)}s, Abschnitt endet ${limit.toFixed(2)}s`);
-  lines.push({ at: a, text: sayA(v), who: 'mod', ...(v.sayA ? { display: v.a } : {}) }, { at: b, text: sayB(v), who: 'mod', ...(v.sayB ? { display: v.b } : {}) });
+const TAKE = path.join(__dirname, 'voices', 'elevenlabs', 'take.json');
+const voice = new Bus(N);
+let VOX;
+if (fs.existsSync(TAKE)) {
+  // Je Wetterlage beide Zeilen als ein Block aus der Aufnahme (die natürliche Pause dazwischen bleibt),
+  // Start kurz nach dem Taktstrich. Wortzeiten kommen aus den Zeitmarken je Buchstabe.
+  const tk = JSON.parse(fs.readFileSync(TAKE, 'utf8'));
+  const src = Voice.decode(path.join(path.dirname(TAKE), 'take.mp3'));
+  let s2 = 0, c = 0; for (let i = 0; i < src.length; i++) if (Math.abs(src[i]) > 0.01) { s2 += src[i] * src[i]; c++; }
+  const g = Math.min(6, 0.12 / Math.sqrt(s2 / Math.max(1, c))); // gleiche Sprachlautstärke wie bei Piper
+  const PRE = 0.06, POST = 0.15, lines = [];
+  for (const v of sc.VO) {
+    const A = tk.lines.find((l) => l.bar === v.bar && l.slot === 'a'), B = tk.lines.find((l) => l.bar === v.bar && l.slot === 'b');
+    const from = Math.max(0, A.t - PRE), to = Math.min(src.length / SR, B.end + POST);
+    const at = sc.VO_START(v.bar), shift = at - from;
+    const limit = v.bar >= 12 ? DURATION - 1.2 : T(v.bar + 2) - 0.05;
+    if (at + (to - from) > limit) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${(at + to - from).toFixed(2)}s, Abschnitt endet ${limit.toFixed(2)}s`);
+    const seg = src.slice(Math.round(from * SR), Math.round(to * SR));
+    for (let i = 0; i < 240 && i < seg.length; i++) { seg[i] *= i / 240; seg[seg.length - 1 - i] *= i / 240; } // 5 ms Blenden
+    voice.addMono(seg.map((x) => x * g), at, 1);
+    for (const l of [A, B]) lines.push({
+      t: +(l.t + shift).toFixed(3), end: +(l.end + shift).toFixed(3), text: l.say, who: 'mod',
+      ...(l.say !== l.display ? { display: l.display } : {}),
+      words: l.words.map((w) => ({ w: w.w, t: +(w.t + shift).toFixed(3), end: +(w.end + shift).toFixed(3) })),
+    });
+  }
+  VOX = { engine: 'elevenlabs', voice: tk.voice, model: tk.model, lines, mouth: Voice.mouthTrack(voice, 30) };
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'voice.json'), JSON.stringify(VOX));
+} else {
+  const ENGINE = fs.existsSync(process.env.PIPER_MODEL) ? 'piper' : 'none';
+  // 1. Durchgang: Länge jeder Zeile messen (wird zwischengespeichert)
+  const sayA = (v) => v.sayA || v.a, sayB = (v) => v.sayB || v.b;
+  const probe = Voice.speak(sc.VO.flatMap((v) => [{ at: 0, text: sayA(v) }, { at: 0, text: sayB(v) }]), { out: outDir, engine: ENGINE, save: false });
+  const durOf = (text) => { const l = probe.lines.find((x) => x.text === text.replace(/\s+/g, ' ').trim()) || probe.lines.find((x) => x.text.startsWith(text.slice(0, 12))); return l ? l.end - l.t : 2.5; };
+  const lines = [];
+  for (const v of sc.VO) {
+    const a = sc.VO_START(v.bar), b = a + durOf(sayA(v)) + sc.VO_GAP, end = b + durOf(sayB(v));
+    const limit = v.bar >= 12 ? DURATION - 1.2 : T(v.bar + 2) - 0.05;
+    if (end > limit) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${end.toFixed(2)}s, Abschnitt endet ${limit.toFixed(2)}s`);
+    lines.push({ at: a, text: sayA(v), who: 'mod', ...(v.sayA ? { display: v.a } : {}) }, { at: b, text: sayB(v), who: 'mod', ...(v.sayB ? { display: v.b } : {}) });
+  }
+  // 2. Durchgang: platzieren, out/voice.json schreiben (Wortzeiten + Mundbewegung)
+  VOX = Voice.speak(lines, { out: outDir, engine: ENGINE, length: DURATION });
+  VOX.bus.mixInto(voice, 1);
 }
-// 2. Durchgang: platzieren, out/voice.json schreiben (Wortzeiten + Mundbewegung)
-const VOX = Voice.speak(lines, { out: outDir, engine: ENGINE, length: DURATION });
-const voice = new Bus(N); VOX.bus.mixInto ? VOX.bus.mixInto(voice, 1) : null;
-console.log(`Sprecher: ${VOX.engine}, ${lines.length} Zeilen, letzte endet bei ${VOX.lines[VOX.lines.length - 1].end.toFixed(2)}s`);
+console.log(`Sprecher: ${VOX.engine}, ${VOX.lines.length} Zeilen, letzte endet bei ${VOX.lines[VOX.lines.length - 1].end.toFixed(2)}s`);
 
 // ---------- Mix ----------
 MIX.sidechain([pad, bass], kicks, { depth: 0.35 });

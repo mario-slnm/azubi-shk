@@ -1,0 +1,560 @@
+{
+ "voice": "TX3LPaxmHKxFdv7VOQHJ",
+ "model": "eleven_v3",
+ "text": "[cheerful] Guten Abend und willkommen zum Lernwetter für alle Azubis in Sanitär, Heizung, Klima!\n\n[excited] Im Bereich Heizung wird's richtig warm: Wärmeerzeuger, Heizkreis, Sicherheit und mehr.\n\n[playfully] Bei Sanitär bleibt's nass: Trinkwasser, Abwasser und Sanitärobjekte.\n\n[cheerful] Im Klima-Gebiet wird's kühl: Lüftung, Split-Geräte und der Kältekreis.\n\n[excited] Dazu 52 Bauteile zum Nachschlagen, mit Suche und Filter für jede Baustelle.\n\n[curious] Kein Netz im Keller? Kein Problem: [confident] Die App läuft auch offline.\n\n[excited] Aussichten für deine Prüfung: sonnig! [cheerful] Azubi, Es Ha Ka. Link in der Bio.",
+ "lines": [
+  {
+   "bar": 0,
+   "slot": "a",
+   "say": "Guten Abend und willkommen zum Lernwetter",
+   "display": "Guten Abend und willkommen zum Lernwetter",
+   "from": 11,
+   "to": 52,
+   "t": 0.26,
+   "end": 2.24,
+   "words": [
+    {
+     "w": "Guten",
+     "t": 0.26,
+     "end": 0.32
+    },
+    {
+     "w": "Abend",
+     "t": 0.427,
+     "end": 0.8
+    },
+    {
+     "w": "und",
+     "t": 0.84,
+     "end": 0.96
+    },
+    {
+     "w": "willkommen",
+     "t": 1.008,
+     "end": 1.44
+    },
+    {
+     "w": "zum",
+     "t": 1.5,
+     "end": 1.68
+    },
+    {
+     "w": "Lernwetter",
+     "t": 1.72,
+     "end": 2.24
+    }
+   ]
+  },
+  {
+   "bar": 0,
+   "slot": "b",
+   "say": "für alle Azubis in Sanitär, Heizung, Klima!",
+   "display": "für alle Azubis in Sanitär, Heizung, Klima!",
+   "from": 53,
+   "to": 96,
+   "t": 2.32,
+   "end": 5.44,
+   "words": [
+    {
+     "w": "für",
+     "t": 2.32,
+     "end": 2.56
+    },
+    {
+     "w": "alle",
+     "t": 2.608,
+     "end": 2.8
+    },
+    {
+     "w": "Azubis",
+     "t": 2.88,
+     "end": 3.44
+    },
+    {
+     "w": "in",
+     "t": 3.52,
+     "end": 3.68
+    },
+    {
+     "w": "Sanitär,",
+     "t": 3.74,
+     "end": 4.44
+    },
+    {
+     "w": "Heizung,",
+     "t": 4.48,
+     "end": 4.88
+    },
+    {
+     "w": "Klima!",
+     "t": 4.92,
+     "end": 5.44
+    }
+   ]
+  },
+  {
+   "bar": 2,
+   "slot": "a",
+   "say": "Im Bereich Heizung wird's richtig warm:",
+   "display": "Im Bereich Heizung wird's richtig warm:",
+   "from": 108,
+   "to": 147,
+   "t": 6.112,
+   "end": 8.565,
+   "words": [
+    {
+     "w": "Im",
+     "t": 6.112,
+     "end": 6.165
+    },
+    {
+     "w": "Bereich",
+     "t": 6.195,
+     "end": 6.405
+    },
+    {
+     "w": "Heizung",
+     "t": 6.458,
+     "end": 6.885
+    },
+    {
+     "w": "wird's",
+     "t": 6.917,
+     "end": 7.125
+    },
+    {
+     "w": "richtig",
+     "t": 7.195,
+     "end": 7.685
+    },
+    {
+     "w": "warm:",
+     "t": 7.765,
+     "end": 8.565
+    }
+   ]
+  },
+  {
+   "bar": 2,
+   "slot": "b",
+   "say": "Wärmeerzeuger, Heizkreis, Sicherheit und mehr.",
+   "display": "Wärmeerzeuger, Heizkreis, Sicherheit und mehr.",
+   "from": 148,
+   "to": 194,
+   "t": 8.605,
+   "end": 11.605,
+   "words": [
+    {
+     "w": "Wärmeerzeuger,",
+     "t": 8.605,
+     "end": 9.605
+    },
+    {
+     "w": "Heizkreis,",
+     "t": 9.632,
+     "end": 10.405
+    },
+    {
+     "w": "Sicherheit",
+     "t": 10.451,
+     "end": 10.965
+    },
+    {
+     "w": "und",
+     "t": 11.045,
+     "end": 11.285
+    },
+    {
+     "w": "mehr.",
+     "t": 11.333,
+     "end": 11.605
+    }
+   ]
+  },
+  {
+   "bar": 4,
+   "slot": "a",
+   "say": "Bei Sanitär bleibt's nass:",
+   "display": "Bei Sanitär bleibt's nass:",
+   "from": 208,
+   "to": 234,
+   "t": 12.55,
+   "end": 13.925,
+   "words": [
+    {
+     "w": "Bei",
+     "t": 12.55,
+     "end": 12.565
+    },
+    {
+     "w": "Sanitär",
+     "t": 12.625,
+     "end": 13.125
+    },
+    {
+     "w": "bleibt's",
+     "t": 13.159,
+     "end": 13.525
+    },
+    {
+     "w": "nass:",
+     "t": 13.565,
+     "end": 13.925
+    }
+   ]
+  },
+  {
+   "bar": 4,
+   "slot": "b",
+   "say": "Trinkwasser, Abwasser und Sanitärobjekte.",
+   "display": "Trinkwasser, Abwasser und Sanitärobjekte.",
+   "from": 235,
+   "to": 276,
+   "t": 14.085,
+   "end": 16.965,
+   "words": [
+    {
+     "w": "Trinkwasser,",
+     "t": 14.085,
+     "end": 15.045
+    },
+    {
+     "w": "Abwasser",
+     "t": 15.152,
+     "end": 15.685
+    },
+    {
+     "w": "und",
+     "t": 15.745,
+     "end": 15.925
+    },
+    {
+     "w": "Sanitärobjekte.",
+     "t": 15.985,
+     "end": 16.965
+    }
+   ]
+  },
+  {
+   "bar": 6,
+   "slot": "a",
+   "say": "Im Klima-Gebiet wird's kühl:",
+   "display": "Im Klima-Gebiet wird's kühl:",
+   "from": 289,
+   "to": 317,
+   "t": 17.994,
+   "end": 19.525,
+   "words": [
+    {
+     "w": "Im",
+     "t": 17.994,
+     "end": 18.005
+    },
+    {
+     "w": "Klima-Gebiet",
+     "t": 18.085,
+     "end": 18.645
+    },
+    {
+     "w": "wird's",
+     "t": 18.693,
+     "end": 18.965
+    },
+    {
+     "w": "kühl:",
+     "t": 19.072,
+     "end": 19.525
+    }
+   ]
+  },
+  {
+   "bar": 6,
+   "slot": "b",
+   "say": "Lüftung, Split-Geräte und der Kältekreis.",
+   "display": "Lüftung, Split-Geräte und der Kältekreis.",
+   "from": 318,
+   "to": 359,
+   "t": 19.845,
+   "end": 22.885,
+   "words": [
+    {
+     "w": "Lüftung,",
+     "t": 19.845,
+     "end": 20.725
+    },
+    {
+     "w": "Split-Geräte",
+     "t": 20.778,
+     "end": 21.605
+    },
+    {
+     "w": "und",
+     "t": 21.665,
+     "end": 21.845
+    },
+    {
+     "w": "der",
+     "t": 21.885,
+     "end": 22.005
+    },
+    {
+     "w": "Kältekreis.",
+     "t": 22.085,
+     "end": 22.885
+    }
+   ]
+  },
+  {
+   "bar": 8,
+   "slot": "a",
+   "say": "Dazu 52 Bauteile zum Nachschlagen,",
+   "display": "Dazu 52 Bauteile zum Nachschlagen,",
+   "from": 371,
+   "to": 405,
+   "t": 23.915,
+   "end": 26.885,
+   "words": [
+    {
+     "w": "Dazu",
+     "t": 23.915,
+     "end": 24.325
+    },
+    {
+     "w": "52",
+     "t": 24.565,
+     "end": 25.365
+    },
+    {
+     "w": "Bauteile",
+     "t": 25.418,
+     "end": 25.845
+    },
+    {
+     "w": "zum",
+     "t": 25.885,
+     "end": 26.005
+    },
+    {
+     "w": "Nachschlagen,",
+     "t": 26.053,
+     "end": 26.885
+    }
+   ]
+  },
+  {
+   "bar": 8,
+   "slot": "b",
+   "say": "mit Suche und Filter für jede Baustelle.",
+   "display": "mit Suche und Filter für jede Baustelle.",
+   "from": 406,
+   "to": 446,
+   "t": 26.945,
+   "end": 29.578,
+   "words": [
+    {
+     "w": "mit",
+     "t": 26.945,
+     "end": 27.125
+    },
+    {
+     "w": "Suche",
+     "t": 27.192,
+     "end": 27.525
+    },
+    {
+     "w": "und",
+     "t": 27.545,
+     "end": 27.605
+    },
+    {
+     "w": "Filter",
+     "t": 27.674,
+     "end": 28.085
+    },
+    {
+     "w": "für",
+     "t": 28.145,
+     "end": 28.325
+    },
+    {
+     "w": "jede",
+     "t": 28.373,
+     "end": 28.565
+    },
+    {
+     "w": "Baustelle.",
+     "t": 28.618,
+     "end": 29.578
+    }
+   ]
+  },
+  {
+   "bar": 10,
+   "slot": "a",
+   "say": "Kein Netz im Keller? Kein Problem:",
+   "display": "Kein Netz im Keller? Kein Problem:",
+   "from": 458,
+   "to": 492,
+   "t": 30.378,
+   "end": 32.485,
+   "words": [
+    {
+     "w": "Kein",
+     "t": 30.378,
+     "end": 30.405
+    },
+    {
+     "w": "Netz",
+     "t": 30.469,
+     "end": 30.725
+    },
+    {
+     "w": "im",
+     "t": 30.752,
+     "end": 30.805
+    },
+    {
+     "w": "Keller?",
+     "t": 30.862,
+     "end": 31.285
+    },
+    {
+     "w": "Kein",
+     "t": 31.472,
+     "end": 31.925
+    },
+    {
+     "w": "Problem:",
+     "t": 31.985,
+     "end": 32.485
+    }
+   ]
+  },
+  {
+   "bar": 10,
+   "slot": "b",
+   "say": "Die App läuft auch offline.",
+   "display": "Die App läuft auch offline.",
+   "from": 505,
+   "to": 532,
+   "t": 32.95,
+   "end": 34.485,
+   "words": [
+    {
+     "w": "Die",
+     "t": 32.95,
+     "end": 32.965
+    },
+    {
+     "w": "App",
+     "t": 33.025,
+     "end": 33.205
+    },
+    {
+     "w": "läuft",
+     "t": 33.285,
+     "end": 33.605
+    },
+    {
+     "w": "auch",
+     "t": 33.653,
+     "end": 33.845
+    },
+    {
+     "w": "offline.",
+     "t": 33.915,
+     "end": 34.485
+    }
+   ]
+  },
+  {
+   "bar": 12,
+   "slot": "a",
+   "say": "Aussichten für deine Prüfung: sonnig!",
+   "display": "Aussichten für deine Prüfung: sonnig!",
+   "from": 544,
+   "to": 581,
+   "t": 35.797,
+   "end": 38.645,
+   "words": [
+    {
+     "w": "Aussichten",
+     "t": 35.797,
+     "end": 36.085
+    },
+    {
+     "w": "für",
+     "t": 36.125,
+     "end": 36.245
+    },
+    {
+     "w": "deine",
+     "t": 36.272,
+     "end": 36.405
+    },
+    {
+     "w": "Prüfung:",
+     "t": 36.485,
+     "end": 37.125
+    },
+    {
+     "w": "sonnig!",
+     "t": 37.285,
+     "end": 38.645
+    }
+   ]
+  },
+  {
+   "bar": 12,
+   "slot": "b",
+   "say": "Azubi, Es Ha Ka. Link in der Bio.",
+   "display": "Azubi SHK – Link in der Bio.",
+   "from": 593,
+   "to": 626,
+   "t": 39.264,
+   "end": 42.405,
+   "words": [
+    {
+     "w": "Azubi,",
+     "t": 39.264,
+     "end": 40.005
+    },
+    {
+     "w": "Es",
+     "t": 40.112,
+     "end": 40.325
+    },
+    {
+     "w": "Ha",
+     "t": 40.458,
+     "end": 40.725
+    },
+    {
+     "w": "Ka.",
+     "t": 40.832,
+     "end": 41.125
+    },
+    {
+     "w": "Link",
+     "t": 41.269,
+     "end": 41.845
+    },
+    {
+     "w": "in",
+     "t": 41.898,
+     "end": 42.005
+    },
+    {
+     "w": "der",
+     "t": 42.025,
+     "end": 42.085
+    },
+    {
+     "w": "Bio.",
+     "t": 42.165,
+     "end": 42.405
+    }
+   ]
+  }
+ ]
+}

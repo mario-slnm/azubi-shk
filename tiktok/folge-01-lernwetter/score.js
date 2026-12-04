@@ -13,11 +13,11 @@
   const STYLE = 'flat';
   const [W, H] = U.formatSize(FORMAT);
   const SAFE = U.safeArea(W, H);
-  const clock = makeClock({ bpm: 88, offset: 0.3 });
+  const clock = makeClock({ bpm: 80, offset: 0.3 });
   const { T, BEAT, BAR } = clock;
-  const DURATION = T(14) + 1.0; // ≈ 39.5 s
+  const DURATION = T(14) + 2.2; // ≈ 44.5 s
 
-  // Abschnitte = Wetterlagen, je 2 Takte (5,45 s)
+  // Abschnitte = Wetterlagen, je 2 Takte (6 s)
   const S = {
     intro: [0, T(2)], heizung: [T(2), T(4)], sanitaer: [T(4), T(6)], klima: [T(6), T(8)],
     bauteile: [T(8), T(10)], offline: [T(10), T(12)], outro: [T(12), DURATION],
@@ -99,7 +99,7 @@
     { bar: 10, a: 'Kein Netz im Keller? Kein Problem:', b: 'Die App läuft auch offline.' },
     { bar: 12, a: 'Aussichten für deine Prüfung: sonnig!', b: 'Azubi SHK – Link in der Bio.', sayB: 'Azubi, Es Ha Ka. Link in der Bio.' },
   ];
-  const VO_START = (bar) => T(bar, bar === 0 ? 0.5 : 0.25); // kurz nach dem Taktstrich (im Intro nach dem Stempel)
+  const VO_START = (bar) => T(bar, bar === 0 ? 0.5 : 0.12); // kurz nach dem Taktstrich (im Intro nach dem Stempel)
   const VO_GAP = 0.18;                                    // Atempause zwischen A und B
   // Ersatz-Untertitel, falls noch keine Stimme erzeugt wurde
   const subtitles = VO.flatMap((v) => [
