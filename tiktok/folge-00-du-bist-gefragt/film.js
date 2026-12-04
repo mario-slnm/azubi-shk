@@ -73,6 +73,62 @@
     return a;
   }
 
+  // ---------- Mimik: stufenlose Gesichtsausdrücke, an den gesprochenen Wörtern verankert ----------
+  // Jeder Schlüssel-Ausdruck gilt ab dem Wort; dazwischen wird in 0,35 s weich übergeblendet.
+  // raise/tilt/l/r = Augenbrauen, smile = Mundwinkel, squint = Lachaugen, blush = rote Wangen, tiltHead = Kopfneigung
+  const NEUTRAL = { raise: 1, tilt: 0, l: 0, r: 0, smile: 0.55, squint: 0, blush: 0, tiltHead: 0 };
+  let FACE_KEYS = null, FACE_EVENTS = null;
+  function buildFace() {
+    const w = (re, fb) => wordT(re, fb);
+    const B = S.B;
+    FACE_KEYS = [
+      [0, { raise: 2, smile: 0.7 }],
+      [w(/Servus/, 0.7), { raise: 8, smile: 1, squint: 0.4, blush: 0.25 }],
+      [w(/lernst/, 1.6), { raise: 3, l: 7, smile: 0.5, tiltHead: 0.06 }],          // fragend: eine Braue hoch
+      [w(/^Dann/, 3.4), { raise: 2, smile: 0.85, squint: 0.2 }],
+      [T(B.app), { raise: 4, smile: 0.9, blush: 0.2 }],                              // stolz auf die App
+      [w(/überall/, T(B.app + 1, 2)), { raise: 2, r: 9, smile: 0.75, squint: 0.35, tiltHead: -0.05 }], // verschmitzt
+      [T(B.ziel), { raise: 1, tilt: -0.5, smile: 0.65 }],                            // warm, freundlich
+      [w(/echt/, T(B.ziel + 1, 2)), { raise: 0, tilt: 0.8, smile: 0.35 }],          // entschlossen
+      [w(/jetzt/, T(B.ideen, 0.5)), { raise: 7, smile: 0.7 }],
+      [w(/fehlt/, T(B.ideen, 2)), { raise: 3, l: 10, tilt: 0, smile: 0.25, tiltHead: 0.09 }], // neugierig
+      [w(/Berichtsheft/, T(B.ideen + 1)), { raise: 6, smile: 0.7 }],
+      [w(/Rohrdimensionen/, T(B.ideen + 1, 2)), { raise: 4, r: 5, smile: 0.6, tiltHead: -0.05 }],
+      [w(/Quiz/, T(B.ideen + 2)), { raise: 6, smile: 0.9, squint: 0.3 }],
+      [T(B.abstimmen), { raise: 6, smile: 0.95, squint: 0.2 }],
+      [w(/meisten/, T(B.abstimmen + 1)), { raise: 10, smile: 0.6 }],                // große Augen
+      [w(/Nächstes/, T(B.abstimmen + 1, 2)), { raise: 3, tilt: 0.4, smile: 0.8 }],
+      [S.ev.crown, { raise: 7, smile: 1, squint: 0.5, blush: 0.45 }],
+      [T(B.outro), { raise: 3, smile: 1, squint: 0.3, blush: 0.25 }],
+      [w(/wächst/, T(B.outro + 1)), { raise: 5, smile: 1, squint: 0.4 }],
+      [w(/mitgebaut/, T(B.outro + 2)), { raise: 4, smile: 1, squint: 0.5, blush: 0.35 }],
+    ].map(([t, f]) => [t, Object.assign({}, NEUTRAL, f)]).sort((a, b) => a[0] - b[0]);
+    // kurze Ereignisse: Lachaugen, große Augen, Zwinkern
+    FACE_EVENTS = [
+      { t: w(/Servus/, 0.7), d: 0.6, eyes: 'happy' },
+      { t: w(/dich/, 4.4) + 0.1, d: 0.45, wink: 1 },
+      { t: w(/Klo/, T(B.app + 2)) + 0.05, d: 0.55, eyes: 'happy' },
+      { t: w(/meisten/, T(B.abstimmen + 1)), d: 0.7, eyes: 'wide' },
+      { t: w(/Quiz/, T(B.ideen + 2)) + 0.3, d: 0.4, wink: 1 },
+      { t: S.ev.crown, d: 0.9, eyes: 'happy' },
+      { t: w(/mitgebaut/, T(B.outro + 2)) + 0.5, d: 0.5, wink: 1 },
+    ];
+  }
+  function faceAt(t) {
+    if (!FACE_KEYS) buildFace();
+    const K = FACE_KEYS;
+    let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++;
+    const cur = K[i][1], prev = i > 0 ? K[i - 1][1] : cur;
+    const k = ease.inOutCubic(clamp((t - K[i][0]) / 0.35));
+    const f = {}; for (const key of Object.keys(NEUTRAL)) f[key] = lerp(prev[key], cur[key], k);
+    // kleines Brauenheben auf betonten (langen) Wörtern, wie beim echten Sprechen
+    if (VOX && VOX.lines) for (const l of VOX.lines) if (t >= l.t - 0.1 && t < l.end + 0.2) for (const wd of l.words || []) {
+      if (wd.w.replace(/[^\wäöüÄÖÜß]/g, '').length >= 6) f.raise += 3 * Math.max(0, 1 - Math.abs(t - wd.t - 0.08) / 0.18);
+    }
+    for (const e of FACE_EVENTS) if (t >= e.t && t < e.t + e.d) { if (e.eyes) f.eyes = e.eyes; if (e.wink) f.wink = 1; }
+    return f;
+  }
+
   const WALL = { w: 600, h: 1000 };
   function drawShot(ctx, name, t, t0) {
     const img = IMGS[name]; if (!img) return;
@@ -646,11 +702,15 @@
     const s = (feet.y - head.y) / FIG_H;
     const bl = armBlend(t);
     const y = feet.y - wk.bob * 7 * s;
+    const fc = faceAt(t);
+    const soft = (v) => 6 * Math.tanh(v / 6); // Brauen nicht unter den Mützenschirm schieben
     const opts = {
       t, x: feet.x, y, s, pose: 'stand', from: bl.from, mix: bl.mix, walk: wk.walk, walkAmt: wk.amt, style: HANDWERKER, seed: 300,
       gesture: a.gesture, crossArms: a.crossArms, look: a.look, lookY: a.lookY || 0,
-      eyes: a.eyes, brows: a.brows, blink: (t % 3.7) < 0.12 ? 1 : 0,
-      mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.015 * Math.sin(t * 0.9),
+      eyes: fc.eyes || a.eyes, brows: { raise: soft(fc.raise + (a.brows === 'up' ? 6 : 0)), tilt: fc.tilt, l: soft(fc.l), r: soft(fc.r) },
+      wink: fc.wink || 0, squint: fc.squint, smileAmt: fc.smile, blush: fc.blush,
+      blink: fc.wink ? 0 : (t % 3.7) < 0.12 ? 1 : 0,
+      mouth: mo.talking ? mo : fc.smile > 0.95 ? 'grin' : fc.smile < 0.3 ? 'flat' : a.mouthIdle, headRot: 0.015 * Math.sin(t * 0.9) + fc.tiltHead,
     };
     globalThis.Handwerker.draw(ctx, opts);
   }

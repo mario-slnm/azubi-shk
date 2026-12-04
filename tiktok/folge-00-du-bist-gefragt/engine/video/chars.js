@@ -193,6 +193,7 @@
     const {
       x, y, s = 1, sx = 1, sy = 1, rot = 0, pose = 'sit', headRot = 0, headX = 0, headY = 0,
       eyes = 'normal', look = 0, lookY = 0, blink = 0, brows = 'neutral', mouth = 'smile',
+      wink = 0, squint = 0, smileAmt = 0.5,
       handL, handR, knee = [0, 0], pillow = 0, blanket = false, sweat = 0, blush = 0, seed = 300,
       shadow = true, legBend = 0, jersey = true, scarf = false, crossArms = false,
       gesture = null, walk = 0,
@@ -530,24 +531,29 @@
       G.poly(ctx, [[-28, 34], [-16, 26], [-2, 30], [2, 30], [16, 26], [28, 34], [16, 38], [0, 34], [-16, 38]], { fill: st.hair, lw: 2.5, seed: seed + 120, step: 8 });
     }
     // brows
-    const bl = { neutral: [0, 0], worried: [8, -6], up: [-6, -6], determined: [-8, 5] }[brows] || [0, 0];
+    // brows: Name ('up', 'worried' …) oder stufenlos { raise, tilt (+ böse/entschlossen, − weich/traurig), l, r (einzeln heben) }
+    const bo = brows && typeof brows === 'object' ? brows : null;
+    const bl = bo ? [0, 0] : ({ neutral: [0, 0], worried: [8, -6], up: [-6, -6], determined: [-8, 5] }[brows] || [0, 0]);
     for (const sd of [-1, 1]) {
-      const inner = [sd * 12 + look * 8, -32 - bl[0] + (brows === 'up' ? -6 : 0)];
-      const outer = [sd * 42 + look * 8, -30 - bl[1] + (brows === 'up' ? -6 : 0)];
+      const lift = bo ? (bo.raise || 0) + (sd < 0 ? bo.l || 0 : bo.r || 0) : 0, tilt = bo ? bo.tilt || 0 : 0;
+      const inner = [sd * 12 + look * 8, -32 - bl[0] + (brows === 'up' ? -6 : 0) - lift + tilt * 7];
+      const outer = [sd * 42 + look * 8, -30 - bl[1] + (brows === 'up' ? -6 : 0) - lift * 0.8 - tilt * 3];
       G.line(ctx, [inner, outer], { lw: 7, seed: seed + 27 + sd, color: st.hair });
     }
     // eyes
     for (const sd of [-1, 1]) {
       const cx = sd * 26 + look * 10, cy = -6 + lookY * 6;
-      if (eyes === 'happy') G.line(ctx, [[cx - 11, cy + 5], [cx, cy - 7], [cx + 11, cy + 5]], { lw: 5, seed: seed + 29 + sd });
+      if (sd > 0 && wink > 0.5) G.line(ctx, [[cx - 12, cy + 2], [cx, cy + 6], [cx + 12, cy + 1]], { lw: 5, seed: seed + 29 + sd }); // Zwinkern
+      else if (eyes === 'happy') G.line(ctx, [[cx - 11, cy + 5], [cx, cy - 7], [cx + 11, cy + 5]], { lw: 5, seed: seed + 29 + sd });
       else if (eyes === 'closed' || eyes === 'sleep') G.line(ctx, [[cx - 11, cy], [cx, cy + 7], [cx + 11, cy]], { lw: 4.5, seed: seed + 31 + sd });
       else {
         const wide = eyes === 'wide';
-        const w = wide ? 17 : 12, h = (wide ? 22 : 16) * (1 - blink * 0.9);
+        const w = wide ? 17 : 12, h = (wide ? 22 : 16) * (1 - blink * 0.9) * (1 - 0.45 * squint);
         if (wide) G.ellipse(ctx, cx, cy, w + 5, h / 2 + 6, { fill: '#FFFFFF', lw: 3, seed: seed + 33 + sd });
         ctx.fillStyle = C.ink;
         ctx.beginPath(); ctx.ellipse(cx, cy, w / 2, Math.max(1.5, h / 2), 0, 0, Math.PI * 2); ctx.fill();
         if (h > 6) { ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(cx - w * 0.18, cy - h * 0.2, wide ? 3.2 : 2.4, 0, Math.PI * 2); ctx.fill(); }
+        if (squint > 0.25) G.line(ctx, [[cx - 10, cy + 7], [cx, cy + 4], [cx + 10, cy + 7]], { lw: 3, seed: seed + 35 + sd, color: st.skinDark }); // Lachfalte unterm Auge
       }
     }
     // glasses: bold = big rectangular optical frames with thick rims (the Beckham look)
@@ -604,11 +610,13 @@
     // mouth (an object { open, wide, talking } from Subs.mouth lip-syncs it)
     if (mouth && typeof mouth === 'object') {
       const op = Math.max(0, Math.min(1, mouth.open || 0)), wd = mouth.wide ?? 0.5;
-      if (!mouth.talking || op < 0.08) G.line(ctx, [[mx - 14, my - 2], [mx, my + 3], [mx + 14, my - 2]], { lw: 4.5, seed: seed + 39 });
+      const sm = Math.max(0, Math.min(1, smileAmt));
+      if (!mouth.talking || op < 0.08) G.line(ctx, [[mx - 14 - sm * 3, my - 2 - sm * 4], [mx, my + 3 + sm * 2], [mx + 14 + sm * 3, my - 2 - sm * 4]], { lw: 4.5, seed: seed + 39 });
       else {
-        const ww = 9 + wd * 12 + op * 4, hh = 3 + op * 15;
+        const ww = 9 + wd * 12 + op * 4 + sm * 3, hh = 3 + op * 15;
         G.ellipse(ctx, mx, my + 2, ww, hh, { fill: '#3A1D1A', lw: 3.5, seed: seed + 40, amp: 0.6 });
         if (op > 0.45) { ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(mx, my + 2 - hh * 0.62, ww * 0.62, hh * 0.22, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        if (sm > 0.35) for (const sd of [-1, 1]) G.line(ctx, [[mx + sd * (ww - 1), my + 1], [mx + sd * (ww + 4), my - 3 - sm * 4]], { lw: 3.5, seed: seed + 43 + sd }); // Mundwinkel hoch
       }
     } else if (mouth === 'flat') G.line(ctx, [[mx - 14, my], [mx + 14, my]], { lw: 4.5, seed: seed + 37 });
     else if (mouth === 'smirk') G.line(ctx, [[mx - 15, my + 1], [mx + 2, my + 4], [mx + 18, my - 7]], { lw: 4.5, seed: seed + 42 });
