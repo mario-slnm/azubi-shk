@@ -227,8 +227,8 @@
     ctx.beginPath(); ctx.moveTo(110, 1300); ctx.bezierCurveTo(140, 1000, 200, 860, 270, hh + 230); ctx.lineTo(520, hh + 170); ctx.lineTo(640, 1300); ctx.closePath(); ctx.fill();
     ctx.fillStyle = SLEEVE_D;
     ctx.beginPath(); ctx.moveTo(150, hh + 420); ctx.bezierCurveTo(180, hh + 330, 220, hh + 260, 280, hh + 220); ctx.lineTo(520, hh + 160); ctx.lineTo(540, hh + 240); ctx.lineTo(310, hh + 300); ctx.bezierCurveTo(260, hh + 340, 230, hh + 400, 210, hh + 470); ctx.closePath(); ctx.fill();
-    // Fingerspitzen schauen rechts nur knapp hervor
-    for (const [y, w, out] of [[-300, 78, 46], [-200, 82, 54], [-100, 78, 48], [-6, 66, 34]]) finger(ctx, hw - 140, y + 16, hw + out, y, w, { nail: false, joints: [0.55] });
+    // Daumen: schaut rechts an der Kante nur klein hervor (Spitze nach oben, Nagel seitlich)
+    finger(ctx, hw - 30, 40, hw + 6, -200, 76, { joints: [0.5] });
     // Handfläche/Handgelenk: fast ganz hinter dem Handy
     const pg = ctx.createRadialGradient(hw, hh - 80, 30, hw - 40, hh, 360);
     pg.addColorStop(0, SK.light); pg.addColorStop(0.55, SK.base); pg.addColorStop(1, SK.mid);
@@ -237,13 +237,13 @@
     ctx.moveTo(-120, hh - 40);
     ctx.bezierCurveTo(-60, hh + 70, 120, hh + 140, 260, hh + 230);   // unten: Handballen und Handgelenk
     ctx.lineTo(480, hh + 170);
-    ctx.bezierCurveTo(hw + 90, hh - 10, hw + 70, 120, hw + 40, 40);   // rechts: schmaler Rand der Handfläche
+    ctx.bezierCurveTo(hw + 60, hh - 10, hw + 30, 140, hw - 10, 60);   // rechts: schmaler Rand der Handfläche
     ctx.lineTo(hw - 200, -60);
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle = SK.crease; ctx.lineWidth = 3; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(hw + 4, hh - 60); ctx.bezierCurveTo(hw + 40, hh + 10, hw + 40, hh + 70, hw + 20, hh + 130); ctx.stroke();
-    // Daumen knapp unter der Unterkante, Spitze nach links
-    finger(ctx, 80, hh + 40, -170, hh + 44, 86, { nail: false, joints: [0.45] });
+    // kleiner Finger stützt das Handy unten, schaut knapp unter der Unterkante hervor (Spitze nach links)
+    finger(ctx, 120, hh + 26, -120, hh + 30, 58, { nail: false, joints: [0.4, 0.7] });
     // Schatten des Handys auf der Hand
     ctx.save(); ctx.shadowColor = 'rgba(40,20,10,0.5)'; ctx.shadowBlur = 26; ctx.shadowOffsetX = 10; ctx.shadowOffsetY = 14;
     ctx.fillStyle = 'rgba(40,20,10,0.35)'; rr(ctx, -hw + 4, -hh + 14, PH.w - 4, PH.h - 4, 72); ctx.fill(); ctx.restore();
