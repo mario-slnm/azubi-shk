@@ -1,6 +1,6 @@
 /* Azubi SHK: offline verfügbar. Seite zuerst aus dem Netz (damit Updates
    ankommen), sonst aus dem Speicher. Bilder und Schriften aus dem Speicher. */
-var CACHE='azshk-v21';
+var CACHE='azshk-v22';
 var CORE=['./','index.html','manifest.webmanifest','apple-touch-icon.png?v=15','icon-192.png?v=15','icon-512.png?v=15'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}));
