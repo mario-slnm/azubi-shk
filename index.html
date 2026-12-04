@@ -9,10 +9,10 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2027">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="20">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
+<meta name="app-version" content="21">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=21">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=21">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=21">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Azubi SHK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,10 +127,10 @@ tr:last-child td{border-bottom:0}
 /* Menüleiste: schwebende Glas-Pille */
 nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
 @media(min-width:700px){nav.tabbar{--px:max(calc(50% - 240px),22px)}}
-nav.tabbar::before{content:"";position:absolute;z-index:-1;left:var(--px);right:var(--px);top:-5px;bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 11px));border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(40,46,56,.55));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),inset 0 -1px 0 light-dark(rgba(0,0,0,.05),rgba(0,0,0,.25)),0 8px 24px rgba(0,0,0,.18)}
+nav.tabbar::before{content:"";position:absolute;z-index:-2;left:var(--px);right:var(--px);top:-5px;bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 11px));border-radius:999px;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.42),rgba(255,255,255,.10)) 0%,light-dark(rgba(255,255,255,.16),rgba(255,255,255,.03)) 55%,light-dark(rgba(255,255,255,.30),rgba(255,255,255,.06)) 100%),light-dark(rgba(245,248,252,.22),rgba(30,36,46,.38));-webkit-backdrop-filter:blur(22px) saturate(230%) brightness(1.06);backdrop-filter:blur(22px) saturate(230%) brightness(1.06);border:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.16));box-shadow:inset 0 1.5px 1px light-dark(rgba(255,255,255,1),rgba(255,255,255,.35)),inset 0 -1.5px 1px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08)),inset 0 0 18px light-dark(rgba(255,255,255,.35),rgba(255,255,255,.05)),inset 0 -10px 18px -12px light-dark(rgba(0,40,90,.12),rgba(0,0,0,.4)),0 10px 30px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.08)}nav.tabbar::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:calc(var(--px) + 18px);right:calc(var(--px) + 18px);top:-4px;height:45%;border-radius:999px 999px 60% 60%/999px 999px 100% 100%;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12)),rgba(255,255,255,0));opacity:.8}nav.tabbar .lens{position:absolute;z-index:-1;top:0;left:0;height:46px;width:0;border-radius:999px;pointer-events:none;background:radial-gradient(120% 90% at 50% 0%,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),light-dark(rgba(255,255,255,.45),rgba(255,255,255,.07)) 70%);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.22));box-shadow:inset 0 1px 1px light-dark(#fff,rgba(255,255,255,.4)),inset 0 -2px 4px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.3)),0 4px 14px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.3,1.5,.5,1),width .5s cubic-bezier(.3,1.5,.5,1),opacity .2s;opacity:0}nav.tabbar .lens.on{opacity:1}nav.tabbar.press .lens{transform:var(--lt) scale(1.08,.94)!important}
 nav.tabbar button{all:unset;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:2px 0;border-radius:999px;font:600 11px Barlow,sans-serif;color:light-dark(#3a3f47,#d5d8dd);transition:background .15s,color .15s}
 nav.tabbar button svg{width:22px;height:22px}
-nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.2)),0 2px 8px rgba(0,0,0,.1)}
+nav.tabbar button[aria-selected=true]{color:var(--rd);font-weight:700}nav.tabbar button svg{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}nav.tabbar button:active svg{transform:scale(.86)}
 @media(min-width:700px){nav.tabbar button{min-height:50px;font-size:12.5px}nav.tabbar button svg{width:24px;height:24px}}
 /* Einstellungen */
 .sheet{position:fixed;inset:0;z-index:60;display:none}.sheet.on{display:block}
@@ -171,7 +171,7 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 .hero.db{background:linear-gradient(135deg,#6b4bd6,#1f78d1)}
 </style></head><body>
 <div id="scroller">
-<header><img src="apple-touch-icon.png?v=15" alt=""><h1>Azubi SHK<small id="sub">Heizung</small></h1>
+<header><img src="apple-touch-icon.png?v=21" alt=""><h1>Azubi SHK<small id="sub">Heizung</small></h1>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </header>
 <main>
@@ -213,7 +213,7 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 </section>
 </main>
 </div>
-<nav class="tabbar" role="tablist">
+<nav class="tabbar" role="tablist"><span class="lens" aria-hidden="true"></span>
 <button role="tab" data-t="heizung" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3 5 5 5 9.5a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3.5 2.5 3.5 0-3-1.5-5 0-8z"/></svg><span>Heizung</span></button>
 <button role="tab" data-t="sanitaer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Sanitär</span></button>
 <button role="tab" data-t="klima" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg><span>Klima</span></button>
@@ -222,10 +222,10 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 <div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="pn">
 <div class="grab"></div><h3>Einstellungen</h3>
 <div class="sr"><span>Aussehen</span><div class="seg" id="sThem"><button data-v="auto">Auto</button><button data-v="light">Hell</button><button data-v="dark">Dunkel</button></div></div>
-<a class="act" href="AzubiSHK.mobileconfig?v=16">iPhone-Profil laden (Vollbild-App)<span>›</span></a>
+<a class="act" href="AzubiSHK.mobileconfig?v=21">iPhone-Profil laden (Vollbild-App)<span>›</span></a>
 <button class="act" id="sShare">App teilen<span>›</span></button>
 <p class="small" id="sMsg" style="margin:12px 2px 0"></p>
-<p class="small" style="margin:6px 2px 0">Version 20</p>
+<p class="small" style="margin:6px 2px 0">Version 21</p>
 </div></div>
 <script>
 (function(){
@@ -233,8 +233,11 @@ html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,b
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var LS={get:function(k,d){try{var v=localStorage.getItem('azshk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('azshk_'+k,JSON.stringify(v))}catch(e){}}};
 var SUBS={heizung:'Heizung',sanitaer:'Sanitär',klima:'Klima',bauteile:'Bauteile'};
-function tab(t){if(!SUBS[t])t='heizung';$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});$$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});$('#sub').textContent=SUBS[t];LS.set('tab',t);document.getElementById('scroller').scrollTop=0}
+function tab(t){if(!SUBS[t])t='heizung';$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});$$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});$('#sub').textContent=SUBS[t];LS.set('tab',t);document.getElementById('scroller').scrollTop=0;lens()}
 $$('nav.tabbar button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+function lens(){var n=$('nav.tabbar'),l=n&&n.querySelector('.lens'),b=n&&n.querySelector('button[aria-selected=true]');if(!l||!b)return;var t='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';l.style.setProperty('--lt',t);l.style.transform=t;l.style.width=b.offsetWidth+'px';l.style.height=b.offsetHeight+'px';l.classList.add('on')}
+addEventListener('resize',lens);(function(){var n=$('nav.tabbar');n.addEventListener('pointerdown',function(){n.classList.add('press')});['pointerup','pointercancel','pointerleave'].forEach(function(e){n.addEventListener(e,function(){n.classList.remove('press')})})})();
+
 function theme(v){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);$$('#sThem button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});LS.set('theme',v)}
 $$('#sThem button').forEach(function(b){b.onclick=function(){theme(b.dataset.v)}});
 function sheet(on){$('#sheet').classList.toggle('on',on);$('#sMsg').textContent=''}
@@ -361,7 +364,7 @@ draw();
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand bleibt */
-(function(){var V='20',busy=false;
+(function(){var V='21',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='azshk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
