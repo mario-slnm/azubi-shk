@@ -9,11 +9,11 @@ Abgestimmt wird in den Kommentaren: Die Idee mit den meisten Likes kommt als Nä
 | Takt | Abschnitt | Gesprochen |
 |---|---|---|
 | 0 | Auftritt | „Servus! Du lernst Anlagenmechaniker SHK? Dann bau ich gerade was für dich.“ |
-| 2 | Die App | „Das ist Azubi SHK, deine Lern-App für Heizung, Sanitär und Klima. Du kannst sie überall nutzen: auf dem Klo, im Keller oder im Flugzeug.“ – dazu drei POV-Einschnitte à 3 Sekunden mit Schwenk-Überleitung: Blick aufs eigene Handy mit der App (Sanitär, Heizung-Merkwissen, Klima) |
-| 7 | Wofür? | „Sie soll dir im Betrieb, in der Schule und vor der Prüfung echt weiterhelfen.“ |
-| 9 | Ideen | „Und jetzt kommst du: Was fehlt dir noch? Ein Berichtsheft-Helfer? Rohrdimensionen auf einen Blick? Ein Prüfungs-Quiz?“ |
-| 12 | Abstimmen | „Schreib's in die Kommentare! Was die meisten Likes bekommt, baue ich als Nächstes ein.“ |
-| 14 | Schluss | „Folg mir und schau zu, wie die App wächst. Azubi SHK – von Azubis mitgebaut.“ |
+| 2 | Die App | „Das ist Azubi SHK, deine Lern-App für Heizung, Sanitär und Klima. Du kannst sie überall nutzen: auf dem Klo, im Keller oder im Flugzeug.“ – dazu drei POV-Einschnitte: Blick aufs eigene Handy mit der App (Sanitär, Heizung-Merkwissen, Klima) |
+| 5 | Wofür? | „Sie soll dir im Betrieb, in der Schule und vor der Prüfung echt weiterhelfen.“ |
+| 7 | Ideen | „Und jetzt kommst du: Was fehlt dir noch? Ein Berichtsheft-Helfer? Rohrdimensionen auf einen Blick? Ein Prüfungs-Quiz?“ |
+| 10 | Abstimmen | „Schreib's in die Kommentare! Was die meisten Likes bekommt, baue ich als Nächstes ein.“ |
+| 12 | Schluss | „Folg mir und schau zu, wie die App wächst. Azubi SHK – von Azubis mitgebaut.“ |
 
 Die Kommentare im Video (azubi_tim, lena.shk, maxi_heizung) sind **Beispiele**, die zeigen, wie das Abstimmen
 funktioniert; im Video steht deshalb kein „echt“ daneben. Wer es ganz sauber will, ersetzt sie nach den ersten

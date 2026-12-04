@@ -17,7 +17,7 @@
   const { T, BEAT, BAR } = clock;
 
   // Abschnitte (Takte)
-  const B = { intro: 0, app: 2, ziel: 7, ideen: 9, abstimmen: 12, outro: 14, end: 16 };
+  const B = { intro: 0, app: 2, ziel: 5, ideen: 7, abstimmen: 10, outro: 12, end: 14 };
   const DURATION = T(B.end) + 2.2;
   const ORDER = ['intro', 'app', 'ziel', 'ideen', 'abstimmen', 'outro'];
   const S = {};
@@ -61,13 +61,11 @@
   ];
   const crown = T(B.abstimmen + 1, 2);
   // Einschnitte aus der Ich-Perspektive: Blick aufs eigene Handy mit der App, je Ort ein anderer Bereich.
-  // Jeder Ort steht CLIP_DUR Sekunden; der erste beginnt bei „überall“ (Zeit aus voice.json, sonst Ersatzzeit hier),
-  // die Sätze „im Keller“ / „oder im Flugzeug“ setzt song.js jeweils kurz nach dem Wechsel ein.
-  const CLIP_DUR = 3, CLIP_TR = 0.5; // Dauer je Ort, Dauer der Überleitung
+  // Start = wenn das Stichwort gesprochen wird (Zeit aus voice.json, sonst Ersatzzeit hier).
   const CLIPS = [
     { key: 'Klo', place: 'klo', label: 'Auf dem Klo', img: 'sanitaer', t: T(B.app + 1, 3) },
-    { key: 'Keller', place: 'keller', label: 'Im Keller', img: 'heizung-merk', t: T(B.app + 1, 3) + CLIP_DUR },
-    { key: 'Flugzeug', place: 'flugzeug', label: 'Im Flugzeug', img: 'klima', t: T(B.app + 1, 3) + 2 * CLIP_DUR },
+    { key: 'Keller', place: 'keller', label: 'Im Keller', img: 'heizung-merk', t: T(B.app + 2, 0) },
+    { key: 'Flugzeug', place: 'flugzeug', label: 'Im Flugzeug', img: 'klima', t: T(B.app + 2, 1) },
   ];
 
   const ev = {
@@ -103,7 +101,7 @@
 
   const SCORE = {
     FPS, FORMAT, STYLE, W, H, SAFE, DURATION, clock, T, BEAT, BAR, B, S, ORDER, sectionAt, SCREENS, LOWER, m,
-    IDEAS, COMMENTS, CLIPS, CLIP_DUR, CLIP_TR, ev, subtitles, VO, VO_START, VO_GAP, VO_END, markers,
+    IDEAS, COMMENTS, CLIPS, ev, subtitles, VO, VO_START, VO_GAP, VO_END, markers,
   };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();

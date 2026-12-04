@@ -658,19 +658,12 @@
   // ---------- POV-Einschnitte: Handy auf dem Klo, im Keller, im Flugzeug (pov.js) ----------
   function clipAt(t) {
     const c = VOX && VOX.cues && VOX.cues.clips ? VOX.cues.clips : S.CLIPS.map((x) => x.t);
-    const end = VOX && VOX.cues && VOX.cues.clipsEnd ? VOX.cues.clipsEnd : c[c.length - 1] + S.CLIP_DUR;
-    if (t < c[0] || t >= end) return null;
-    let i = 0; while (i + 1 < c.length && t >= c[i + 1]) i++;
-    const clip = S.CLIPS[i], prev = i > 0 ? S.CLIPS[i - 1] : null;
-    return { clip, prev, t0: c[i], t1: i + 1 < c.length ? c[i + 1] : end, img: IMGS[clip.img], prevImg: prev ? IMGS[prev.img] : null, start: c[0], end };
-  }
-
-  // Werkstatt (3D) mit Moderator und Bauchbinde
-  function studio(ctx, t) {
-    render3D(t);
-    ctx.drawImage(glCanvas, 0, 0, W, H);
-    presenter(ctx, t);
-    lowerThird(ctx, t);
+    const end = VOX && VOX.cues && VOX.cues.clipsEnd ? VOX.cues.clipsEnd : S.S.app[1] - 0.05;
+    for (let i = S.CLIPS.length - 1; i >= 0; i--) if (t >= c[i]) {
+      const t1 = i + 1 < c.length ? c[i + 1] : end;
+      return t < t1 ? { clip: S.CLIPS[i], t0: c[i], t1 } : null;
+    }
+    return null;
   }
 
   // ---------- Bild ----------
@@ -686,16 +679,15 @@
     draw(ctx, t) {
       const cl = clipAt(t);
       if (cl) {
-        // Überleitung Werkstatt → Handy (rein von rechts) und Handy → Werkstatt (raus nach links)
-        const TR = S.CLIP_TR;
-        const kin = ease.inOutCubic(clamp((t - cl.start) / TR)), kout = ease.inOutCubic(clamp((t - (cl.end - TR)) / TR));
-        const dx = W * (1 - kin) - W * kout;
-        if (Math.abs(dx) > 0.5) studio(ctx, t);
-        ctx.save(); ctx.translate(dx, 0);
-        if (Math.abs(dx) > 0.5) { ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 60; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.shadowBlur = 0; }
-        globalThis.POV.draw(ctx, t, cl);
-        ctx.restore();
-      } else studio(ctx, t);
+        globalThis.POV.draw(ctx, t, cl.clip, cl.t0, cl.t1, IMGS[cl.clip.img]);
+        stationBug(ctx, t);
+        Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1545, maxW: SAFE.w * 0.98 });
+        return;
+      }
+      render3D(t);
+      ctx.drawImage(glCanvas, 0, 0, W, H);
+      presenter(ctx, t);
+      lowerThird(ctx, t);
       stationBug(ctx, t);
       Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1545, maxW: SAFE.w * 0.98 });
     },
