@@ -296,18 +296,35 @@
     ctx.restore();
   }
 
+  // Gestenwechsel weich machen: wann hat sich die Armhaltung zuletzt geändert, und von welcher?
+  const MOVE = 0.5; // Sekunden für einen Armwechsel
+  const armKey = (a) => (a.crossArms ? 'X' : '') + (a.gesture || '-');
+  function armBlend(t) {
+    const k = armKey(acting(t));
+    for (let i = 1; i <= Math.ceil(MOVE * 30); i++) {
+      const tp = t - i / 30; if (tp < 0) break;
+      if (armKey(acting(tp)) !== k) {
+        let lo = tp, hi = tp + 1 / 30; // genauen Wechselzeitpunkt suchen
+        for (let j = 0; j < 14; j++) { const mid = (lo + hi) / 2; if (armKey(acting(mid)) === k) hi = mid; else lo = mid; }
+        const pa = acting(lo);
+        return { from: { gesture: pa.gesture, crossArms: pa.crossArms }, mix: (t - hi) / MOVE };
+      }
+    }
+    return { from: null, mix: 1 };
+  }
+
   // ---------- Moderator ----------
   function presenter(ctx, t) {
     const a = acting(t);
     const mo = mouthAt(t);
     const enter = ease.outCubic(clamp((t - 0.1) / 0.6));
-    const y = 1700 - hop(t, 7);
-    const shiver = a.crossArms ? 3 * Math.sin(t * 40) : 0;
+    const y = 1700;
+    const bl = armBlend(t);
     globalThis.Handwerker.draw(ctx, {
-      t, x: lerp(-300, 265, enter) + shiver, y, s: 2.1, pose: 'stand', style: HANDWERKER, seed: 300,
+      t, x: lerp(-300, 265, enter), y, s: 2.1, pose: 'stand', from: bl.from, mix: bl.mix, style: HANDWERKER, seed: 300,
       gesture: a.gesture, crossArms: a.crossArms, look: a.look, lookY: a.lookY || 0,
       eyes: a.eyes, brows: a.brows, blink: (t % 3.7) < 0.12 ? 1 : 0,
-      mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.04 * Math.sin(t * 1.3),
+      mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.015 * Math.sin(t * 0.9),
     });
   }
 

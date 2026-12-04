@@ -40,18 +40,18 @@
       dash(ctx, [[sd * 50 - 22, -76], [sd * 50 + 22, -76]], COL.stitch);
       // Aufschlag
       rr(ctx, sd * 49 - 30, -38, 60, 14, 4, COL.pantsDark);
-      // Schuh: Schaft, Fuß nach vorn-außen, Stahlkappe, Sohle, Schnürung
-      const fx = sd * 54;
-      rr(ctx, fx - 26, -34, 52, 26, 8, COL.boot);
+      // Schuh: Schaft, Fuß nach vorn-außen, Stahlkappe, Sohle, Schnürung – für beide Seiten gespiegelt gezeichnet
+      ctx.save(); ctx.translate(sd * 54, 0); ctx.scale(sd, 1);
+      rr(ctx, -26, -34, 52, 26, 8, COL.boot);
       ctx.beginPath();
-      ctx.moveTo(fx - 28, -12); ctx.lineTo(fx - 28 + sd * 0, 2);
-      ctx.lineTo(fx + 34 * sd + (sd < 0 ? -6 : 6), 2);
-      ctx.quadraticCurveTo(fx + 44 * sd, 2, fx + 42 * sd, -10);
-      ctx.quadraticCurveTo(fx + 36 * sd, -22, fx + 10 * sd, -20);
-      ctx.lineTo(fx + 28 * -sd, -14); ctx.closePath(); ctx.fillStyle = COL.boot; ctx.fill();
-      ell(ctx, fx + 30 * sd, -6, 15, 10, 0, COL.toe); // Stahlkappe
-      rr(ctx, Math.min(fx - 30 * sd, fx + 46 * sd), -2, 76, 10, 4, COL.sole); // Profilsohle
-      for (let k = 0; k < 3; k++) seg(ctx, [[fx - 10, -30 + k * 7], [fx + 10, -27 + k * 7]], 2.5, COL.lace);
+      ctx.moveTo(-26, -14); ctx.lineTo(-28, 2); ctx.lineTo(40, 2);
+      ctx.quadraticCurveTo(46, 2, 44, -8);
+      ctx.quadraticCurveTo(38, -22, 10, -22);
+      ctx.lineTo(-26, -22); ctx.closePath(); ctx.fillStyle = COL.boot; ctx.fill();
+      ell(ctx, 30, -7, 15, 10, 0, COL.toe); // Stahlkappe
+      rr(ctx, -30, -2, 78, 10, 4, COL.sole); // Profilsohle
+      for (let k = 0; k < 3; k++) seg(ctx, [[-8, -30 + k * 7], [12, -27 + k * 7]], 2.5, COL.lace);
+      ctx.restore();
     }
   }
 
@@ -141,21 +141,38 @@
   function pose(g, sd, t) {
     const rest = { p: [sd * 100, HIP + 6], bend: -sd, type: 'relax' };
     if (sd < 0) {
-      if (g === 'cheer') return { p: [-150, SH - 150 - Math.abs(Math.sin(t * 6)) * 14], bend: 1, type: 'fist' };
+      if (g === 'cheer') return { p: [-150, SH - 150 - Math.abs(Math.sin(t * 4)) * 8], bend: 1, type: 'fist' };
       if (g === 'akimbo') return { p: [-84, HIP - 18], bend: 1, type: 'fist' };
       if (g === 'shrug') return { p: [-170, SH + 60], bend: 1, type: 'open' };
       return rest;
     }
     switch (g) {
-      case 'wave': return { p: [150 + Math.sin(t * 9) * 26, SH - 120], bend: -1, type: 'open' };
+      case 'wave': return { p: [150 + Math.sin(t * 5.5) * 18, SH - 120], bend: -1, type: 'open' };
       case 'point': return { p: [240, SH + 20], bend: 1, type: 'point' };
       case 'pointUp': return { p: [128, SH - 170], bend: -1, type: 'point' };
       case 'thumbsUp': return { p: [124, SH + 40], bend: 1, type: 'thumb' };
-      case 'cheer': return { p: [150, SH - 150 - Math.abs(Math.sin(t * 6)) * 14], bend: -1, type: 'fist' };
+      case 'cheer': return { p: [150, SH - 150 - Math.abs(Math.sin(t * 4)) * 8], bend: -1, type: 'fist' };
       case 'akimbo': return { p: [84, HIP - 18], bend: -1, type: 'fist' };
       case 'shrug': return { p: [170, SH + 60], bend: -1, type: 'open' };
       default: return rest;
     }
+  }
+
+  // Ziel für einen Arm, auch für "Arme verschränken" (dann Hand zum anderen Ellbogen)
+  function target(g, cross, sd, t) {
+    if (cross) return { p: [-sd * 40, SH + 112], bend: sd, type: 'fist' };
+    return pose(g, sd, t);
+  }
+  // fließender Wechsel: Hand gleitet auf einem leichten Bogen, der Ellbogen dreht stetig mit
+  function blendArm(A, B, u, sd) {
+    if (u >= 1) return B;
+    const k = u * u * (3 - 2 * u); // weich anfahren und abbremsen
+    const lift = Math.sin(Math.PI * k) * 26; // kleiner Bogen nach außen statt gerader Linie
+    return {
+      p: [A.p[0] + (B.p[0] - A.p[0]) * k + sd * lift, A.p[1] + (B.p[1] - A.p[1]) * k],
+      bend: A.bend + (B.bend - A.bend) * k,
+      type: k < 0.5 ? A.type : B.type,
+    };
   }
 
   // verschränkte Arme (frösteln): Unterarme quer vor der Brust, Hände unter den Oberarmen
@@ -193,8 +210,13 @@
     // Kragen vor den Hals
     poly(ctx, [[-30, SH - 8], [-4, SH + 26], [-36, SH + 20]], COL.shirtLight);
     poly(ctx, [[30, SH - 8], [4, SH + 26], [36, SH + 20]], COL.shirtLight);
-    if (crossArms) crossed(ctx);
-    else for (const sd of [-1, 1]) { const p = pose(gesture, sd, t); arm(ctx, sd, p.p, p.bend, p.type); }
+    const u = o.from ? Math.max(0, Math.min(1, o.mix ?? 1)) : 1;
+    if (crossArms && u >= 1) crossed(ctx);
+    else for (const sd of [-1, 1]) {
+      const B = target(gesture, crossArms, sd, t);
+      const p = u < 1 ? blendArm(target(o.from.gesture, o.from.crossArms, sd, t), B, u, sd) : B;
+      arm(ctx, sd, p.p, p.bend, p.type);
+    }
     ctx.restore();
   }
 

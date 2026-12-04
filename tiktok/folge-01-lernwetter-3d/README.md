@@ -27,3 +27,18 @@ node engine/render.js verify    # Ton/Bild synchron prüfen
 ```
 
 **KI-Stimme:** Beim Posten in TikTok als KI-generiert kennzeichnen (siehe README der 2D-Fassung zur ElevenLabs-Lizenz).
+
+## Musikstil wählen
+`song.js` kennt fünf Stile, alle im Takt des Bildes (80 BPM), die Klangeffekte zu Sonne, Regen und Schnee bleiben:
+
+| `MUSIK=` | Stil |
+|---|---|
+| `nachrichten` (Standard) | TV-Wetter-Groove mit Fanfare |
+| `lofi` | ruhiger Lo-Fi-Beat mit E-Piano und Plattenknistern |
+| `hiphop` | Boom-Bap-Beat |
+| `kino` | Orchester: Streicher, Pauke, Fanfare |
+| `sommer` | lockerer Afrobeats-Groove mit Gitarre |
+
+```bash
+MUSIK=lofi LUFS=-14 node song.js && node engine/render.js mux   # das Bild muss dafür nicht neu gerendert werden
+```

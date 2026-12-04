@@ -10,7 +10,12 @@ const { SR, Bus, reverb, pingpong } = require('./engine/audio/dsp');
 const I = require('./engine/audio/instruments');
 const MIX = require('./engine/audio/mix');
 const { mtof } = require('./engine/music');
+const Genre = require('./engine/audio/genres');
 const sc = require('./score');
+// Musikstil: MUSIK=nachrichten (Standard, TV-Wetter-Groove) | lofi | hiphop | kino | sommer
+const MUSIK = process.env.MUSIK || 'nachrichten';
+const GENRE = { lofi: 'lofi', hiphop: 'boombap', kino: 'orchestral', sommer: 'afrobeats' }[MUSIK] || null;
+const FANFARE = !GENRE || GENRE === 'orchestral';
 const { T, BEAT, DURATION, m, ev, clock } = sc;
 
 const N = Math.ceil(DURATION * SR);
@@ -21,20 +26,21 @@ const pan = (x) => Math.max(-1, Math.min(1, x));
 
 // ---------- JINGLE: Nachrichten-Fanfare + Pauke, Titel stempelt ----------
 const fan = [['C4', 0, 0.5], ['G4', 0.5, 0.5], ['C5', 1, 1.2], ['E5', 2, 0.4], ['D5', 2.5, 0.4], ['G5', 3, 2.2]];
-for (const [n, b, d] of fan) {
+for (const [n, b, d] of FANFARE ? fan : []) {
   const t = ev.jingle + b * BEAT;
   const a = I.brassNote(m(n), d * BEAT, { bright: 0.9 }), lo = I.brassNote(m(n) - 12, d * BEAT, { bright: 0.7, seed: 5 });
   brass.addStereo(a.L, a.R, t, 0.28); brass.addStereo(lo.L, lo.R, t, 0.14); verb.addStereo(a.L, a.R, t, 0.12);
 }
-drums.addMono(I.timpani(m('C2'), { decay: 1.2 }), ev.jingle, 0.6);
-drums.addMono(I.timpani(m('G1'), { decay: 1.6 }), ev.jingle + 3 * BEAT, 0.5);
+if (FANFARE) drums.addMono(I.timpani(m('C2'), { decay: 1.2 }), ev.jingle, 0.6);
+if (FANFARE) drums.addMono(I.timpani(m('G1'), { decay: 1.6 }), ev.jingle + 3 * BEAT, 0.5);
 drums.addMono(I.crash(3), ev.jingle, 0.25, 0.2);
 for (let i = 0; i < 8; i++) drums.addMono(I.timpani(m('C2'), { decay: 0.3 }), T(1, 2) + i * BEAT / 4, 0.12 + i * 0.03); // Wirbel in die erste Wetterlage
 
+const kicks = [];
+if (!GENRE) {
 // ---------- Groove ab Takt 2: leichter Beat, Shaker, Clap auf 2 und 4 ----------
 const K = I.kick({ tail: 0.22 }), CL = I.clap(), HC = [I.hat(false, 11), I.hat(false, 12)], CR = I.crash(18);
 const SH = [I.shaker(1, 15), I.shaker(0.6, 16)];
-const kicks = [];
 clock.eachStep(2, 14, 16, (t, b, s) => {
   if (s % 8 === 0) { drums.addMono(K, t, 0.65); kicks.push(t); }
   if (s === 10) drums.addMono(K, t, 0.35);
@@ -65,6 +71,19 @@ clock.eachStep(2, 12, 8, (t) => {
   for (const n of c.notes) keys.addMono(I.epiano(n + 12, 0.25), t, 0.035, 0.15);
 });
 
+} else {
+  // Genre-Paket: Takt 0–2 nur Akkorde + Bass (Intro), ab Takt 2 mit Schlagzeug
+  const buses = { drums, bass, pad, keys };
+  Genre.play(GENRE, { clock, from: 0, to: 2, chordAt: sc.chordAt, buses, drums: false, gain: 0.8 });
+  Genre.play(GENRE, { clock, from: 2, to: 14, chordAt: sc.chordAt, buses, kicks, fill: [3, 5, 7, 9, 11] });
+  Genre.play(GENRE, { clock, from: 14, to: 15, chordAt: sc.chordAt, buses, drums: false, bassline: false });
+  if (GENRE === 'lofi') fx.addMono(I.vinyl(DURATION), 0, 0.35); // Plattenknistern (Tape-Effekt nicht, sonst leiert die Stimme)
+  for (const t of ev.cuts) fx.addMono(I.noiseSweep(0.5, 6000, 900, { q: 0.7, pink: true }), t, 0.12);
+  if (!FANFARE) { // statt Fanfare: ein Akkord im Stil des Genres auf dem Jingle
+    const L = Genre.lead(GENRE);
+    for (const [i, n] of ['C4', 'E4', 'G4', 'C5'].entries()) { const x = L(m(n), 2.4); if (x.L) keys.addStereo(x.L, x.R, ev.jingle + i * 0.07, 0.12); else keys.addMono(x, ev.jingle + i * 0.07, 0.12); }
+  }
+}
 // ---------- HEIZUNG: Sonnenstrahlen, je einer pro Schlag, Marimba aufwärts ----------
 for (const r of sc.sunRays) { const x = I.marimba(r.midi); lead.addMono(x, r.t, 0.16, pan(-0.3 + r.i * 0.2)); verb.addMono(x, r.t, 0.1); }
 // ---------- SANITÄR: Tropfen auf jeder Achtel, Pizzicato ----------
@@ -80,12 +99,12 @@ for (const [i, f] of ['C5', 'E5', 'G5', 'C6'].entries()) { const x = I.bell(mtof
 fx.addMono(I.pop(1500, 91), ev.offlineCheck, 0.25);
 
 // ---------- SCHLUSS: Fanfare wieder, Sonne geht auf, Logo-Glocken ----------
-for (const [n, b, d] of [['C5', 0, 0.5], ['E5', 0.5, 0.5], ['G5', 1, 1.5]]) {
+for (const [n, b, d] of FANFARE ? [['C5', 0, 0.5], ['E5', 0.5, 0.5], ['G5', 1, 1.5]] : []) {
   const t = ev.sunUp + b * BEAT; const a = I.brassNote(m(n), d * BEAT); brass.addStereo(a.L, a.R, t, 0.22); verb.addStereo(a.L, a.R, t, 0.1);
 }
 fx.addMono(I.subBoom(1.2), ev.sunUp, 0.3);
 for (const [i, f] of ['G5', 'C6', 'E6', 'G6'].entries()) keys.addMono(I.bell(mtof(m(f)), 1.4, 1.6, 3.5), ev.logo + i * 0.06, 0.07, pan(-0.3 + i * 0.2));
-for (const f of ['C4', 'E4', 'G4', 'C5']) { const a = I.brassNote(m(f), BEAT * 2.5); brass.addStereo(a.L, a.R, T(14), 0.1); }
+if (FANFARE) for (const f of ['C4', 'E4', 'G4', 'C5']) { const a = I.brassNote(m(f), BEAT * 2.5); brass.addStereo(a.L, a.R, T(14), 0.1); }
 
 // ---------- SPRECHER ----------
 // Vorrang: die ElevenLabs-Aufnahme (voices/elevenlabs/, erzeugt mit `node elevenlabs.js`). Sonst Piper.
@@ -153,4 +172,5 @@ MIX.highpass(mix, 25);
 MIX.fadeOut(mix, DURATION - 1.2, DURATION);
 const M = MIX.master(mix, parseFloat(process.env.DRIVE || '0.8'), undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : null });
 MIX.writeWav(path.join(out, 'music.wav'), mix);
+console.log(`Musik: ${MUSIK}`);
 console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS at drive ${M.drive.toFixed(2)}` : ''})`);

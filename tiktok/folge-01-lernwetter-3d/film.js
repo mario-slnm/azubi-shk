@@ -387,7 +387,7 @@
     const L = (a, b) => V(lerp(a.x, b.x, u), lerp(a.y, b.y, u), lerp(a.z, b.z, u));
     const pos = L(sh.from[0], sh.to[0]), look = L(sh.from[1], sh.to[1]);
     // leichtes Handkamera-Schweben
-    pos.x += 0.025 * U.noise1(t * 0.35, 1); pos.y += 0.02 * U.noise1(t * 0.3, 2);
+    pos.x += 0.008 * U.noise1(t * 0.25, 1); pos.y += 0.006 * U.noise1(t * 0.2, 2);
     return { pos, look };
   }
 
@@ -443,6 +443,23 @@
     return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H };
   }
 
+  // Gestenwechsel weich machen: wann hat sich die Armhaltung zuletzt geändert, und von welcher?
+  const MOVE = 0.5; // Sekunden für einen Armwechsel
+  const armKey = (a) => (a.crossArms ? 'X' : '') + (a.gesture || '-');
+  function armBlend(t) {
+    const k = armKey(acting(t));
+    for (let i = 1; i <= Math.ceil(MOVE * 30); i++) {
+      const tp = t - i / 30; if (tp < 0) break;
+      if (armKey(acting(tp)) !== k) {
+        let lo = tp, hi = tp + 1 / 30; // genauen Wechselzeitpunkt suchen
+        for (let j = 0; j < 14; j++) { const mid = (lo + hi) / 2; if (armKey(acting(mid)) === k) hi = mid; else lo = mid; }
+        const pa = acting(lo);
+        return { from: { gesture: pa.gesture, crossArms: pa.crossArms }, mix: (t - hi) / MOVE };
+      }
+    }
+    return { from: null, mix: 1 };
+  }
+
   // ---------- Moderator (2D-Figur an ihrer 3D-Position) ----------
   function presenter(ctx, t) {
     const a = acting(t);
@@ -451,13 +468,13 @@
     const wx = lerp(-3.4, P.x, enter);
     const feet = toScreen(wx, PODIUM, P.z), head = toScreen(wx, PODIUM + 1.8, P.z);
     const s = (feet.y - head.y) / FIG_H;
-    const shiver = a.crossArms ? 3 * Math.sin(t * 40) : 0;
-    const y = feet.y - hop(t, 7) * s / 2.1;
+    const bl = armBlend(t);
+    const y = feet.y;
     const opts = {
-      t, x: feet.x + shiver, y, s, pose: 'stand', style: HANDWERKER, seed: 300,
+      t, x: feet.x, y, s, pose: 'stand', from: bl.from, mix: bl.mix, style: HANDWERKER, seed: 300,
       gesture: a.gesture, crossArms: a.crossArms, look: a.look, lookY: a.lookY || 0,
       eyes: a.eyes, brows: a.brows, blink: (t % 3.7) < 0.12 ? 1 : 0,
-      mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.04 * Math.sin(t * 1.3),
+      mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.015 * Math.sin(t * 0.9),
     };
     // Spiegelung im glänzenden Boden
     const fl = toScreen(wx, 0, P.z);

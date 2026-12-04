@@ -47,3 +47,18 @@ NODE_USE_ENV_PROXY=1 ELEVENLABS_API_KEY=… node elevenlabs.js   # ca. 630 Zeich
 Die Regieanweisungen je Zeile stehen in `elevenlabs.js` (`TAGS`). Aussprache: in `score.js` (`sayA`/`sayB` = abweichende Aussprache, z. B. „Es Ha Ka“ für SHK).
 Ohne Stimmmodell läuft alles weiter, der Moderator bleibt dann aber stumm.
 `out/` wird nicht eingecheckt.
+
+## Musikstil wählen
+`song.js` kennt fünf Stile, alle im Takt des Bildes (80 BPM), die Klangeffekte zu Sonne, Regen und Schnee bleiben:
+
+| `MUSIK=` | Stil |
+|---|---|
+| `nachrichten` (Standard) | TV-Wetter-Groove mit Fanfare |
+| `lofi` | ruhiger Lo-Fi-Beat mit E-Piano und Plattenknistern |
+| `hiphop` | Boom-Bap-Beat |
+| `kino` | Orchester: Streicher, Pauke, Fanfare |
+| `sommer` | lockerer Afrobeats-Groove mit Gitarre |
+
+```bash
+MUSIK=lofi LUFS=-14 node song.js && node engine/render.js mux   # das Bild muss dafür nicht neu gerendert werden
+```
