@@ -290,7 +290,7 @@
   function lowerThird(ctx, t) {
     const sec = S.sectionAt(t);
     const L = S.LOWER[sec];
-    const t0 = sec === 'intro' ? T(1) : S.S[sec][0];
+    const t0 = sec === 'intro' ? T(1) : sec === 'ideen' ? T(S.B.ideen + 1) : S.S[sec][0]; // bei „Was fehlt dir?“ erst nach dem Schulterzucken
     const pIn = ease.outCubic(clamp((t - t0) / 0.3));
     if (pIn <= 0) return;
     const x = SAFE.x - 10, y = 1230;
@@ -566,7 +566,7 @@
     { t: 0, ease: 'outCubic', dur: T(1, 3), from: [V(0.2, 4.6, 11.5), V(0.2, 1.2, 0)], to: [V(-0.15, 1.5, 6.3), V(0.1, 1.55, 0)] },
     { t: T(SB.app), from: [V(-1.0, 1.55, 6.1), V(0.2, 1.5, 0)], to: [V(-0.9, 1.45, 5.8), V(0.15, 1.4, 0)] },
     { t: T(SB.ziel), from: [V(-0.75, 2.3, 6.0), V(0.15, 1.35, 0)], to: [V(-0.6, 2.15, 5.9), V(0.15, 1.35, 0)] },
-    { t: T(SB.ideen), from: [V(-0.05, 0.8, 6.5), V(0.1, 1.7, 0)], to: [V(-0.05, 0.9, 6.2), V(0.15, 1.65, 0)] },
+    { t: T(SB.ideen), from: [V(-0.65, 0.8, 7.1), V(0.05, 1.85, 0)], to: [V(-0.5, 0.9, 6.9), V(0.0, 1.8, 0)] }, // etwas weiter, damit beide Hände beim Schulterzucken im Bild sind
     { t: T(SB.abstimmen), from: [V(-0.9, 1.45, 5.8), V(0.15, 1.4, 0)], to: [V(-1.0, 1.55, 6.1), V(0.2, 1.5, 0)] },
     { t: T(SB.outro), ease: 'inOutCubic', from: [V(-0.15, 1.5, 6.3), V(0.1, 1.55, 0)], to: [V(-0.15, 2.4, 7.9), V(0.2, 1.95, 0)] },
   ];

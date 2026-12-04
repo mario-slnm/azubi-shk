@@ -167,7 +167,7 @@
     if (sd < 0) {
       if (g === 'cheer') return { p: [-150, SH - 150 - Math.abs(Math.sin(t * 4)) * 8], bend: 1, type: 'fist' };
       if (g === 'akimbo') return { p: [-84, HIP - 18], bend: 1, type: 'fist' };
-      if (g === 'shrug') return { p: [-170, SH + 60], bend: 1, type: 'open' };
+      if (g === 'shrug') return { ...fk(sd, Math.PI / 2 - 0.6, -0.95), type: 'open', wrist: sd * 0.45 }; // Ellbogen am Körper, Unterarme schräg nach außen-oben, Handflächen offen
       return rest;
     }
     switch (g) {
@@ -183,7 +183,7 @@
       case 'thumbsUp': return { p: [124, SH + 40], bend: 1, type: 'thumb' };
       case 'cheer': return { p: [150, SH - 150 - Math.abs(Math.sin(t * 4)) * 8], bend: -1, type: 'fist' };
       case 'akimbo': return { p: [84, HIP - 18], bend: -1, type: 'fist' };
-      case 'shrug': return { p: [170, SH + 60], bend: -1, type: 'open' };
+      case 'shrug': return { ...fk(sd, Math.PI / 2 - 0.6, -0.95), type: 'open', wrist: sd * 0.45 };
       default: return rest;
     }
   }
