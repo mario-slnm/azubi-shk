@@ -129,10 +129,11 @@
 
   // --------- Arme: Schulter → Ellbogen → Handgelenk, Hemdärmel mit Bündchen ---------
   const UPPER = 96, FORE = 92;
-  function arm(ctx, sd, target, bend, type, joints) {
+  function arm(ctx, sd, target, bend, type, joints, wrist = 0) {
     const S = [sd * 74, SH + 24];
     const { E, H } = joints || Ch.ik(S, target, UPPER, FORE, bend);
     const dir = Math.atan2(H[1] - E[1], H[0] - E[0]);
+    const hdir = dir + wrist; // Handgelenk: die Hand kann gegenüber dem Unterarm abknicken
     const W = [H[0] - Math.cos(dir) * 18, H[1] - Math.sin(dir) * 18]; // Handgelenk
     taper(ctx, S, E, 46, 40, COL.shirt);
     taper(ctx, E, W, 40, 34, COL.shirt);
@@ -142,11 +143,19 @@
     // Bündchen
     const Cf = [W[0] - Math.cos(dir) * 4, W[1] - Math.sin(dir) * 4];
     taper(ctx, Cf, W, 36, 36, COL.shirtLight);
-    hand(ctx, [W[0] + Math.cos(dir) * 16, W[1] + Math.sin(dir) * 16], dir, type, sd);
+    hand(ctx, [W[0] + Math.cos(hdir) * 16, W[1] + Math.sin(hdir) * 16], hdir, type, sd);
     return { S, E, H };
   }
 
   // Gesten → Zielpunkt der Hand, Knickrichtung des Ellbogens, Handform
+  // Vorwärtskinematik: Winkel für den rechten Arm (0 = nach außen, -π/2 = nach oben), links gespiegelt
+  function fk(sd, a1, a2) {
+    const m = (a) => (sd > 0 ? a : Math.PI - a);
+    const S = [sd * 74, SH + 24];
+    const E = [S[0] + Math.cos(m(a1)) * UPPER, S[1] + Math.sin(m(a1)) * UPPER];
+    const H = [E[0] + Math.cos(m(a2)) * FORE, E[1] + Math.sin(m(a2)) * FORE];
+    return { p: H, bend: -sd, joints: { E, H } };
+  }
   let WALK = { walk: 0, amt: 0 };
   function pose(g, sd, t) {
     const rest = { p: [sd * 100, HIP + 6], bend: -sd, type: 'relax' };
@@ -162,7 +171,13 @@
       return rest;
     }
     switch (g) {
-      case 'wave': return { p: [150 + Math.sin(t * 5.5) * 18, SH - 120], bend: -1, type: 'open' };
+      case 'wave': {
+        // richtig winken: Oberarm seitlich leicht angehoben, Unterarm steht nach oben und pendelt im Ellbogen,
+        // die Hand schwingt im Handgelenk etwas später mit (Nachschwung)
+        const w = t * 5.2;
+        const a1 = -0.28, a2 = -Math.PI / 2 + 0.15 + 0.3 * Math.sin(w);
+        return { ...fk(sd, a1, a2), type: 'open', wrist: sd * 0.32 * Math.sin(w - 1.0) };
+      }
       case 'point': return { p: [240, SH + 20], bend: 1, type: 'point' };
       case 'pointUp': return { p: [128, SH - 170], bend: -1, type: 'point' };
       case 'thumbsUp': return { p: [124, SH + 40], bend: 1, type: 'thumb' };
@@ -186,7 +201,7 @@
   const backOut = (x, o = 1.5) => { x = Math.max(0, Math.min(1, x)); const c = o + 1; return 1 + c * Math.pow(x - 1, 3) + o * Math.pow(x - 1, 2); };
   function anglesOf(sd, P) {
     const S = [sd * 74, SH + 24];
-    const { E, H } = Ch.ik(S, P.p, UPPER, FORE, P.bend);
+    const { E, H } = P.joints || Ch.ik(S, P.p, UPPER, FORE, P.bend);
     const a1 = Math.atan2(E[1] - S[1], E[0] - S[0]);
     return { a1, r: wrapA(Math.atan2(H[1] - E[1], H[0] - E[0]) - a1) };
   }
@@ -200,7 +215,7 @@
     const S = [sd * 74, SH + 24];
     const E = [S[0] + Math.cos(a1) * UPPER, S[1] + Math.sin(a1) * UPPER];
     const H = [E[0] + Math.cos(a1 + r) * FORE, E[1] + Math.sin(a1 + r) * FORE];
-    return { p: H, bend: B.bend, type: k2 < 0.5 ? A.type : B.type, joints: { E, H } };
+    return { p: H, bend: B.bend, type: k2 < 0.5 ? A.type : B.type, joints: { E, H }, wrist: (A.wrist || 0) * (1 - k2) + (B.wrist || 0) * k2 };
   }
 
   // verschränkte Arme (frösteln): Unterarme quer vor der Brust, Hände unter den Oberarmen
@@ -244,7 +259,7 @@
     else for (const sd of [-1, 1]) {
       const B = target(gesture, crossArms, sd, t);
       const p = u < 1 ? blendArm(target(o.from.gesture, o.from.crossArms, sd, t), B, u, sd) : B;
-      arm(ctx, sd, p.p, p.bend, p.type, p.joints);
+      arm(ctx, sd, p.p, p.bend, p.type, p.joints, p.wrist || 0);
     }
     ctx.restore();
   }
