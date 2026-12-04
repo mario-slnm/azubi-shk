@@ -236,8 +236,8 @@
     pg.addColorStop(0, SK.light); pg.addColorStop(0.55, SK.base); pg.addColorStop(1, SK.dark);
     ctx.fillStyle = pg;
     ctx.beginPath();
-    ctx.moveTo(-hw - 20, hh - 360);
-    ctx.bezierCurveTo(-hw - 50, hh - 120, -hw + 10, hh + 110, -80, hh + 140);   // Kleinfinger-Ballen links unten
+    ctx.moveTo(-hw + 40, hh - 360);
+    ctx.bezierCurveTo(-hw + 20, hh - 120, -hw + 40, hh + 110, -80, hh + 140);   // Kleinfinger-Ballen links unten
     ctx.bezierCurveTo(20, hh + 170, 120, hh + 250, 200, hh + 240);              // Handgelenk
     ctx.bezierCurveTo(300, hh + 200, 330, hh + 110, hw + 40, hh - 60);          // Daumenballen rechts
     ctx.bezierCurveTo(hw + 70, hh - 200, hw + 20, hh - 380, hw - 40, hh - 420);
@@ -249,10 +249,6 @@
 
     // --- Daumen an der rechten Kante (seitlich gesehen, Nagel oben)
     finger(ctx, hw - 10, hh - 80, hw + 22, hh - 360, 74, { joints: [0.5] });
-
-    // --- vier Finger greifen um die linke Kante: von hinten (rechts) nach links, Spitzen schauen hervor
-    const F4 = [[hh - 500, 66, 58], [hh - 410, 70, 70], [hh - 318, 68, 64], [hh - 232, 58, 48]];
-    for (const [fy, fw, out] of F4) finger(ctx, -hw + 120, fy + 10, -hw - out, fy, fw);
 
     // weicher Schatten, den das Handy auf die Hand wirft
     ctx.save(); ctx.shadowColor = 'rgba(40,20,10,0.45)'; ctx.shadowBlur = 26;
