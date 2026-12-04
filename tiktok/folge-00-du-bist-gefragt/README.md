@@ -22,7 +22,7 @@ echten Kommentaren in `score.js` (`COMMENTS`).
 ## Dateien
 - `score.js`: Zeitplan, Sprechertext, Ideenkarten (`IDEAS`), Beispiel-Kommentare (`COMMENTS`)
 - `film.js`: 3D-Werkstatt, Bildschirm-Inhalte (Logo, App, „Wofür?“, Ideen, Kommentare), Gesten, Kamera
-- `pov.js`: POV-Einschnitte (Klo, Keller, Flugzeug) – eigenes Handy in den Händen, zeigt die App
+- `pov.js`: POV-Einschnitte (Klo, Keller, Flugzeug) – eigenes Handy in einer Hand (Hand liegt hinter dem Handy), zeigt die App
 - `song.js`: nur Sprecher + dezente Klänge (keine Musik); Ideenkarten und Orts-Einschnitte erscheinen, wenn ihr Wort gesprochen wird
 - `elevenlabs.js`: Aufnahme mit ElevenLabs (Stimme „Liam“) → `voices/elevenlabs/take.mp3` + `take.json`
 - `handwerker.js`, `engine/`, `vendor/` (three.js), `assets/` wie in Folge 01

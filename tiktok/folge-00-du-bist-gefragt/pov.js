@@ -40,7 +40,6 @@
     ctx.fillStyle = '#e6ecef'; rr(ctx, -70, -40, 80, 80, 12); ctx.fill(); rr(ctx, 16, -40, 54, 80, 12); ctx.fill();
     ctx.restore();
     // eigene Knie in Arbeitshose (unten links/rechts) und heruntergelassene Hose ganz unten
-    knees(ctx, PANTS);
     ctx.fillStyle = 'rgba(255,248,230,0.12)'; ctx.fillRect(0, 0, W, H);
   }
 
@@ -83,7 +82,6 @@
       const x = (U.hash(i, 1) * W + t * 20 * (U.hash(i, 2) - 0.5)) % W, y = (U.hash(i, 3) * 900 + t * 14) % 900;
       ctx.fillStyle = `rgba(255,230,180,${0.25 * U.hash(i, 4)})`; ctx.beginPath(); ctx.arc(x, y, 2 + 3 * U.hash(i, 5), 0, Math.PI * 2); ctx.fill();
     }
-    knees(ctx, PANTS);
     ctx.fillStyle = 'rgba(10,8,6,0.28)'; ctx.fillRect(0, 0, W, H);
   }
 
@@ -120,21 +118,10 @@
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-50, -60); ctx.lineTo(50, -60); ctx.lineTo(40, 60); ctx.lineTo(-40, 60); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#6b3d1f'; ctx.beginPath(); ctx.ellipse(0, -60, 50, 14, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
-    knees(ctx, PANTS, 1400);
+    // Teppich unter dem Klapptisch
+    ctx.fillStyle = vgrad(ctx, 1410, H, [[0, '#3c4658'], [1, '#262d3a']]); ctx.fillRect(0, 1410, W, H - 1410);
     // kühles Kabinenlicht von oben
     ctx.fillStyle = 'rgba(190,215,255,0.10)'; ctx.fillRect(0, 0, W, H);
-  }
-
-  // eigene Oberschenkel/Knie unten im Bild
-  function knees(ctx, col, y0 = 1380) {
-    for (const sd of [-1, 1]) {
-      ctx.save(); ctx.translate(W / 2 + sd * 250, y0);
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.ellipse(0, 140, 250, 260, sd * 0.15, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.ellipse(-sd * 60, 60, 120, 90, sd * 0.15, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    }
-    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(W / 2 - 14, y0 + 40, 28, H - y0);
   }
 
   // ---------- Statuszeile des Handys ----------
@@ -190,45 +177,29 @@
     ctx.restore();
   }
 
-  // Hände: Handflächen hinter dem Handy, Finger an den Kanten, rechter Daumen wischt über den Bildschirm
-  function handsBack(ctx) {
-    for (const sd of [-1, 1]) {
-      // Unterarm mit Hemdärmel: vom Bildrand unten außen bis zum Handgelenk an der unteren Handy-Ecke
-      const wx = sd * (PH.w / 2 + 10), wy = 560;
-      ctx.save();
-      ctx.fillStyle = SLEEVE;
-      ctx.beginPath(); ctx.moveTo(wx - sd * 70, wy + 40); ctx.lineTo(wx + sd * 80, wy - 10);
-      ctx.lineTo(sd * 700, 1000); ctx.lineTo(sd * 700, 1300); ctx.lineTo(sd * 330, 1300); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = SLEEVE_D; // Bündchen
-      ctx.beginPath(); ctx.moveTo(wx - sd * 78, wy + 60); ctx.lineTo(wx + sd * 88, wy + 8); ctx.lineTo(wx + sd * 112, wy + 70); ctx.lineTo(wx - sd * 50, wy + 125); ctx.closePath(); ctx.fill();
-      // Handballen und Handfläche seitlich am Handy
-      ctx.fillStyle = SKIN; ctx.beginPath(); ctx.ellipse(wx - sd * 10, wy - 40, 105, 95, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = SKIN; ctx.beginPath(); ctx.ellipse(sd * (PH.w / 2 + 14), 300, 62, 230, sd * 0.06, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = SKIN_D; ctx.beginPath(); ctx.ellipse(sd * (PH.w / 2 + 44), 320, 22, 200, sd * 0.06, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+  // Eine Hand hält das Handy: liegt ganz HINTER dem Handy, nur Finger, Daumen und Handballen schauen am Rand hervor
+  function hand(ctx) {
+    const hw = PH.w / 2, hh = PH.h / 2;
+    // Unterarm mit Hemdärmel von unten rechts
+    ctx.fillStyle = SLEEVE;
+    ctx.beginPath(); ctx.moveTo(40, hh + 150); ctx.lineTo(260, hh + 40); ctx.lineTo(760, 1150); ctx.lineTo(420, 1250); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = SLEEVE_D; // Bündchen
+    ctx.beginPath(); ctx.moveTo(60, hh + 200); ctx.lineTo(290, hh + 90); ctx.lineTo(330, hh + 170); ctx.lineTo(110, hh + 290); ctx.closePath(); ctx.fill();
+    // Handgelenk und Handfläche (unter dem Handy)
+    ctx.fillStyle = SKIN;
+    ctx.beginPath(); ctx.ellipse(150, hh + 90, 150, 110, -0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(20, hh - 120, 250, 230, 0, 0, Math.PI * 2); ctx.fill();
+    // Daumen an der rechten Kante
+    ctx.beginPath(); ctx.ellipse(hw + 10, hh - 260, 42, 150, -0.12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = SKIN_D; ctx.beginPath(); ctx.ellipse(hw + 34, hh - 230, 14, 120, -0.12, 0, Math.PI * 2); ctx.fill();
+    // vier Finger greifen um die linke Kante
+    for (let i = 0; i < 4; i++) {
+      const fy = hh - 470 + i * 96, len = [70, 78, 72, 58][i];
+      ctx.fillStyle = SKIN; rr(ctx, -hw - len, fy - 36, len + 80, 72, 34); ctx.fill();
+      ctx.fillStyle = SKIN_D; rr(ctx, -hw - len, fy + 24, len + 40, 12, 6); ctx.fill(); // Fingerfalte
     }
-  }
-  function handsFront(ctx, t, u) {
-    // Finger der linken Hand legen sich um die linke Kante, der rechten um die rechte
-    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {
-      const fy = 140 + i * 88, fx = sd * (PH.w / 2 - 4);
-      ctx.save(); ctx.translate(fx, fy); ctx.rotate(sd * 0.18);
-      ctx.fillStyle = SKIN; rr(ctx, -26, -30, 52, 74, 26); ctx.fill();
-      ctx.fillStyle = SKIN_L; rr(ctx, sd > 0 ? -20 : -4, -22, 22, 26, 10); ctx.fill(); // Fingernagel
-      ctx.restore();
-    }
-    // linker Daumen ruht auf der unteren linken Ecke
-    ctx.save(); ctx.translate(-PH.w / 2 + 50, 500); ctx.rotate(0.75);
-    ctx.fillStyle = SKIN; rr(ctx, -40, -120, 80, 190, 40); ctx.fill();
-    ctx.fillStyle = SKIN_L; rr(ctx, -24, -110, 48, 52, 20); ctx.fill();
-    ctx.restore();
-    // rechter Daumen wischt (nach oben ziehen = scrollen)
-    const sw = Math.sin(u * Math.PI * 2.2) * 0.5 + 0.5;
-    ctx.save(); ctx.translate(PH.w / 2 - 70, 420 - sw * 120); ctx.rotate(0.6 + sw * 0.08);
-    ctx.fillStyle = 'rgba(0,0,0,0.18)'; rr(ctx, -34, -126, 80, 210, 40); ctx.fill();
-    ctx.fillStyle = SKIN; rr(ctx, -40, -140, 80, 230, 40); ctx.fill();
-    ctx.fillStyle = SKIN_L; rr(ctx, -24, -130, 48, 52, 20); ctx.fill();
-    ctx.restore();
+    // Schatten der Hand am Handy-Rand
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; rr(ctx, -hw - 6, -hh + 10, PH.w + 12, PH.h + 10, 76); ctx.fill();
   }
 
   // Ort als Schild oben rechts (links oben steht das Senderlogo)
@@ -262,9 +233,8 @@
     // Handy mit Händen (bewegt sich etwas stärker als der Hintergrund: Nähe)
     ctx.save();
     ctx.translate(W / 2 + sx + lerp(-60, 0, inP), 860 + sy + lerp(140, 0, inP)); ctx.rotate(-0.03 + rot);
-    handsBack(ctx);
+    hand(ctx);
     phone(ctx, t, u, img, clip.place);
-    handsFront(ctx, t, u);
     ctx.restore();
     // Blick aus dem Augenwinkel: weiche dunkle Ränder
     ctx.fillStyle = rgrad(ctx, W / 2, H * 0.46, H * 0.32, H * 0.75, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.45)']]);
