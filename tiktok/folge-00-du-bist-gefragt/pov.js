@@ -218,65 +218,44 @@
 
   // Die Hand liegt HINTER dem Handy und ist nur leicht zu sehen: rechts ein schmaler Rand von Handfläche und
   // Fingerspitzen, unten der Daumen knapp unter der Unterkante und das Handgelenk mit dem Ärmel.
-  // Linke Hand, realistisch schattiert (Haltung wie Vorlage): Ärmel von unten links, Daumen links am Handy nach oben,
-  // vier Fingerkuppen schauen rechts hervor, Handfläche liegt hinter dem Handy. Nur runde Formen, weiche Verläufe.
+  // Linke Hand passgenau nach der Vorlage (Vektorgrafik 612×612, hier in 2-fach-Koordinaten abgenommen):
+  // Daumen links mit Lücke zum Handy, dunklere Handfläche unten links, vier Fingerkuppen rechts, Ärmel von unten links.
+  // Punkte werden vom Handy der Vorlage (x 543–913, y 293–995) auf unser Handy umgerechnet.
+  function smoothPath(ctx, pts) {
+    const n = pts.length;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+    }
+    ctx.closePath();
+  }
   function hand(ctx) {
     const hw = PH.w / 2, hh = PH.h / 2;
-    // --- vier Finger rechts: Ansatz hinter dem Handy, runde Kuppen schauen hervor, leicht nach unten geneigt
-    for (const [y, out, w] of [[-20, 50, 74], [72, 58, 78], [164, 52, 74], [250, 38, 62]]) finger(ctx, hw - 160, y - 10, hw + out, y + 8, w, { nail: false, joints: [0.78] });
-
-    // --- Handfläche + Handgelenk (hinter dem Handy, unten links heraus)
-    const pg = ctx.createLinearGradient(-hw - 40, hh, -60, hh + 200);
-    pg.addColorStop(0, SK.mid); pg.addColorStop(0.45, SK.base); pg.addColorStop(1, SK.dark);
-    ctx.fillStyle = pg;
-    ctx.beginPath();
-    ctx.moveTo(hw - 60, -40);
-    ctx.bezierCurveTo(hw - 30, 200, hw - 60, hh - 20, hw - 140, hh + 20);
-    ctx.bezierCurveTo(60, hh + 60, -40, hh + 110, -100, hh + 200);                // Handgelenk rechts
-    ctx.bezierCurveTo(-190, hh + 170, -270, hh + 120, -330, hh + 90);             // Handgelenk unten
-    ctx.bezierCurveTo(-hw - 30, hh + 20, -hw - 30, hh - 90, -hw + 10, hh - 140);  // Handballen links
-    ctx.bezierCurveTo(-hw + 40, 0, -100, -60, hw - 60, -40);
-    ctx.closePath(); ctx.fill();
-
-    // --- Daumen: steigt links an der Kante nach oben, Kuppe mit Nagel knapp am Handyrand
-    finger(ctx, -hw - 40, hh - 170, -hw + 2, -60, 92, { joints: [0.5], flip: true });
-    // --- Daumenballen: weiche Wölbung links unten, geht in den Daumen über
-    const tg = ctx.createRadialGradient(-hw - 20, hh - 160, 10, -hw, hh - 120, 170);
-    tg.addColorStop(0, SK.light); tg.addColorStop(0.6, SK.base); tg.addColorStop(1, SK.mid);
-    ctx.fillStyle = tg;
-    ctx.beginPath(); ctx.ellipse(-hw - 8, hh - 110, 86, 140, -0.15, 0, Math.PI * 2); ctx.fill();
-    // Falte zwischen Daumenballen und Handfläche
-    ctx.strokeStyle = SK.crease; ctx.lineWidth = 3; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-hw + 20, hh + 20); ctx.quadraticCurveTo(-hw - 30, hh - 20, -hw - 50, hh - 110); ctx.stroke();
-
-    // --- Ärmel: weicher Schlauch von unten links mit Falten und rundem Bündchen
-    const sg = ctx.createLinearGradient(-700, 1200, -150, hh + 150);
-    sg.addColorStop(0, '#174a85'); sg.addColorStop(0.55, SLEEVE); sg.addColorStop(1, '#2a72c4');
-    ctx.fillStyle = sg;
-    ctx.beginPath();
-    ctx.moveTo(-390, hh + 80);
-    ctx.bezierCurveTo(-300, hh + 120, -180, hh + 200, -90, hh + 250);
-    ctx.bezierCurveTo(-140, hh + 420, -250, hh + 620, -330, 1300);
-    ctx.lineTo(-900, 1300); ctx.lineTo(-900, hh + 330);
-    ctx.bezierCurveTo(-700, hh + 220, -520, hh + 110, -390, hh + 80);
-    ctx.closePath(); ctx.fill();
-    // Bündchen (gewölbt)
-    ctx.fillStyle = SLEEVE_D;
-    ctx.beginPath();
-    ctx.moveTo(-395, hh + 75); ctx.bezierCurveTo(-290, hh + 110, -170, hh + 190, -85, hh + 245);
-    ctx.bezierCurveTo(-90, hh + 280, -100, hh + 300, -112, hh + 315);
-    ctx.bezierCurveTo(-200, hh + 255, -320, hh + 180, -430, hh + 140);
-    ctx.bezierCurveTo(-420, hh + 115, -405, hh + 90, -395, hh + 75);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#e9eef5'; ctx.beginPath(); ctx.arc(-170, hh + 250, 10, 0, Math.PI * 2); ctx.fill();
-    // Stofffalten
-    ctx.strokeStyle = 'rgba(10,35,75,0.4)'; ctx.lineWidth = 5;
-    for (const [x0, y0, cx, cy, x1, y1] of [[-360, hh + 220, -300, hh + 300, -330, hh + 420], [-250, hh + 330, -200, hh + 400, -230, hh + 500], [-480, hh + 260, -430, hh + 360, -470, hh + 470]]) {
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+    const M = (X, Y) => [(X - 728) / 185 * hw, (Y - 644) / 351 * hh];
+    const P = (arr) => arr.map(([X, Y]) => M(X, Y));
+    const LIGHT = '#F2946E', DARK = '#D9774F';
+    ctx.fillStyle = LIGHT;
+    // vier Fingerkuppen rechts
+    for (const [top, bot, tip, tipY] of [[528, 595, 962, 550], [604, 660, 957, 630], [676, 727, 953, 697], [742, 800, 956, 757]]) {
+      smoothPath(ctx, P([[880, top + 2], [930, top], [tip - 10, top + 4], [tip, tipY], [tip - 14, tipY + (bot - tipY) * 0.55], [935, bot - 4], [915, bot], [880, bot - 2]]));
+      ctx.fill();
     }
-    // weicher Schatten, den das Handy auf die Hand wirft
-    ctx.save(); ctx.shadowColor = 'rgba(40,20,10,0.4)'; ctx.shadowBlur = 22; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 10;
-    ctx.fillStyle = 'rgba(40,20,10,0.25)'; rr(ctx, -hw + 4, -hh + 14, PH.w - 4, PH.h - 4, 72); ctx.fill(); ctx.restore();
+    // Hand mit Daumen (Lücke zwischen Daumen und Handy bleibt frei)
+    smoothPath(ctx, P([
+      [527, 470], [538, 476], [541, 520], [536, 580], [524, 640], [518, 672], [530, 688], [560, 690],
+      [680, 700], [690, 980], [630, 1000], [585, 1032], [535, 1062], [505, 1090], [420, 1075], [330, 1000],
+      [345, 958], [385, 895], [396, 810], [402, 728], [425, 670], [462, 600], [492, 530], [510, 485],
+    ]));
+    ctx.fill();
+    // dunklere Handfläche unten links neben dem Handy
+    ctx.fillStyle = DARK;
+    smoothPath(ctx, P([[560, 692], [520, 702], [497, 735], [492, 790], [500, 860], [497, 930], [508, 975], [535, 1002], [570, 1012], [610, 1002], [650, 985], [650, 700]]));
+    ctx.fill();
+    // Ärmel (flach), schräg von unten links
+    ctx.fillStyle = SLEEVE;
+    smoothPath(ctx, P([[318, 970], [340, 960], [370, 975], [495, 1070], [512, 1100], [505, 1125], [380, 1340], [200, 1420], [-150, 1400], [-60, 1300], [190, 1080], [300, 975]]));
+    ctx.fill();
   }
 
   // Ort als Schild oben rechts (links oben steht das Senderlogo)
