@@ -12,8 +12,8 @@ const MIX = require('./engine/audio/mix');
 const { mtof } = require('./engine/music');
 const Genre = require('./engine/audio/genres');
 const sc = require('./score');
-// Musikstil: MUSIK=nachrichten (Standard, TV-Wetter-Groove) | lofi | hiphop | kino | sommer
-const MUSIK = process.env.MUSIK || 'nachrichten';
+// Musikstil: MUSIK=keine (Standard: nur die Stimme) | nachrichten (TV-Wetter-Groove) | lofi | hiphop | kino | sommer
+const MUSIK = process.env.MUSIK || 'keine';
 const GENRE = { lofi: 'lofi', hiphop: 'boombap', kino: 'orchestral', sommer: 'afrobeats' }[MUSIK] || null;
 const FANFARE = !GENRE || GENRE === 'orchestral';
 const { T, BEAT, DURATION, m, ev, clock } = sc;
@@ -166,6 +166,7 @@ const stems = {
   dly: pingpong(dly, BEAT * 0.75, 0.3, 3500),
 };
 const GAIN = { voice: 2.2, drums: 0.45, bass: 0.7, pad: 2.2, keys: 1.2, lead: 1.6, brass: 1.6, fx: 0.8, verb: 1, dly: 1 };
+if (MUSIK === 'keine') for (const k of Object.keys(GAIN)) if (k !== 'voice') GAIN[k] = 0; // ohne Musik: nur der Sprecher
 const out = outDir;
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
 MIX.highpass(mix, 25);

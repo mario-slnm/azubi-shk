@@ -53,7 +53,8 @@ Ohne Stimmmodell läuft alles weiter, der Moderator bleibt dann aber stumm.
 
 | `MUSIK=` | Stil |
 |---|---|
-| `nachrichten` (Standard) | TV-Wetter-Groove mit Fanfare |
+| `keine` (Standard) | keine Musik, nur der Sprecher |
+| `nachrichten` | TV-Wetter-Groove mit Fanfare |
 | `lofi` | ruhiger Lo-Fi-Beat mit E-Piano und Plattenknistern |
 | `hiphop` | Boom-Bap-Beat |
 | `kino` | Orchester: Streicher, Pauke, Fanfare |
