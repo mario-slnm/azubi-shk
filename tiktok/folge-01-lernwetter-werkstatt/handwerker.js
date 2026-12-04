@@ -129,9 +129,9 @@
 
   // --------- Arme: Schulter → Ellbogen → Handgelenk, Hemdärmel mit Bündchen ---------
   const UPPER = 96, FORE = 92;
-  function arm(ctx, sd, target, bend, type) {
+  function arm(ctx, sd, target, bend, type, joints) {
     const S = [sd * 74, SH + 24];
-    const { E, H } = Ch.ik(S, target, UPPER, FORE, bend);
+    const { E, H } = joints || Ch.ik(S, target, UPPER, FORE, bend);
     const dir = Math.atan2(H[1] - E[1], H[0] - E[0]);
     const W = [H[0] - Math.cos(dir) * 18, H[1] - Math.sin(dir) * 18]; // Handgelenk
     taper(ctx, S, E, 46, 40, COL.shirt);
@@ -178,16 +178,29 @@
     if (cross) return { p: [-sd * 40, SH + 112], bend: sd, type: 'fist' };
     return pose(g, sd, t);
   }
-  // fließender Wechsel: Hand gleitet auf einem leichten Bogen, der Ellbogen dreht stetig mit
+  // Gestenwechsel wie ein echter Arm: in Gelenkwinkeln statt auf einer Bahn der Hand.
+  // Zuerst dreht der Oberarm aus der Schulter, der Unterarm klappt im Ellbogen etwas später nach
+  // und schwingt am Ende ein kleines Stück über das Ziel hinaus, bevor er sich setzt.
+  const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const backOut = (x, o = 1.5) => { x = Math.max(0, Math.min(1, x)); const c = o + 1; return 1 + c * Math.pow(x - 1, 3) + o * Math.pow(x - 1, 2); };
+  function anglesOf(sd, P) {
+    const S = [sd * 74, SH + 24];
+    const { E, H } = Ch.ik(S, P.p, UPPER, FORE, P.bend);
+    const a1 = Math.atan2(E[1] - S[1], E[0] - S[0]);
+    return { a1, r: wrapA(Math.atan2(H[1] - E[1], H[0] - E[0]) - a1) };
+  }
   function blendArm(A, B, u, sd) {
     if (u >= 1) return B;
-    const k = u * u * (3 - 2 * u); // weich anfahren und abbremsen
-    const lift = Math.sin(Math.PI * k) * 26; // kleiner Bogen nach außen statt gerader Linie
-    return {
-      p: [A.p[0] + (B.p[0] - A.p[0]) * k + sd * lift, A.p[1] + (B.p[1] - A.p[1]) * k],
-      bend: A.bend + (B.bend - A.bend) * k,
-      type: k < 0.5 ? A.type : B.type,
-    };
+    const ja = anglesOf(sd, A), jb = anglesOf(sd, B);
+    const k1 = smooth(u / 0.75);                    // Schulter führt
+    const k2 = backOut((u - 0.18) / 0.82, 1.2);      // Ellbogen folgt, leicht überschwingend
+    const a1 = ja.a1 + wrapA(jb.a1 - ja.a1) * k1;
+    const r = ja.r + (jb.r - ja.r) * k2;
+    const S = [sd * 74, SH + 24];
+    const E = [S[0] + Math.cos(a1) * UPPER, S[1] + Math.sin(a1) * UPPER];
+    const H = [E[0] + Math.cos(a1 + r) * FORE, E[1] + Math.sin(a1 + r) * FORE];
+    return { p: H, bend: B.bend, type: k2 < 0.5 ? A.type : B.type, joints: { E, H } };
   }
 
   // verschränkte Arme (frösteln): Unterarme quer vor der Brust, Hände unter den Oberarmen
@@ -231,7 +244,7 @@
     else for (const sd of [-1, 1]) {
       const B = target(gesture, crossArms, sd, t);
       const p = u < 1 ? blendArm(target(o.from.gesture, o.from.crossArms, sd, t), B, u, sd) : B;
-      arm(ctx, sd, p.p, p.bend, p.type);
+      arm(ctx, sd, p.p, p.bend, p.type, p.joints);
     }
     ctx.restore();
   }

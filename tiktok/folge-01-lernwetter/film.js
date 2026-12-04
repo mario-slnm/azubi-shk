@@ -308,7 +308,7 @@
   }
 
   // Gestenwechsel weich machen: wann hat sich die Armhaltung zuletzt geändert, und von welcher?
-  const MOVE = 0.5; // Sekunden für einen Armwechsel
+  const MOVE = 0.6; // Sekunden für einen Armwechsel
   const armKey = (a) => (a.crossArms ? 'X' : '') + (a.gesture || '-');
   function armBlend(t) {
     const k = armKey(acting(t));
