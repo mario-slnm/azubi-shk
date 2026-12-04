@@ -22,26 +22,34 @@ const tk = JSON.parse(fs.readFileSync(TAKE, 'utf8'));
 const src = Voice.decode(path.join(path.dirname(TAKE), 'take.mp3'));
 let s2 = 0, c = 0; for (let i = 0; i < src.length; i++) if (Math.abs(src[i]) > 0.01) { s2 += src[i] * src[i]; c++; }
 const g = Math.min(6, 0.12 / Math.sqrt(s2 / Math.max(1, c)));
-const PRE = 0.06, POST = 0.15, lines = [];
+const POST = 0.15, lines = [];
+// Stimmeinsatz: von t aus rückwärts, solange es in 10-ms-Fenstern noch hörbar ist (höchstens `max` Sekunden), plus 30 ms Luft
+function onset(t, max) {
+  const win = Math.round(0.01 * SR), peak = (i0) => { let m = 0; for (let i = i0; i < i0 + win && i < src.length; i++) m = Math.max(m, Math.abs(src[i])); return m; };
+  let i = Math.round(t * SR); const lim = Math.max(0, Math.round((t - max) * SR));
+  while (i - win >= lim && peak(i - win) > 0.006) i -= win;
+  return Math.max(0, i / SR - 0.03);
+}
 for (const v of sc.VO) {
   const A = tk.lines.find((l) => l.bar === v.bar && l.slot === 'a'), Bl = tk.lines.find((l) => l.bar === v.bar && l.slot === 'b');
-  // Zeile A und B getrennt einsetzen; ist der Block zu lang für den Abschnitt, wird die Pause dazwischen gekürzt
+  // Zeile A und B getrennt einsetzen; ist der Block zu lang für den Abschnitt, wird die Pause dazwischen gekürzt.
+  // Die Zeitstempel von ElevenLabs liegen oft etwas zu spät: echten Stimmeinsatz im Ton suchen (sonst fehlt z. B. „Ser-“).
+  const fromA = onset(A.t, 0.4), fromB = Math.max(A.end + 0.02, onset(Bl.t, Math.min(0.4, Bl.t - A.end - 0.02)));
   const at = sc.VO_START(v.bar);
-  const gap0 = Bl.t - A.end, total = (Bl.end + POST) - (A.t - PRE);
+  const gap0 = fromB - A.end, total = (Bl.end + POST) - fromA;
   const over = at + total - sc.VO_END(v.bar);
-  const gap = over > 0 ? Math.max(0.3, gap0 - over) : gap0;
-  const atB = at + (A.end - (A.t - PRE)) + gap;
-  const endB = atB + (Bl.end + POST - Bl.t);
-  if (endB > sc.VO_END(v.bar) + 0.1) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${endB.toFixed(2)}s, Abschnitt endet ${sc.VO_END(v.bar).toFixed(2)}s`);
+  const gap = over > 0 ? Math.max(0.2, gap0 - over) : gap0;
+  const atB = at + (A.end - fromA) + gap;
+  const endB = atB + (Bl.end + POST - fromB);
+  if (endB - POST > sc.VO_END(v.bar) + 0.1) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${endB.toFixed(2)}s, Abschnitt endet ${sc.VO_END(v.bar).toFixed(2)}s`);
   const place = (from, to, t) => {
     const seg = src.slice(Math.round(from * SR), Math.round(to * SR));
     for (let i = 0; i < 240 && i < seg.length; i++) { seg[i] *= i / 240; seg[seg.length - 1 - i] *= i / 240; }
     voice.addMono(seg.map((x) => x * g), t, 1);
   };
-  const midA = Math.min(A.end + Math.min(POST, gap0 / 2), Bl.t - 0.02), midB = Math.max(A.end, Bl.t - Math.min(PRE, gap0 / 2));
-  place(A.t - PRE, midA, at);
-  place(midB, Bl.end + POST, atB - (Bl.t - midB));
-  for (const l of [A, Bl]) { const shift = l === A ? at - (A.t - PRE) : atB - Bl.t; lines.push({
+  place(fromA, Math.min(A.end + Math.min(POST, gap0 / 2), fromB), at);
+  place(fromB, Bl.end + POST, atB);
+  for (const l of [A, Bl]) { const shift = l === A ? at - fromA : atB - fromB; lines.push({
     t: +(l.t + shift).toFixed(3), end: +(l.end + shift).toFixed(3), text: l.say, who: 'mod',
     ...(l.say !== l.display ? { display: l.display } : {}),
     words: l.words.map((w) => ({ w: w.w, t: +(w.t + shift).toFixed(3), end: +(w.end + shift).toFixed(3) })),

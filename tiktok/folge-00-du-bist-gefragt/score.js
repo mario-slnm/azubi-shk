@@ -84,7 +84,7 @@
     { bar: B.abstimmen, a: "Schreib's in die Kommentare!", b: 'Was die meisten Likes bekommt, baue ich als Nächstes ein.' },
     { bar: B.outro, a: 'Folg mir und schau zu, wie die App wächst.', b: 'Azubi SHK – von Azubis mitgebaut.', sayB: 'Azubi, Es Ha Ka. Von Azubis mitgebaut.' },
   ];
-  const VO_START = (bar) => T(bar, bar === 0 ? 0.6 : 0.12);
+  const VO_START = (bar) => T(bar, bar === 0 ? 0.6 : 0.06);
   const VO_GAP = 0.18;
   const VO_END = (bar) => { const i = ORDER.findIndex((k) => B[k] === bar); return i + 1 < ORDER.length ? T(B[ORDER[i + 1]]) - 0.05 : DURATION - 1.2; };
   const subtitles = VO.flatMap((v) => [

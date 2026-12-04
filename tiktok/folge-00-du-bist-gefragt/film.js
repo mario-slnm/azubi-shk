@@ -681,7 +681,7 @@
       if (cl) {
         globalThis.POV.draw(ctx, t, cl.clip, cl.t0, cl.t1, IMGS[cl.clip.img]);
         stationBug(ctx, t);
-        Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1462, maxW: SAFE.w * 0.98 });
+        Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1545, maxW: SAFE.w * 0.98 });
         return;
       }
       render3D(t);
@@ -689,7 +689,7 @@
       presenter(ctx, t);
       lowerThird(ctx, t);
       stationBug(ctx, t);
-      Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1462, maxW: SAFE.w * 0.98 });
+      Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1545, maxW: SAFE.w * 0.98 });
     },
     post: { paper: 0, vignette: 0.35, grain: 0.03 },
     fadeOut: 0.8,
