@@ -303,8 +303,8 @@
     const enter = ease.outCubic(clamp((t - 0.1) / 0.6));
     const y = 1700 - hop(t, 7);
     const shiver = a.crossArms ? 3 * Math.sin(t * 40) : 0;
-    Ch.person(ctx, {
-      x: lerp(-300, 265, enter) + shiver, y, s: 2.1, pose: 'stand', style: HANDWERKER, seed: 300,
+    globalThis.Handwerker.draw(ctx, {
+      t, x: lerp(-300, 265, enter) + shiver, y, s: 2.1, pose: 'stand', style: HANDWERKER, seed: 300,
       gesture: a.gesture, crossArms: a.crossArms, look: a.look, lookY: a.lookY || 0,
       eyes: a.eyes, brows: a.brows, blink: (t % 3.7) < 0.12 ? 1 : 0,
       mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.04 * Math.sin(t * 1.3),
