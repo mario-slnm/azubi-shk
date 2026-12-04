@@ -52,7 +52,7 @@
     if (sec === 'klima' && t >= T(7)) { a.crossArms = true; a.brows = 'worried'; }
     if (sec === 'bauteile' && t >= T(9, 1)) { a.gesture = 'point'; a.look = 1; }
     if (sec === 'offline' && t >= T(10, 3) && t < T(11)) { a.gesture = 'shrug'; a.brows = 'up'; }
-    if (sec === 'offline' && t >= T(11)) { a.gesture = 'thumbsUp'; a.eyes = 'happy'; }
+    if (sec === 'offline' && t >= T(11, 2)) { a.gesture = 'thumbsUp'; a.eyes = 'happy'; }
     if (sec === 'outro' && t < T(13)) { a.gesture = 'cheer'; a.eyes = 'happy'; }
     if (sec === 'outro' && t >= T(13)) { a.gesture = 'pointUp'; a.look = 0.3; a.lookY = -0.5; }
     return a;

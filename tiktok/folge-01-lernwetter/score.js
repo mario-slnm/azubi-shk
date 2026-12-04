@@ -72,7 +72,7 @@
     jingle: T(0, 0),                     // Studio-Licht an, Titel stempelt
     cuts: [T(2), T(4), T(6), T(8), T(10), T(12)], // Wetterlagenwechsel: Wand + Symbol + Bauchbinde
     merk: [T(3), T(5), T(7), T(9)],      // Wand blättert zum Merkwissen
-    offlineCheck: T(11),                 // "läuft trotzdem" – Haken
+    offlineCheck: T(11, 2),              // "läuft trotzdem" – Haken, direkt nach dem Satz
     sunUp: T(12),                        // Schluss-Sonne
     logo: T(13),                         // App-Icon + CTA
   };
