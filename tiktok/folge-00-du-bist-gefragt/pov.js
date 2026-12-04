@@ -221,16 +221,16 @@
   function placeLabel(ctx, t, t0, label) {
     const p = ease.outBack(clamp((t - t0 - 0.08) / 0.3), 1.6);
     if (p <= 0) return;
-    const size = 50, tw = G.measure(ctx, label, size, F, 800);
-    const w = tw + 110, h = 88, x = SAFE.x + SAFE.w - w + 40, y = SAFE.y + 10;
+    const size = 42, tw = G.measure(ctx, label, size, F, 800);
+    const w = tw + 96, h = 74, x = SAFE.x + SAFE.w - w + 40, y = SAFE.y + 10;
     ctx.save(); ctx.translate(x + w, y + h / 2); ctx.scale(p, p); ctx.translate(-w, -h / 2);
     ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 20;
-    ctx.fillStyle = '#ffffff'; rr(ctx, 0, 0, w, h, 44); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ffffff'; rr(ctx, 0, 0, w, h, 37); ctx.fill(); ctx.shadowBlur = 0;
     // Ortsnadel
-    ctx.fillStyle = '#e2412f'; ctx.beginPath(); ctx.arc(52, 36, 20, Math.PI, 0); ctx.lineTo(52, 70); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.arc(52, 36, 20, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(52, 36, 8, 0, Math.PI * 2); ctx.fill();
-    G.text(ctx, label, 88, 62, { size, fam: F, weight: 800, color: '#101820', boil: 0 });
+    ctx.fillStyle = '#e2412f'; ctx.beginPath(); ctx.arc(46, 30, 17, Math.PI, 0); ctx.lineTo(46, 59); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(46, 30, 17, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(46, 30, 7, 0, Math.PI * 2); ctx.fill();
+    G.text(ctx, label, 76, 52, { size, fam: F, weight: 800, color: '#101820', boil: 0 });
     ctx.restore();
   }
 

@@ -327,7 +327,7 @@
     // Großer Titel im Intro, danach klein oben links
     const stamp = ease.outBack(clamp((t - ev.jingle) / 0.3), 2.2);
     const small = ease.inOutCubic(clamp((t - T(1, 3)) / 0.5));
-    const x = lerp(W / 2, SAFE.x + 10, small), y = lerp(330, SAFE.y + 40, small), s = lerp(0.9, 0.5, small) * stamp;
+    const x = lerp(W / 2, SAFE.x + 10, small), y = lerp(330, SAFE.y + 40, small), s = lerp(0.78, 0.43, small) * stamp;
     if (s <= 0) return;
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     const align = small > 0.01 ? 'left' : 'center';
@@ -351,14 +351,14 @@
     if (pIn <= 0) return;
     const x = SAFE.x - 10, y = 1230;
     ctx.save(); ctx.translate(lerp(-700, 0, pIn), 0);
-    const kw = G.measure(ctx, L.kicker, 34, F, 800) + 40;
-    ctx.fillStyle = L.color; ctx.beginPath(); ctx.roundRect(x, y - 52, kw, 56, [12, 12, 0, 0]); ctx.fill();
-    G.text(ctx, L.kicker, x + 20, y - 12, { size: 34, fam: F, weight: 800, color: '#fff', boil: 0 });
-    const tw = Math.max(G.measure(ctx, L.title, 64, F, 800) + 50, kw);
+    const kw = G.measure(ctx, L.kicker, 28, F, 800) + 36;
+    ctx.fillStyle = L.color; ctx.beginPath(); ctx.roundRect(x, y - 44, kw, 46, [10, 10, 0, 0]); ctx.fill();
+    G.text(ctx, L.kicker, x + 18, y - 11, { size: 28, fam: F, weight: 800, color: '#fff', boil: 0 });
+    const tw = Math.max(G.measure(ctx, L.title, 52, F, 800) + 44, kw);
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 20;
-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(x, y, tw, 92, [0, 14, 14, 14]); ctx.fill(); ctx.restore();
-    ctx.fillStyle = L.color; ctx.fillRect(x, y, 10, 92);
-    G.text(ctx, L.title, x + 30, y + 66, { size: 64, fam: F, weight: 800, color: C.ink, boil: 0 });
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(x, y, tw, 76, [0, 12, 12, 12]); ctx.fill(); ctx.restore();
+    ctx.fillStyle = L.color; ctx.fillRect(x, y, 9, 76);
+    G.text(ctx, L.title, x + 26, y + 55, { size: 52, fam: F, weight: 800, color: C.ink, boil: 0 });
     ctx.restore();
   }
 
@@ -741,7 +741,7 @@
       if (cl) {
         globalThis.POV.draw(ctx, t, cl.clip, cl.t0, cl.t1, IMGS[cl.clip.img]);
         stationBug(ctx, t);
-        Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1545, maxW: SAFE.w * 0.98 });
+        Subs.draw(ctx, t, SUBS, { style: 'box', size: 44, y: 1545, maxW: SAFE.w * 0.98 });
         return;
       }
       render3D(t);
@@ -749,7 +749,7 @@
       presenter(ctx, t);
       lowerThird(ctx, t);
       stationBug(ctx, t);
-      Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1545, maxW: SAFE.w * 0.98 });
+      Subs.draw(ctx, t, SUBS, { style: 'box', size: 44, y: 1545, maxW: SAFE.w * 0.98 });
     },
     post: { paper: 0, vignette: 0.35, grain: 0.03 },
     fadeOut: 0.8,
