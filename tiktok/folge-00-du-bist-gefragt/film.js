@@ -4,7 +4,7 @@
 // Jedes Bild ist eine reine Funktion von t; Texte bleiben in G.SAFE (dort liegt keine TikTok-Oberfläche).
 (function () {
   const U = globalThis.U, G = globalThis.G, Ch = globalThis.Ch, S = globalThis.SCORE, Studio = globalThis.Studio, Subs = globalThis.Subs;
-  const { T, BEAT, ev, clock } = S;
+  const { T, ev } = S;
   const { clamp, lerp, ease, pulse } = U;
   const W = G.W, H = G.H, SAFE = G.SAFE;
   const F = 'Inter';

@@ -1,5 +1,5 @@
 // POV-EINSCHNITTE — Folge 00: „Du kannst sie überall nutzen: auf dem Klo, im Keller oder im Flugzeug.“
-// Blick von oben aufs eigene Handy in den eigenen Händen (blaue Arbeitshemd-Ärmel), das Handy zeigt die App.
+// Blick von oben aufs eigene Handy in der Hand (blauer Arbeitshemd-Ärmel), das Handy zeigt die App.
 // Jeder Ort ist eine 2D-Zeichnung im Vollbild; alles ist eine reine Funktion von t.
 //   POV.draw(ctx, t, clip, t0, t1, img)  clip = { place, label }, t0/t1 = Anfang/Ende des Einschnitts
 (function () {
@@ -7,7 +7,7 @@
   const { clamp, lerp, ease, noise1 } = U;
   const W = G.W, H = G.H, SAFE = G.SAFE;
   const F = 'Inter';
-  const SKIN = '#E2A97E', SKIN_D = '#c98c62', SKIN_L = '#efc19c', SLEEVE = '#1f5fa8', SLEEVE_D = '#16477f', PANTS = '#39414d';
+  const SLEEVE = '#1f5fa8'; // Hemdärmel des Handwerkers
 
   const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
   const vgrad = (ctx, y0, y1, stops) => { const g = ctx.createLinearGradient(0, y0, 0, y1); for (const [o, c] of stops) g.addColorStop(o, c); return g; };
@@ -177,47 +177,6 @@
     ctx.restore();
   }
 
-  // Eine Hand hält das Handy: liegt ganz HINTER dem Handy, nur Finger, Daumen und Handballen schauen am Rand hervor.
-  // Formen mit Kurven, Licht von oben links (helle Mitte, dunkle Ränder), Gelenkfalten und Fingernägel.
-  const SK = { base: '#e3a982', light: '#f2c3a0', mid: '#d39771', dark: '#b4765a', crease: 'rgba(140,80,55,0.45)', nail: '#f4d2c2', nailTip: '#fbe9df' };
-
-  // ein Finger als Kapsel von (x0,y0) nach (x1,y1) mit Breite w; Nagel am Ende, Falten an den Gelenken
-  function finger(ctx, x0, y0, x1, y1, w, { nail = true, joints = [0.45, 0.75], flip = false } = {}) {
-    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
-    ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang); if (flip) ctx.scale(1, -1);
-    // leicht verjüngt: an der Spitze 88 % breit
-    const r0 = w / 2, r1 = w * 0.44;
-    const path = () => {
-      ctx.beginPath();
-      ctx.moveTo(0, -r0);
-      ctx.bezierCurveTo(len * 0.5, -r0 * 1.04, len - r1 * 1.2, -r1, len - r1, -r1);
-      ctx.arc(len - r1, 0, r1, -Math.PI / 2, Math.PI / 2);
-      ctx.bezierCurveTo(len - r1 * 1.2, r1, len * 0.5, r0 * 1.04, 0, r0);
-      ctx.closePath();
-    };
-    const g = ctx.createLinearGradient(0, -r0, 0, r0);
-    g.addColorStop(0, SK.mid); g.addColorStop(0.3, SK.light); g.addColorStop(0.6, SK.base); g.addColorStop(1, SK.dark);
-    path(); ctx.fillStyle = g; ctx.fill();
-    ctx.strokeStyle = 'rgba(150,90,60,0.35)'; ctx.lineWidth = 2; ctx.stroke();
-    // Gelenkfalten
-    ctx.strokeStyle = SK.crease; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
-    for (const j of joints) {
-      const x = len * j;
-      ctx.beginPath(); ctx.moveTo(x - 3, -r0 * 0.55); ctx.quadraticCurveTo(x + 4, 0, x - 3, r0 * 0.55); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x + 5, -r0 * 0.35); ctx.quadraticCurveTo(x + 10, 0, x + 5, r0 * 0.35); ctx.stroke();
-    }
-    if (nail) {
-      const nl = r1 * 1.9, nx = len - r1 * 0.35 - nl;
-      ctx.fillStyle = SK.nail; ctx.beginPath(); ctx.roundRect(nx, -r1 * 0.62, nl, r1 * 1.24, [r1 * 0.3, r1 * 0.62, r1 * 0.62, r1 * 0.3]); ctx.fill();
-      ctx.fillStyle = SK.nailTip; ctx.beginPath(); ctx.roundRect(nx + nl - r1 * 0.35, -r1 * 0.55, r1 * 0.32, r1 * 1.1, r1 * 0.16); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.ellipse(nx + nl * 0.45, -r1 * 0.25, nl * 0.28, r1 * 0.12, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(150,90,60,0.4)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(nx, -r1 * 0.62, nl, r1 * 1.24, [r1 * 0.3, r1 * 0.62, r1 * 0.62, r1 * 0.3]); ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  // Die Hand liegt HINTER dem Handy und ist nur leicht zu sehen: rechts ein schmaler Rand von Handfläche und
-  // Fingerspitzen, unten der Daumen knapp unter der Unterkante und das Handgelenk mit dem Ärmel.
   // Linke Hand passgenau nach der Vorlage (Vektorgrafik 612×612, hier in 2-fach-Koordinaten abgenommen):
   // Daumen links mit Lücke zum Handy, dunklere Handfläche unten links, vier Fingerkuppen rechts, Ärmel von unten links.
   // Punkte werden vom Handy der Vorlage (x 543–913, y 293–995) auf unser Handy umgerechnet.

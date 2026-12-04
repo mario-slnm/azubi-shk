@@ -27,7 +27,6 @@
   // ---------- Hilfen ----------
   const screenAt = (t) => { let s = S.SCREENS[0]; for (const x of S.SCREENS) if (t >= x.t) s = x; return s; };
   const lineAt = (t) => SUBS.find((l) => t >= l.t && t < l.end);
-  const hop = (t, amp) => (t >= T(2) && t < T(14) ? amp * Math.abs(Math.sin(Math.PI * clock.phase(t))) : 0);
 
   // Mund: echte Lippenbewegung aus der Stimme; ohne Stimme eine gleichmäßige "Sprech"-Bewegung
   function mouthAt(t) {
