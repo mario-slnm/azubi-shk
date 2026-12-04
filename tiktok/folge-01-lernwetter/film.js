@@ -39,12 +39,23 @@
     return { open, wide: 0.4 + 0.3 * U.noise1(k * 0.4, 9), talking: true };
   }
 
+  // Auftritt: er läuft von links ins Bild bis zu seinem Platz und bremst weich ab (Schritt ≈ 0,6 m ≈ 345 px)
+  const WALK = { t0: 0.05, t1: 1.9, from: -320, stride: 690 };
+  function walkAt(t, to) {
+    const u = clamp((t - WALK.t0) / (WALK.t1 - WALK.t0));
+    const k = Math.sin(u * Math.PI / 2);
+    const x = lerp(WALK.from, to, k), dist = Math.abs(x - WALK.from), speed = Math.cos(u * Math.PI / 2);
+    const amt = u >= 1 ? 0 : clamp(speed * 1.6), walk = (dist / WALK.stride) * Math.PI * 2;
+    return { x, walk, amt, bob: Math.abs(Math.sin(walk)) * amt };
+  }
+
   // Gestik je Abschnitt: auf jede neue Wetterlage zeigt er zur Wand
   function acting(t) {
     const a = { gesture: null, look: 0.15, eyes: 'normal', brows: 'neutral', crossArms: false, mouthIdle: 'smile' };
     const sec = S.sectionAt(t);
     const inSec = (n, b0, b1) => t >= T(n, b0) && t < T(n, b1);
-    if (t < T(1)) { a.gesture = 'wave'; a.eyes = 'happy'; }
+    if (t < WALK.t1) { a.gesture = 'walk'; a.look = 0.5; }
+    else if (t < T(1)) { a.gesture = 'wave'; a.eyes = 'happy'; }
     else if (t < T(2)) { a.gesture = null; }
     for (const n of [2, 4, 6, 8, 10]) if (inSec(n, 0, 3)) { a.gesture = 'point'; a.look = 1; }
     if (sec === 'heizung' && t >= T(3, 2)) a.gesture = 'thumbsUp';
@@ -317,11 +328,11 @@
   function presenter(ctx, t) {
     const a = acting(t);
     const mo = mouthAt(t);
-    const enter = ease.outCubic(clamp((t - 0.1) / 0.6));
-    const y = 1700;
+    const wk = walkAt(t, 265);
+    const y = 1700 - wk.bob * 7 * 2.1;
     const bl = armBlend(t);
     globalThis.Handwerker.draw(ctx, {
-      t, x: lerp(-300, 265, enter), y, s: 2.1, pose: 'stand', from: bl.from, mix: bl.mix, style: HANDWERKER, seed: 300,
+      t, x: wk.x, y, s: 2.1, pose: 'stand', from: bl.from, mix: bl.mix, walk: wk.walk, walkAmt: wk.amt, style: HANDWERKER, seed: 300,
       gesture: a.gesture, crossArms: a.crossArms, look: a.look, lookY: a.lookY || 0,
       eyes: a.eyes, brows: a.brows, blink: (t % 3.7) < 0.12 ? 1 : 0,
       mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.015 * Math.sin(t * 0.9),

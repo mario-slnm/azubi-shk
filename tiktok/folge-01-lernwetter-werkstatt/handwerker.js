@@ -26,8 +26,16 @@
   }
 
   // --------- Beine: Latzhose mit Kniepolster, Arbeitsschuhe mit Stahlkappe ---------
-  function legs(ctx, t) {
-    for (const sd of [-1, 1]) {
+  // Gehen: Bein schwingt um das Hüftgelenk (im Bild nach links/rechts, Laufrichtung = +x), der Fuß hebt sich
+  // beim Vorschwingen. walk = Phase (Radiant), amt = 0…1 (Stärke, läuft beim Anhalten aus).
+  const legSwing = (sd, walk, amt) => amt * 0.34 * Math.sin(walk + (sd > 0 ? 0 : Math.PI));
+  const footLift = (sd, walk, amt) => amt * 16 * Math.max(0, Math.cos(walk + (sd > 0 ? 0 : Math.PI)));
+  function legs(ctx, t, walk = 0, amt = 0) {
+    // das hintere (gerade abstoßende) Bein zuerst, damit das vordere darüber liegt
+    const order = amt > 0 && legSwing(1, walk, amt) > legSwing(-1, walk, amt) ? [-1, 1] : [1, -1];
+    for (const sd of (amt > 0 ? order : [-1, 1])) {
+      ctx.save();
+      if (amt > 0) { const hx = sd * 40, hy = HIP; ctx.translate(hx, hy - footLift(sd, walk, amt)); ctx.rotate(-legSwing(sd, walk, amt)); ctx.translate(-hx, -hy); }
       const top = [sd * 40, HIP + 6], knee = [sd * 50, -92], ank = [sd * 50, -30];
       // Hosenbein: oben weit, unten gerade geschnitten
       poly(ctx, [[sd * 4, HIP - 4], [sd * 82, HIP - 4], [sd * 80, -96], [sd * 76, -26], [sd * 22, -26], [sd * 20, -96]], COL.pants);
@@ -51,6 +59,7 @@
       ell(ctx, 30, -7, 15, 10, 0, COL.toe); // Stahlkappe
       rr(ctx, -30, -2, 78, 10, 4, COL.sole); // Profilsohle
       for (let k = 0; k < 3; k++) seg(ctx, [[-8, -30 + k * 7], [12, -27 + k * 7]], 2.5, COL.lace);
+      ctx.restore();
       ctx.restore();
     }
   }
@@ -138,8 +147,14 @@
   }
 
   // Gesten → Zielpunkt der Hand, Knickrichtung des Ellbogens, Handform
+  let WALK = { walk: 0, amt: 0 };
   function pose(g, sd, t) {
     const rest = { p: [sd * 100, HIP + 6], bend: -sd, type: 'relax' };
+    if (g === 'walk') { // Arm schwingt gegen das Bein derselben Seite
+      const sw = -Math.sin(WALK.walk + (sd > 0 ? 0 : Math.PI)) * WALK.amt;
+      // vorschwingender Arm: Hand ein Stück nach vorn (in Laufrichtung) und hoch; Arme bleiben neben dem Körper
+      return { p: [sd * 98 + sw * 30, HIP + 32 - Math.max(0, sw) * 18], bend: -sd, type: 'relax' };
+    }
     if (sd < 0) {
       if (g === 'cheer') return { p: [-150, SH - 150 - Math.abs(Math.sin(t * 4)) * 8], bend: 1, type: 'fist' };
       if (g === 'akimbo') return { p: [-84, HIP - 18], bend: 1, type: 'fist' };
@@ -194,8 +209,9 @@
     ctx.save(); ctx.translate(x, y); ctx.fillStyle = 'rgba(0,0,0,0.28)';
     ctx.beginPath(); ctx.ellipse(0, 4 * s, 130 * s, 16 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 
+    WALK = { walk: o.walk || 0, amt: o.walkAmt || 0 };
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    legs(ctx, t);
+    legs(ctx, t, WALK.walk, WALK.amt);
     // hinterer Arm hinter dem Körper? (nur bei Gesten, die nach hinten gehen – hier nicht nötig)
     torso(ctx);
     ctx.restore();

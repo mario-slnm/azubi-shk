@@ -42,12 +42,24 @@
     return { open, wide: 0.4 + 0.3 * U.noise1(k * 0.4, 9), talking: true };
   }
 
+  // Auftritt: er läuft von links ins Bild bis zu seinem Platz (Schrittlänge 0,6 m) und bremst weich ab
+  const WALK = { t0: 0.05, t1: 1.9, from: -2.7, stride: 1.2 };
+  function walkAt(t, to) {
+    const u = clamp((t - WALK.t0) / (WALK.t1 - WALK.t0));
+    const k = Math.sin(u * Math.PI / 2); // schnell los, sanft anhalten
+    const x = lerp(WALK.from, to, k);
+    const dist = Math.abs(x - WALK.from);
+    const speed = Math.cos(u * Math.PI / 2); // 1 → 0
+    return { x, walk: (dist / WALK.stride) * Math.PI * 2, amt: u >= 1 ? 0 : clamp(speed * 1.6), bob: u >= 1 ? 0 : Math.abs(Math.sin((dist / WALK.stride) * Math.PI * 2)) * clamp(speed * 1.6) };
+  }
+
   // Gestik je Abschnitt: auf jede neue Wetterlage zeigt er zur Wand
   function acting(t) {
     const a = { gesture: null, look: 0.15, eyes: 'normal', brows: 'neutral', crossArms: false, mouthIdle: 'smile' };
     const sec = S.sectionAt(t);
     const inSec = (n, b0, b1) => t >= T(n, b0) && t < T(n, b1);
-    if (t < T(1)) { a.gesture = 'wave'; a.eyes = 'happy'; }
+    if (t < WALK.t1) { a.gesture = 'walk'; a.look = 0.5; }
+    else if (t < T(1)) { a.gesture = 'wave'; a.eyes = 'happy'; }
     else if (t < T(2)) { a.gesture = null; }
     for (const n of [2, 4, 6, 8, 10]) if (inSec(n, 0, 3)) { a.gesture = 'point'; a.look = 1; }
     if (sec === 'heizung' && t >= T(3, 2)) a.gesture = 'thumbsUp';
@@ -570,14 +582,14 @@
   function presenter(ctx, t) {
     const a = acting(t);
     const mo = mouthAt(t);
-    const enter = ease.outCubic(clamp((t - 0.1) / 0.7));
-    const wx = lerp(-3.4, P.x, enter);
+    const wk = walkAt(t, P.x);
+    const wx = wk.x;
     const feet = toScreen(wx, PODIUM, P.z), head = toScreen(wx, PODIUM + 1.8, P.z);
     const s = (feet.y - head.y) / FIG_H;
     const bl = armBlend(t);
-    const y = feet.y;
+    const y = feet.y - wk.bob * 7 * s;
     const opts = {
-      t, x: feet.x, y, s, pose: 'stand', from: bl.from, mix: bl.mix, style: HANDWERKER, seed: 300,
+      t, x: feet.x, y, s, pose: 'stand', from: bl.from, mix: bl.mix, walk: wk.walk, walkAmt: wk.amt, style: HANDWERKER, seed: 300,
       gesture: a.gesture, crossArms: a.crossArms, look: a.look, lookY: a.lookY || 0,
       eyes: a.eyes, brows: a.brows, blink: (t % 3.7) < 0.12 ? 1 : 0,
       mouth: mo.talking ? mo : a.mouthIdle, headRot: 0.015 * Math.sin(t * 0.9),
