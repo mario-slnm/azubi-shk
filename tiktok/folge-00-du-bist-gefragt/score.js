@@ -17,7 +17,7 @@
   const { T, BEAT, BAR } = clock;
 
   // Abschnitte (Takte)
-  const B = { intro: 0, app: 2, ziel: 4, ideen: 6, abstimmen: 9, outro: 11, end: 13 };
+  const B = { intro: 0, app: 2, ziel: 5, ideen: 7, abstimmen: 10, outro: 12, end: 14 };
   const DURATION = T(B.end) + 2.2;
   const ORDER = ['intro', 'app', 'ziel', 'ideen', 'abstimmen', 'outro'];
   const S = {};
@@ -41,6 +41,7 @@
     { t: T(B.app, 1), img: 'sanitaer' },
     { t: T(B.app, 2), img: 'klima' },
     { t: T(B.app, 3), img: 'bauteile' },
+    { t: T(B.app + 1, 0), img: 'bauteile-detail' },
     { t: T(B.app + 1, 2), img: 'heizung-merk' },
   ];
 
@@ -59,6 +60,13 @@
     { name: 'maxi_heizung', text: 'Quiz für die Zwischenprüfung', likes: 74, t: T(B.abstimmen, 2.5) },
   ];
   const crown = T(B.abstimmen + 1, 2);
+  // Einschnitte aus der Ich-Perspektive: Blick aufs eigene Handy mit der App, je Ort ein anderer Bereich.
+  // Start = wenn das Stichwort gesprochen wird (Zeit aus voice.json, sonst Ersatzzeit hier).
+  const CLIPS = [
+    { key: 'Klo', place: 'klo', label: 'Auf dem Klo', img: 'sanitaer', t: T(B.app + 1, 3) },
+    { key: 'Keller', place: 'keller', label: 'Im Keller', img: 'heizung-merk', t: T(B.app + 2, 0) },
+    { key: 'Flugzeug', place: 'flugzeug', label: 'Im Flugzeug', img: 'klima', t: T(B.app + 2, 1) },
+  ];
 
   const ev = {
     jingle: T(0, 0),
@@ -70,7 +78,7 @@
   // Sprechertext: je Abschnitt zwei Zeilen (A direkt nach dem Taktstrich, B danach). sayA/sayB = Aussprache.
   const VO = [
     { bar: B.intro, a: 'Servus! Du lernst Anlagenmechaniker SHK?', sayA: 'Servus! Du lernst Anlagenmechaniker, Es Ha Ka?', b: 'Dann bau ich gerade was für dich.' },
-    { bar: B.app, a: 'Das ist Azubi SHK, deine Lern-App:', sayA: 'Das ist Azubi, Es Ha Ka, deine Lern-App:', b: 'Heizung, Sanitär, Klima – sogar offline.' },
+    { bar: B.app, a: 'Das ist Azubi SHK, deine Lern-App für Heizung, Sanitär und Klima.', sayA: 'Das ist Azubi, Es Ha Ka, deine Lern-App für Heizung, Sanitär und Klima.', b: 'Du kannst sie überall nutzen: auf dem Klo, im Keller oder im Flugzeug.' },
     { bar: B.ziel, a: 'Sie soll dir im Betrieb, in der Schule', b: 'und vor der Prüfung echt weiterhelfen.' },
     { bar: B.ideen, a: 'Und jetzt kommst du: Was fehlt dir noch?', b: 'Ein Berichtsheft-Helfer? Rohrdimensionen auf einen Blick? Ein Prüfungs-Quiz?' },
     { bar: B.abstimmen, a: "Schreib's in die Kommentare!", b: 'Was die meisten Likes bekommt, baue ich als Nächstes ein.' },
@@ -93,7 +101,7 @@
 
   const SCORE = {
     FPS, FORMAT, STYLE, W, H, SAFE, DURATION, clock, T, BEAT, BAR, B, S, ORDER, sectionAt, SCREENS, LOWER, m,
-    IDEAS, COMMENTS, ev, subtitles, VO, VO_START, VO_GAP, VO_END, markers,
+    IDEAS, COMMENTS, CLIPS, ev, subtitles, VO, VO_START, VO_GAP, VO_END, markers,
   };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();

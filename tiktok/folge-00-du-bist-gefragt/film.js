@@ -655,6 +655,17 @@
     globalThis.Handwerker.draw(ctx, opts);
   }
 
+  // ---------- POV-Einschnitte: Handy auf dem Klo, im Keller, im Flugzeug (pov.js) ----------
+  function clipAt(t) {
+    const c = VOX && VOX.cues && VOX.cues.clips ? VOX.cues.clips : S.CLIPS.map((x) => x.t);
+    const end = VOX && VOX.cues && VOX.cues.clipsEnd ? VOX.cues.clipsEnd : S.S.app[1] - 0.05;
+    for (let i = S.CLIPS.length - 1; i >= 0; i--) if (t >= c[i]) {
+      const t1 = i + 1 < c.length ? c[i + 1] : end;
+      return t < t1 ? { clip: S.CLIPS[i], t0: c[i], t1 } : null;
+    }
+    return null;
+  }
+
   // ---------- Bild ----------
   Studio.film({
     async init() {
@@ -666,6 +677,13 @@
       build3D();
     },
     draw(ctx, t) {
+      const cl = clipAt(t);
+      if (cl) {
+        globalThis.POV.draw(ctx, t, cl.clip, cl.t0, cl.t1, IMGS[cl.clip.img]);
+        stationBug(ctx, t);
+        Subs.draw(ctx, t, SUBS, { style: 'box', size: 54, y: 1462, maxW: SAFE.w * 0.98 });
+        return;
+      }
       render3D(t);
       ctx.drawImage(glCanvas, 0, 0, W, H);
       presenter(ctx, t);

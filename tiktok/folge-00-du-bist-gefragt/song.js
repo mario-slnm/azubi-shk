@@ -25,17 +25,27 @@ const g = Math.min(6, 0.12 / Math.sqrt(s2 / Math.max(1, c)));
 const PRE = 0.06, POST = 0.15, lines = [];
 for (const v of sc.VO) {
   const A = tk.lines.find((l) => l.bar === v.bar && l.slot === 'a'), Bl = tk.lines.find((l) => l.bar === v.bar && l.slot === 'b');
-  const from = Math.max(0, A.t - PRE), to = Math.min(src.length / SR, Bl.end + POST);
-  const at = sc.VO_START(v.bar), shift = at - from;
-  if (at + (to - from) > sc.VO_END(v.bar)) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${(at + to - from).toFixed(2)}s, Abschnitt endet ${sc.VO_END(v.bar).toFixed(2)}s`);
-  const seg = src.slice(Math.round(from * SR), Math.round(to * SR));
-  for (let i = 0; i < 240 && i < seg.length; i++) { seg[i] *= i / 240; seg[seg.length - 1 - i] *= i / 240; }
-  voice.addMono(seg.map((x) => x * g), at, 1);
-  for (const l of [A, Bl]) lines.push({
+  // Zeile A und B getrennt einsetzen; ist der Block zu lang für den Abschnitt, wird die Pause dazwischen gekürzt
+  const at = sc.VO_START(v.bar);
+  const gap0 = Bl.t - A.end, total = (Bl.end + POST) - (A.t - PRE);
+  const over = at + total - sc.VO_END(v.bar);
+  const gap = over > 0 ? Math.max(0.3, gap0 - over) : gap0;
+  const atB = at + (A.end - (A.t - PRE)) + gap;
+  const endB = atB + (Bl.end + POST - Bl.t);
+  if (endB > sc.VO_END(v.bar) + 0.1) console.warn(`Achtung: Sprecher in Takt ${v.bar} endet bei ${endB.toFixed(2)}s, Abschnitt endet ${sc.VO_END(v.bar).toFixed(2)}s`);
+  const place = (from, to, t) => {
+    const seg = src.slice(Math.round(from * SR), Math.round(to * SR));
+    for (let i = 0; i < 240 && i < seg.length; i++) { seg[i] *= i / 240; seg[seg.length - 1 - i] *= i / 240; }
+    voice.addMono(seg.map((x) => x * g), t, 1);
+  };
+  const midA = Math.min(A.end + Math.min(POST, gap0 / 2), Bl.t - 0.02), midB = Math.max(A.end, Bl.t - Math.min(PRE, gap0 / 2));
+  place(A.t - PRE, midA, at);
+  place(midB, Bl.end + POST, atB - (Bl.t - midB));
+  for (const l of [A, Bl]) { const shift = l === A ? at - (A.t - PRE) : atB - Bl.t; lines.push({
     t: +(l.t + shift).toFixed(3), end: +(l.end + shift).toFixed(3), text: l.say, who: 'mod',
     ...(l.say !== l.display ? { display: l.display } : {}),
     words: l.words.map((w) => ({ w: w.w, t: +(w.t + shift).toFixed(3), end: +(w.end + shift).toFixed(3) })),
-  });
+  }); }
 }
 
 // ---------- Zeitpunkte der Ideenkarten: wenn ihr Stichwort gesprochen wird ----------
@@ -46,17 +56,25 @@ const ideas = sc.IDEAS.map((it, i) => {
   return w ? w.t : it.t;
 });
 
+// ---------- Einschnitte (Handy aus der Ich-Perspektive): beim Ortsnamen ----------
+// der erste Ort beginnt schon bei „überall“, damit jeder Einschnitt lang genug steht
+const clips = sc.CLIPS.map((c, i) => { const w = words.find((x) => x.w.includes(i === 0 ? 'überall' : c.key)); return w ? +(w.t - 0.12).toFixed(3) : c.t; });
+const appEnd = lines.filter((l) => l.t >= sc.S.app[0] && l.t < sc.S.app[1]).reduce((a, l) => Math.max(a, l.end), 0);
+const clipsEnd = Math.min(sc.S.app[1] - 0.05, appEnd + 0.35);
+
 // ---------- Klänge ----------
+for (const t of clips) fx.addMono(I.noiseSweep(0.35, 6000, 1200, { q: 0.8, pink: true }), t - 0.12, 0.09);
+fx.addMono(I.noiseSweep(0.35, 1200, 6000, { q: 0.8, pink: true }), clipsEnd - 0.12, 0.07);
 for (const t of ev.cuts) fx.addMono(I.noiseSweep(0.45, 5000, 900, { q: 0.7, pink: true }), t - 0.1, 0.1);
 for (const [i, t] of ideas.entries()) { const x = I.marimba(m(['C5', 'E5', 'G5', 'C6'][i])); fx.addMono(x, t, 0.14, -0.2 + i * 0.13); fx.addMono(I.pop(1800 + i * 300, 40 + i), t, 0.12); verb.addMono(x, t, 0.06); }
 for (const [i, cm] of sc.COMMENTS.entries()) { fx.addMono(I.pop(2400 + i * 200, 60 + i), cm.t, 0.16, 0.2); fx.addMono(I.bell(mtof(m(['E6', 'G6', 'A6'][i])), 0.25, 1.2, 3.5), cm.t + 0.03, 0.05); }
 for (const [i, f] of ['C6', 'E6', 'G6', 'C7'].entries()) { const x = I.bell(mtof(m(f)), 0.9, 1.4, 3.5); fx.addMono(x, ev.crown + i * 0.05, 0.06, -0.2 + i * 0.13); verb.addMono(x, ev.crown + i * 0.05, 0.05); }
 for (const [i, f] of ['G5', 'C6', 'E6', 'G6'].entries()) fx.addMono(I.bell(mtof(m(f)), 1.2, 1.6, 3.5), ev.logo + i * 0.06, 0.05, -0.3 + i * 0.2);
 
-const VOX = { engine: 'elevenlabs', voice: tk.voice, model: tk.model, lines, mouth: Voice.mouthTrack(voice, 30), cues: { ideas } };
+const VOX = { engine: 'elevenlabs', voice: tk.voice, model: tk.model, lines, mouth: Voice.mouthTrack(voice, 30), cues: { ideas, clips, clipsEnd } };
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'voice.json'), JSON.stringify(VOX));
-console.log(`Sprecher: elevenlabs, ${lines.length} Zeilen, letzte endet bei ${lines[lines.length - 1].end.toFixed(2)}s; Ideenkarten bei ${ideas.map((x) => x.toFixed(2)).join(', ')}s`);
+console.log(`Sprecher: elevenlabs, ${lines.length} Zeilen, letzte endet bei ${lines[lines.length - 1].end.toFixed(2)}s; Ideenkarten bei ${ideas.map((x) => x.toFixed(2)).join(', ')}s; Handy-Einschnitte bei ${clips.map((x) => x.toFixed(2)).join(', ')}s bis ${clipsEnd.toFixed(2)}s`);
 
 // ---------- Mix ----------
 const stems = { voice, fx, verb: reverb(verb, { room: 0.7, damp: 0.5 }) };

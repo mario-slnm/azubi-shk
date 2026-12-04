@@ -14,8 +14,8 @@ const OUT = path.join(__dirname, 'voices', 'elevenlabs');
 // Regieanweisungen (Audio Tags von Eleven v3) je Zeile; der Rest wird so gesprochen wie im Untertitel,
 // außer sayA/sayB geben eine andere Aussprache vor (z. B. "Es-Ha-Ka" für SHK).
 const TAGS = {
-  0: ['[cheerful]', ''], 2: ['[excited]', ''], 4: ['[warmly]', ''], 6: ['[curious]', '[playfully]'],
-  9: ['[excited]', '[confident]'], 11: ['[cheerful]', '[warmly]'],
+  0: ['[cheerful]', ''], 2: ['[excited]', '[playfully]'], 5: ['[warmly]', ''], 7: ['[curious]', '[playfully]'],
+  10: ['[excited]', '[confident]'], 12: ['[cheerful]', '[warmly]'],
 };
 
 async function main() {
