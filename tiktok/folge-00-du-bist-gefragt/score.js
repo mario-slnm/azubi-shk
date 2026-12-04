@@ -1,4 +1,4 @@
-// AZUBI SHK · FOLGE 00 "MACH MIT!" (9:16, TikTok) — das erste Video des Kanals.
+// AZUBI SHK · FOLGE 00 "DU BIST GEFRAGT!" (9:16, TikTok) — das erste Video des Kanals.
 // Der Handwerker läuft in die Werkstatt, erklärt, wofür die App da ist, und fragt die Zuschauer,
 // was noch hinein soll (Berichtsheft-Helfer, Rohrdimensionen, Prüfungs-Quiz …): Abstimmung per Kommentar + Like.
 // Diese Datei ist die einzige Zeitquelle für Ton UND Bild.
@@ -26,7 +26,7 @@
 
   // Bauchbinde je Abschnitt
   const LOWER = {
-    intro: { kicker: 'LIVE AUS DER WERKSTATT', title: 'Folge 0: Mach mit!', color: '#1f78d1' },
+    intro: { kicker: 'LIVE AUS DER WERKSTATT', title: 'Du bist gefragt!', color: '#1f78d1' },
     app: { kicker: 'DIE APP', title: 'Azubi SHK', color: '#e2412f' },
     ziel: { kicker: 'WOFÜR?', title: 'Betrieb · Schule · Prüfung', color: '#2fbf71' },
     ideen: { kicker: 'DEINE MEINUNG', title: 'Was fehlt dir noch?', color: '#e8a317' },

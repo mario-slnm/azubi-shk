@@ -1,4 +1,4 @@
-// FOLGE 00 "MACH MIT!" (9:16) — SHK-Werkstatt in 3D (three.js). Der Handwerker läuft herein, erklärt wofür die App
+// FOLGE 00 "DU BIST GEFRAGT!" (9:16) — SHK-Werkstatt in 3D (three.js). Der Handwerker läuft herein, erklärt wofür die App
 // da ist und fragt, was noch hinein soll. Der Bildschirm zeigt App, Ideenkarten und Kommentar-Abstimmung.
 // Der Handwerker bleibt die 2D-Figur und wird an seiner 3D-Position (projiziert) gezeichnet.
 // Jedes Bild ist eine reine Funktion von t; Texte bleiben in G.SAFE (dort liegt keine TikTok-Oberfläche).
@@ -56,7 +56,7 @@
     const a = { gesture: null, look: 0.15, eyes: 'normal', brows: 'neutral', crossArms: false, mouthIdle: 'smile' };
     const B = S.B, at = (bar, beat = 0) => T(bar, beat);
     if (t < WALK.t1) { a.gesture = 'walk'; a.look = 0.5; }
-    else if (t < at(1, 1)) { a.gesture = 'wave'; a.eyes = 'happy'; }
+    else if (t < at(1, 1)) { a.gesture = null; a.eyes = 'happy'; }   // angekommen: Arme locker, kein Winken
     else if (t < at(B.app)) { a.gesture = 'thumbsUp'; a.eyes = 'happy'; }
     else if (t < at(B.app + 1, 2)) { a.gesture = 'point'; a.look = 1; }
     else if (t < at(B.ziel)) { a.gesture = 'thumbsUp'; a.eyes = 'happy'; }

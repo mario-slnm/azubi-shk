@@ -1,6 +1,6 @@
-# Folge 00 – Mach mit! (TikTok, 9:16, ca. 41 s) · das erste Video des Kanals
+# Folge 00 – Du bist gefragt! (TikTok, 9:16, ca. 41 s) · das erste Video des Kanals
 
-Der Handwerker läuft in die 3D-Werkstatt und erklärt, wofür **Azubi SHK** da ist: eine Lern-App für
+Der Handwerker läuft in die 3D-Werkstatt (ohne zu winken) und erklärt, wofür **Azubi SHK** da ist: eine Lern-App für
 Anlagenmechaniker-Azubis (Heizung, Sanitär, Klima, Bauteile, offline), die im Betrieb, in der Berufsschule
 und vor der Prüfung hilft. Dann fragt er die Zuschauer, was noch fehlt, und zeigt Ideen:
 **Berichtsheft-Helfer**, **Rohrdimensionen**, **Prüfungs-Quiz** und „Deine Idee?“.
@@ -28,10 +28,10 @@ echten Kommentaren in `score.js` (`COMMENTS`).
 
 ## Video erzeugen
 ```bash
-cd tiktok/folge-00-mitmachen
+cd tiktok/folge-00-du-bist-gefragt
 NODE_USE_ENV_PROXY=1 node elevenlabs.js   # nur bei neuem Text nötig (braucht ElevenLabs-Schlüssel)
 LUFS=-14 node song.js
-node engine/render.js video && node engine/render.js mux   # -> out/folge-00-mitmachen.mp4
+node engine/render.js video && node engine/render.js mux   # -> out/folge-00-du-bist-gefragt.mp4
 ```
 
 **Beim Posten:** als KI-generiert kennzeichnen (KI-Stimme). Vorschlag für die Beschreibung:
